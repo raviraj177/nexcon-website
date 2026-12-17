@@ -1,0 +1,27 @@
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/manrope';
+import './globals.css';
+import Nav from '../components/Nav';
+import Footer from '../components/Footer';
+import Providers from '../components/Providers';
+
+export const metadata = {
+  title: { default: 'NexCon | Career guidance, mentorship and university strategy', template: '%s | NexCon' },
+  description: 'NexCon helps students discover what fits them, gain real experience, build their profile and apply with confidence.',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>
+          <a href="#main" className="skip">Skip to content</a>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </Providers>
+      </body>
+    </html>
+  );
+}

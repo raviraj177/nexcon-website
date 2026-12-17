@@ -1,41 +1,77 @@
 'use client';
-import { AnimatePresence, motion, useScroll } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { stages } from './content';
-import { ease, FadeUp } from './motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { stages, throughout } from './content';
+import { Lines, Reveal, useCalm, useMedia } from './motion';
 
-export default function Journey() {
-  const ref = useRef(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start center', 'end center'] });
-  const s = stages[active];
+function Stage({ s }) {
   return (
-    <section id="services" className="journey">
-      <div className="wrap">
-        <FadeUp><p className="eyebrow">What we do</p><h2>Four stages, one journey.</h2></FadeUp>
-        <div className="journey-grid" ref={ref}>
-          <aside aria-hidden="true">
-            <AnimatePresence mode="wait">
-              <motion.div key={s.n} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.4, ease }}>
-                <span className="big">{s.n}</span><span className="bigname">{s.name}</span>
-              </motion.div>
-            </AnimatePresence>
-          </aside>
-          <div className="rail">
-            <motion.i style={{ scaleY: scrollYProgress }} />
-            {stages.map((st, i) => (
-              <motion.article key={st.n} onViewportEnter={() => setActive(i)} viewport={{ margin: '-45% 0px -45% 0px' }}>
-                <FadeUp>
-                  <p className="eyebrow">{st.n} — {st.name}</p>
-                  <h3>{st.line}</h3>
-                  <ul>{st.items.map((x) => <li key={x}>{x}</li>)}</ul>
-                </FadeUp>
-              </motion.article>
-            ))}
+    <article className="stage">
+      <span className="no">{s.n}</span>
+      <h3>{s.name}</h3>
+      <p className="tag">{s.line}</p>
+      <ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+    </article>
+  );
+}
+function Always() {
+  return (
+    <article className="stage always">
+      <span className="no">Supported throughout</span>
+      <h3>{throughout.title}</h3>
+      <p>{throughout.text}</p>
+    </article>
+  );
+}
+
+// On wide screens the stages pin and travel sideways as you scroll; elsewhere they stack.
+export default function Journey() {
+  const wide = useMedia('(min-width: 901px)');
+  const calm = useCalm();
+  const pinned = wide && !calm;
+  const outer = useRef(null);
+  const track = useRef(null);
+  const [dist, setDist] = useState(0);
+
+  useLayoutEffect(() => {
+    if (!pinned) return;
+    const measure = () => setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track.current);
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, [pinned]);
+
+  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const x = useTransform(smooth, [0, 1], [0, -dist]);
+
+  return (
+    <section className="journey" id="journey">
+      <div className="wrap head">
+        <div>
+          <Reveal className="label">What we do</Reveal>
+          <Lines lines={['One journey,', <em key="e">four stages.</em>]} />
+        </div>
+        <Reveal as="p" delay={0.2}>Every student moves from self-understanding to a confident application, with coaching alongside the whole way.</Reveal>
+      </div>
+      {pinned ? (
+        <div ref={outer} style={{ height: `calc(100vh + ${dist}px)` }}>
+          <div className="pin">
+            <motion.div ref={track} className="track" style={{ x }}>
+              {stages.map((s) => <Stage key={s.n} s={s} />)}
+              <Always />
+            </motion.div>
+            <div className="bar"><motion.i style={{ scaleX: smooth }} /></div>
           </div>
         </div>
-        <FadeUp className="throughout"><span>Supported throughout</span><strong>Confidence &amp; Readiness Coaching</strong></FadeUp>
-      </div>
+      ) : (
+        <div ref={outer} className="track stacked">
+          {stages.map((s) => <Reveal key={s.n}><Stage s={s} /></Reveal>)}
+          <Reveal><Always /></Reveal>
+        </div>
+      )}
     </section>
   );
 }
