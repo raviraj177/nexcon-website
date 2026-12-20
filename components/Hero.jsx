@@ -21,8 +21,8 @@ export default function Hero() {
             Career guidance, mentorship and university strategy for students who want to choose with clarity, not pressure.
           </motion.p>
           <motion.div className="row" {...up(0.85)}>
-            <Link href="/#contact" className="btn solid">Book a conversation <span className="arr">→</span></Link>
-            <Link href="/services" className="btn">See how it works</Link>
+            <Link href="/contact/" className="btn solid">Book a conversation <span className="arr">→</span></Link>
+            <Link href="/services/" className="btn">See how it works</Link>
           </motion.div>
           <motion.div className="cue" {...up(1.1)}><i />Scroll</motion.div>
         </div>
