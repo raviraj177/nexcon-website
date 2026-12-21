@@ -13,8 +13,8 @@ function Person({ m, file, flip }) {
   return (
     <section className={`pad flush person${flip ? ' flip' : ''}`}>
       <div className="wrap split top">
-        <div className="sticky portrait">
-          <Picture className="tall" tone={m.tone} src={photo('about', file)} alt={m.name} label={m.name} slot={`images/about/${file}.jpg`} person drift={4} />
+        <div className="portrait">
+          <Picture className="round" tone={m.tone} src={photo('about', file)} alt={m.name} label={m.name} slot={`images/about/${file}.jpg`} person drift={0} />
           <span className="portrait-tag">{m.role}</span>
         </div>
         <div className="person-text">
