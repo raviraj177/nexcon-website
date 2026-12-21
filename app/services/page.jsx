@@ -1,56 +1,60 @@
 import Link from 'next/link';
 import { Cta, PageHero } from '../../components/Blocks';
-import { servicePages, stages, throughout } from '../../components/content';
+import { servicePages, services, servicesIntro, stages } from '../../components/content';
 import { Lines, Picture, Reveal } from '../../components/motion';
+import { photo } from '../../components/photos';
+import ServiceArt from '../../components/ServiceArt';
 
 export const metadata = { title: 'Services' };
-const tones = ['navy', 'sand', 'clay', 'dusk'];
+
+// Tones laid out so no two neighbours in a row or column share one.
+const tones = ['navy', 'sand', 'clay', 'clay', 'navy', 'sand', 'sand', 'clay', 'navy'];
 
 export default function Services() {
   return (
     <>
-      <PageHero label="Our services" lines={['We don’t just tell you', <>what to do. We <em>plan it</em></>, 'with you.']}
-        lede="Personalised career guidance and life coaching for students, professionals and adults at every stage of their journey, in four stages with coaching throughout.">
-        <Reveal delay={0.8} as="ol" className="steps">
-          {stages.map((s) => <li key={s.n}><a href={`#${s.name.toLowerCase()}`} className="ul">{s.name}</a></li>)}
-        </Reveal>
-      </PageHero>
+      <PageHero label={servicesIntro.label}
+        lines={['We don’t just tell you', 'what to do, we', <><em>PLAN</em> it with you</>]}
+        lede={servicesIntro.text} />
 
-      {stages.map((s, i) => (
-        <section key={s.n} id={s.name.toLowerCase()} className={`stage-row ${i % 2 ? 'flip' : ''}`}>
-          <div className="wrap split">
-            <div className="sticky">
-              <Reveal className="label">{s.n} · {s.name}</Reveal>
-              <Lines lines={[s.line]} />
-              <Reveal as="ul" className="chips" delay={0.15}>{s.items.map((x) => <li key={x}>{x}</li>)}</Reveal>
-              <Picture tone={tones[i]} label="" className="wide" drift={5} />
-            </div>
-            <div className="offers">
-              {s.services.map(([t, who, d], j) => (
-                <Reveal key={t} delay={j * 0.1} className="offer">
-                  <h3>{t}</h3><p className="meta">{who}</p><p>{d}</p>
-                </Reveal>
-              ))}
-              {s.more.length > 0 && (
-                <Reveal className="more">
-                  {s.more.map(([t, h]) => <Link key={h} href={h} className="ul">{t} →</Link>)}
-                </Reveal>
-              )}
-            </div>
+      <section className="pad flush svc-wrap">
+        <div className="wrap">
+          <div className="svc-head">
+            <Reveal className="label">Nine ways we help</Reveal>
           </div>
-        </section>
-      ))}
+          <ol className="svc-grid">
+            {services.map((s, i) => (
+              <Reveal as="li" key={s.photo} delay={(i % 3) * 0.12} className="svc">
+                <Picture tone={tones[i]} src={photo('services', s.photo)} alt={s.title}
+                  art={<ServiceArt name={s.art} />} drift={4} />
+                <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.title}</h3>
+                <p className="who">{s.who}</p>
+                <p>{s.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <section className="always-row pad">
-        <div className="wrap split">
-          <div>
-            <Reveal className="label">Supported throughout</Reveal>
-            <Lines lines={[throughout.title]} />
+      <section className="journey-dark pad">
+        <div className="wrap">
+          <div className="head-row">
+            <div>
+              <Reveal className="label">How the journey runs</Reveal>
+              <Lines lines={['Four stages,', <em key="e">one plan.</em>]} />
+            </div>
+            <Reveal as="p" delay={0.1} className="body">Every service above sits inside one of four stages, with life coaching alongside the whole way.</Reveal>
           </div>
-          <div>
-            <Reveal as="p" className="meta">{throughout.sub}</Reveal>
-            <Reveal as="p" delay={0.1} className="body">{throughout.text}</Reveal>
-          </div>
+          <ol className="how">
+            {stages.map((s, i) => (
+              <Reveal as="li" key={s.n} delay={i * 0.1}>
+                <span className="no">{s.n}</span>
+                <h3>{s.name}</h3>
+                <p>{s.line}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </section>
 
