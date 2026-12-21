@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { PageHero } from '../../../components/Blocks';
 import { internships as d, servicePages } from '../../../components/content';
 import { HowSteps, Orbit, WhyBoxes } from '../../../components/Internships';
 import { Lines, Picture, Reveal, Words } from '../../../components/motion';
 import { photo } from '../../../components/photos';
+import ServiceHero from '../../../components/ServiceHero';
 import ValueIcon from '../../../components/ValueIcon';
 
 export const metadata = { title: 'Internships' };
@@ -12,7 +12,11 @@ export default function Internships() {
   const others = servicePages.filter(([, h]) => h !== '/services/internships/');
   return (
     <>
-      <PageHero label="Internships" lines={['Internship', <em key="e">opportunities</em>]} lede={d.intro} />
+      <ServiceHero src={photo('heroes', 'internships')} lines={['Internship', <em key="e">opportunities</em>]} />
+
+      <section className="svc-intro">
+        <div className="wrap"><Reveal as="p" className="lede">{d.intro}</Reveal></div>
+      </section>
 
       {/* Two pathways */}
       <section className="pad flush">

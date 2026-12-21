@@ -180,18 +180,6 @@ export const detail = {
     quotes: [2, 3, 4],
     cta: ['Ready to start your career exploration?', 'Pick a field you’re curious about and we’ll find someone to shadow.', 'Apply for job shadowing'],
   },
-  'youth-opportunities': {
-    title: 'Youth opportunities', head: ['Youth impact', 'opportunities.'],
-    intro: 'Programs that build community impact and a portfolio young people can be proud of.',
-    tracks: [
-      ['Young Diplomats Program', 'A NexCon × Kalpataru initiative that builds diplomatic skills, global awareness and leadership in young people. Since September 2024 it has taught 20+ children aged 9 to 14, including special camps, in two-hour Saturday classes for junior and senior batches. We’re looking for more facilitator volunteers.'],
-      ['Udaan', 'Planned career awareness workshops for students in private and public schools, broadening their understanding of career paths and building skills for the future.'],
-    ],
-    lists: [
-      ['What these programs offer', ['Community impact', 'Build your portfolio', 'Eligibility and compliance', 'Clear guidelines', 'Apply with confidence']],
-    ],
-    cta: ['Volunteer or take part.', 'Want to facilitate a Young Diplomats class or bring Udaan to your school? Get in touch.', 'Contact us'],
-  },
 };
 
 // Services page: the nine services in a 3 by 3 grid, worded exactly as sent for the page.
@@ -253,4 +241,24 @@ export const internships = {
   why: [['Dual-track', 'Two pathways'], ['Real experience'], ['End-to-end support']],
   whyClose: 'Whether you want to build your skills or land your first internship, NexCon is your trusted partner.',
   close: 'Apply today or book a free call with our team.',
+};
+
+// Youth opportunities page (/services/youth-opportunities). Wording exactly as sent for this page (Dec 21 2026).
+// Photos: public/images/youth-opportunities/udaan-1 … udaan-6 (see the README there).
+export const youth = {
+  title: 'YOUTH OPPORTUNITIES',
+  impactTitle: 'Youth Impact Opportunities',
+  impact: [['Community Impact'], ['Build Your Portfolio'], ['Featured Programs']],
+  diplomatsTitle: 'Young Diplomats Program',
+  diplomats: [
+    'The NexCon x Kalpataru - Young Diplomats Program is a collaborative initiative designed to cultivate diplomatic skills, global awareness, and leadership qualities among young participants. It merges NexCon’s expertise in career and technical education with Kalpataru’s mission to foster social impact and sustainable development, creating a unique program that equips youth with critical skills for global engagement.',
+    'We have taught 20+ kids from the ages 9-14 since September 2024, taking special camps as well. We conduct classes for 2 hours every Saturday for two batches: juniors and seniors. We aim to continue with this skill development initiative and are currently looking for more facilitator volunteers.',
+  ],
+  // Figures lifted from the paragraph above, shown as a strip under it.
+  facts: [['20+', 'kids'], ['9-14', 'ages'], ['2 hours', 'every Saturday'], ['September 2024', 'since']],
+  udaanTitle: 'Udaan',
+  udaan: 'We plan to conduct career awareness workshops in both private and public schools to promote career literacy and broaden students\' understanding of the diverse opportunities and pathways available to them. In today’s fast-paced, competitive world, it is essential for younger generations to continuously learn and upskill to thrive. Being well-informed is perhaps the greatest asset they can have in pursuing their dreams and aspirations, and these workshops are designed to empower them with the knowledge they need to navigate their future confidently.',
+  udaanPhotos: ['udaan-1', 'udaan-2', 'udaan-3', 'udaan-4', 'udaan-5', 'udaan-6'],
+  eligibilityTitle: 'Eligibility & Compliance',
+  eligibility: [['Clear Guidelines'], ['Apply with Confidence'], ['Pricing']],
 };

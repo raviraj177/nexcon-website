@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Cta, PageHero, Quote } from '../../../components/Blocks';
+import { Cta, Quote } from '../../../components/Blocks';
 import { detail, servicePages, testimonials } from '../../../components/content';
 import { Lines, Reveal } from '../../../components/motion';
+import { photo } from '../../../components/photos';
+import ServiceHero from '../../../components/ServiceHero';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,7 +22,15 @@ export default async function ServiceDetail({ params }) {
   const others = servicePages.filter(([, h]) => !h.includes(`/${slug}/`));
   return (
     <>
-      <PageHero label={d.title} lines={[d.head[0], <em key="e">{d.head[1]}</em>]} lede={d.intro} />
+      <ServiceHero src={photo('heroes', slug)} tone={slug === 'mentorship' ? 'navy' : 'sand'}
+        lines={[d.title.split(' ').slice(0, -1).join(' '), <em key="e">{d.title.split(' ').at(-1)}</em>]} />
+
+      <section className="svc-intro">
+        <div className="wrap">
+          <Lines lines={[d.head[0], <em key="e">{d.head[1]}</em>]} />
+          <Reveal as="p" delay={0.2} className="lede">{d.intro}</Reveal>
+        </div>
+      </section>
 
       {d.tracks.length > 0 && (
         <section className="pad flush">
