@@ -28,7 +28,7 @@ export default function Services() {
                 <Picture tone={tones[i]} src={photo('services', s.photo)} alt={s.title}
                   art={<ServiceArt name={s.art} />} drift={4} />
                 <span className="no">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{s.title}</h3>
+                <h3>{s.href ? <Link href={s.href} className="svc-link">{s.title} <span className="arr" aria-hidden="true">→</span></Link> : s.title}</h3>
                 <p className="who">{s.who}</p>
                 <p>{s.text}</p>
               </Reveal>

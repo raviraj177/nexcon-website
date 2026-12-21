@@ -142,27 +142,6 @@ export const faqs = [
 
 // Detail pages under /services. Each has an intro, steps, lists and a closing call to action.
 export const detail = {
-  internships: {
-    title: 'Internships', head: ['Real work,', 'real growth.'],
-    intro: 'At NexCon, we offer two pathways to help you gain real-world experience, build your profile and move closer to your career goals.',
-    tracks: [
-      ['Skillsphere program', 'Curated learning and real-time startup experience: a guided internship model combining structured learning with real-time projects at startups. Perfect for first-time interns to build skills, gain clarity and grow with mentorship.'],
-      ['Internship placement support', 'Personalised internship matching through our network, with resume, interview prep and end-to-end guidance, designed to help you access credible opportunities that fit your goals.'],
-    ],
-    stepsTitle: 'How it works',
-    steps: [
-      ['Discover your path', 'Fill out a short form so we can understand your background, interests and goals.'],
-      ['Build your profile', 'We create a professional, ATS-optimised resume and prepare you for interviews.'],
-      ['Explore opportunities', 'Based on your profile, we recommend curated learning experiences or connect you to relevant openings through our network.'],
-      ['Intern, learn and grow', 'Engage in real work, gain mentorship, and finish with new skills, experience and a certificate.'],
-    ],
-    lists: [
-      ['Who is it for?', ['Undergraduate and postgraduate students', 'Recent graduates exploring work experience', 'Students looking for remote, hybrid or offsite options', 'First-time interns or those switching domains']],
-      ['Why choose NexCon internships?', ['Dual-track: two pathways', 'Real experience', 'End-to-end support']],
-    ],
-    note: 'We collaborate with a wide range of esteemed companies to provide high-quality internship placements. A full list of partner companies is coming soon.',
-    cta: ['Build your skills or land your first internship.', 'Whether you want to build your skills or land your first internship, NexCon is your trusted partner. Apply today or book a free call with our team.', 'Apply now'],
-  },
   mentorship: {
     title: 'Mentorship & counselling', head: ['Guidance from', 'people who’ve been there.'],
     intro: 'At NexCon, we offer two support systems to guide you through academic and professional decisions.',
@@ -226,7 +205,7 @@ export const servicesIntro = {
 export const services = [
   { photo: 'resume', art: 'resume', title: 'Resume creation (ATS-Friendly)', who: 'All age groups',
     text: 'ATS-optimized, professionally formatted resume with keyword-rich content' },
-  { photo: 'internship', art: 'internship', title: 'Internship support', who: 'High school, undergraduate and postgraduate students',
+  { photo: 'internship', art: 'internship', href: '/services/internships/', title: 'Internship support', who: 'High school, undergraduate and postgraduate students',
     text: 'End-to-end internship support, including career consultation, profile enhancement, application assistance and finalization' },
   { photo: 'psychometric', art: 'psychometric', title: 'Psychometric test and career analysis', who: 'High schoolers, undergraduates, postgraduates and working professionals',
     text: 'Backed by 25+ years of industry expertise, our psychometric assessments offers in-depth insights into your aptitude, interests and personality, followed by a personalized career roadmap and a one-on-one expert counseling session' },
@@ -243,3 +222,35 @@ export const services = [
   { photo: 'comprehensive-package', art: 'summit', title: 'Comprehensive career guidance package', who: 'For students from Grades 8 to 12 and undergraduate students',
     text: 'Expert career guidance including university shortlisting, profile building, leadership development, career exploration, SAT/IELTS prep, application support and life coaching to ensure emotional and strategic readiness for success' },
 ];
+
+// Internship opportunities page (/services/internships). Wording exactly as sent for this page.
+export const internships = {
+  title: 'INTERNSHIP OPPORTUNITIES',
+  intro: 'At NexCon, we offer two pathways to help you gain real-world experience, build your profile and move closer to your career goals:',
+  pathways: [
+    { photo: 'skillsphere', icon: 'Skillsphere program', title: 'Skillsphere program', kicker: 'Curated learning and real-time startup experience',
+      text: 'A guided internship model combining structured learning with real-time projects at startups. Perfect for first-time interns to build skills, gain clarity, and grow with mentorship.' },
+    { photo: 'placement', icon: 'Internship placement support', title: 'Internship placement support',
+      text: 'Personalized internship matching through our network, with resume, interview prep, and end-to-end guidance—designed to help you access credible opportunities that fit your goals.' },
+  ],
+  howLabel: 'How It Works',
+  howTitle: 'INTERNSHIPS',
+  steps: [
+    ['Discover your path', 'Fill out a short form so we can understand your background, interests and goals.'],
+    ['Build your profile', 'We create a professional, ATS-optimized resume and prepare you for interviews.'],
+    ['Explore opportunities', 'Based on your profile, we recommend curated learning experiences or connect you to relevant openings through our network'],
+    ['Intern, learn and grow', 'Engage in real work, gain mentorship, and finish with new skills, experience, and a certificate.'],
+  ],
+  whoTitle: 'Who is it for?',
+  who: [
+    'Undergraduate and postgraduate students',
+    'Recent graduates exploring work experience',
+    'Students looking for remote, hybrid or offsite options',
+    'First-time interns or those switching domains',
+  ],
+  partners: ['We collaborate with a wide range of esteemed companies to provide you with high-quality internship placements.', 'Check back soon for a full list of our partner companies.'],
+  whyTitle: 'Why Choose NexCon Internships?',
+  why: [['Dual-track', 'Two pathways'], ['Real experience'], ['End-to-end support']],
+  whyClose: 'Whether you want to build your skills or land your first internship, NexCon is your trusted partner.',
+  close: 'Apply today or book a free call with our team.',
+};
