@@ -1,44 +1,62 @@
 import { Cta, PageHero } from '../../components/Blocks';
-import { story, team, values } from '../../components/content';
-import { Lines, Picture, Reveal } from '../../components/motion';
+import { story, storyClose, team, values } from '../../components/content';
+import { Lines, Picture, Reveal, Words } from '../../components/motion';
 
-export const metadata = { title: 'About' };
+export const metadata = { title: 'About us' };
+
+// One person: photo on one side, role, name, bio and LinkedIn on the other.
+function Person({ m, flip }) {
+  const [first, ...rest] = m.name.split(' ');
+  return (
+    <section className={`pad flush person${flip ? ' flip' : ''}`}>
+      <div className="wrap split top">
+        <div className="sticky">
+          <Picture className="tall" tone={m.tone} src={m.photo} alt={m.name} label={`Photo: ${m.name}`} drift={4} />
+        </div>
+        <div className="person-text">
+          <Reveal className="label">{m.role}</Reveal>
+          <Lines lines={[first, <em key="e">{rest.join(' ')}</em>]} />
+          <Reveal as="p" delay={0.2} className="bio">{m.bio}</Reveal>
+          <Reveal delay={0.3}>
+            <a className="btn small" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span className="arr">↗</span></a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function About() {
+  const [founder, advisor] = team;
   return (
     <>
-      <PageHero label="About us" lines={['Bridging learning', <>and <em>life.</em></>]}
-        lede="NexCon connects knowledge with application, passion with purpose, and ambition with meaningful opportunities." />
+      <PageHero label="About us" lines={['Bridging learning', <>and <em>life.</em></>]} />
 
-      <section className="pad flush">
-        <div className="wrap split top">
-          <div className="sticky">
-            <Reveal className="label">Our story</Reveal>
-            <Picture className="tall" tone="navy" label="Photo: NexCon in action" />
-          </div>
-          <div className="prose">
-            {story.map((p, i) => <Reveal as="p" key={i} className={i === 0 ? 'first' : ''}>{p}</Reveal>)}
-          </div>
-        </div>
-      </section>
+      <Person m={founder} />
 
-      <section className="pad team-wrap">
+      <section className="pad flush story">
         <div className="wrap">
-          <Reveal className="label">The team</Reveal>
-          <Lines lines={['The people', <>behind <em>NexCon.</em></>]} />
-          <div className="team">
-            {team.map((m, i) => (
-              <Reveal key={m.name} delay={i * 0.15} className="member">
-                <Picture tone={m.tone} src={m.photo} alt={m.name} label={`Photo: ${m.name}`} drift={4} />
-                <p className="meta">{m.role}</p>
-                <h3>{m.name}</h3>
-                <p>{m.bio}</p>
-                <a className="ul" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <Reveal className="label">Our story</Reveal>
+          <Words className="story-lead" text={story[0]} />
+          <div className="story-cols">
+            {story.slice(1).map((p, i) => (
+              <Reveal key={i} delay={i * 0.12} className="story-col">
+                <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                <p>{p}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+
+      <section className="story-close center">
+        <div className="wrap">
+          <Lines lines={storyClose[0].split(' ').map((w, i, a) => (i === a.length - 1 ? <em key={w}>{w}</em> : w))} />
+          <Reveal as="p" delay={0.3} className="note-big">{storyClose[1]}</Reveal>
+        </div>
+      </section>
+
+      <Person m={advisor} flip />
 
       <section className="pad values-wrap">
         <div className="wrap">
@@ -51,7 +69,7 @@ export default function About() {
         </div>
       </section>
 
-      <Cta title={['Explore. Experience.', <em key="e">Empower.</em>]} text="Tell us where you are today. We’ll help you map where you could go next." />
+      <Cta title={['Ready to', <em key="e">get started?</em>]} text="Tell us where you are today. We’ll help you map where you could go next." button="Get started" />
     </>
   );
 }
