@@ -95,7 +95,8 @@ export const team = [
     bio: "Shruti Kaul is an experienced business professional with expertise in career development and education. With a Master's in Information Management and an MBA, she has a strong foundation in business strategy, marketing, and student counselling. Having worked with leading institutions, Shruti has helped individuals unlock their full potential. As an Advisor at NexCon, she leverages her insights and practical approach to guide students and professionals in navigating and advancing their careers." },
 ];
 
-export const values = ['Clarity first', 'Purpose over prestige', 'Own your path', 'Respect every hour', 'Grow daily'];
+// Rishab picked these four for the About us page (Dec 21 2026). 'Grow daily' was dropped.
+export const values = ['Clarity first', 'Purpose over prestige', 'Own your path', 'Respect every hour'];
 
 // What NexCon has actually done, from the original site.
 export const work = [
