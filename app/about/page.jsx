@@ -1,17 +1,21 @@
 import { Cta, PageHero } from '../../components/Blocks';
 import { story, storyClose, team, values } from '../../components/content';
 import { Lines, Picture, Reveal, Words } from '../../components/motion';
+import { photo } from '../../components/photos';
+import ValueIcon from '../../components/ValueIcon';
 
 export const metadata = { title: 'About us' };
 
 // One person: photo on one side, role, name, bio and LinkedIn on the other.
-function Person({ m, flip }) {
+// Photos come from public/images/about/ (see the README there).
+function Person({ m, file, flip }) {
   const [first, ...rest] = m.name.split(' ');
   return (
     <section className={`pad flush person${flip ? ' flip' : ''}`}>
       <div className="wrap split top">
-        <div className="sticky">
-          <Picture className="tall" tone={m.tone} src={m.photo} alt={m.name} label={`Photo: ${m.name}`} drift={4} />
+        <div className="sticky portrait">
+          <Picture className="tall" tone={m.tone} src={photo('about', file)} alt={m.name} label={m.name} slot={`images/about/${file}.jpg`} person drift={4} />
+          <span className="portrait-tag">{m.role}</span>
         </div>
         <div className="person-text">
           <Reveal className="label">{m.role}</Reveal>
@@ -32,7 +36,7 @@ export default function About() {
     <>
       <PageHero label="About us" lines={['Bridging learning', <>and <em>life.</em></>]} />
 
-      <Person m={founder} />
+      <Person m={founder} file="founder" />
 
       <section className="pad flush story">
         <div className="wrap">
@@ -41,6 +45,7 @@ export default function About() {
           <div className="story-cols">
             {story.slice(1).map((p, i) => (
               <Reveal key={i} delay={i * 0.12} className="story-col">
+                <Picture tone={['sand', 'clay', 'navy'][i]} src={photo('about', `story-${i + 1}`)} alt="" label={`Our story ${i + 1}`} slot={`images/about/story-${i + 1}.jpg`} drift={5} />
                 <span className="no">{String(i + 1).padStart(2, '0')}</span>
                 <p>{p}</p>
               </Reveal>
@@ -56,14 +61,14 @@ export default function About() {
         </div>
       </section>
 
-      <Person m={advisor} flip />
+      <Person m={advisor} file="advisor" flip />
 
       <section className="pad values-wrap">
         <div className="wrap">
           <Reveal className="label">Core values</Reveal>
           <ol className="values">
             {values.map((v, i) => (
-              <Reveal as="li" key={v} delay={i * 0.08}><span>{String(i + 1).padStart(2, '0')}</span>{v}</Reveal>
+              <Reveal as="li" key={v} delay={i * 0.08}><span>{String(i + 1).padStart(2, '0')}</span><b>{v}</b><ValueIcon name={v} /></Reveal>
             ))}
           </ol>
         </div>
