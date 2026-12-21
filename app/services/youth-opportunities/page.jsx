@@ -4,6 +4,7 @@ import { WhyBoxes } from '../../../components/Internships';
 import { Lines, Reveal } from '../../../components/motion';
 import { photo } from '../../../components/photos';
 import ServiceHero from '../../../components/ServiceHero';
+import Slides from '../../../components/Slides';
 import UdaanStrip from '../../../components/Udaan';
 
 export const metadata = { title: 'Youth opportunities' };
@@ -20,10 +21,10 @@ export default function YouthOpportunities() {
         lines={['Youth', <em key="e">opportunities</em>]} />
 
       {/* Youth Impact Opportunities */}
-      <section className="pad why-wrap">
+      <section className="pad why-wrap impact">
         <div className="wrap">
           <Lines lines={twoLines(d.impactTitle)} />
-          <WhyBoxes items={d.impact} />
+          <Slides items={d.impact} label={d.impactTitle} />
         </div>
       </section>
 
