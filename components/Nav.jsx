@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { nav } from './content';
+import { nav, servicePages } from './content';
 import { ease, easeInOut } from './motion';
 
 const norm = (p) => (p || '/').replace(/\/?$/, '/');
@@ -26,11 +26,13 @@ export default function Nav() {
   }, [open]);
   useEffect(() => setOpen(false), [path]);
   const close = () => setOpen(false);
+  // Service pages open on a dark photo hero, so the bar starts light there.
+  const over = servicePages.some(([, h]) => path === h);
   const here = (h) => (h === '/' ? path === '/' : path.startsWith(h));
 
   return (
     <>
-      <header className={`nav ${solid ? 'solid' : ''} ${hidden && !open ? 'away' : ''} ${open ? 'open' : ''}`}>
+      <header className={`nav ${solid ? 'solid' : ''} ${over && !solid ? 'over' : ''} ${hidden && !open ? 'away' : ''} ${open ? 'open' : ''}`}>
         <div className="wrap">
           <Link href="/" className="logo" onClick={close}>Nex<b>con</b></Link>
           <nav className="links" aria-label="Main">
