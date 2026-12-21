@@ -588,3 +588,26 @@ figcaption span{display:block;color:var(--muted)}
   .udaan-track>li[aria-hidden]{display:none}
   .udaan-card{scroll-snap-align:start}
 }
+
+/* youth impact slides */
+.slides-track{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scroll-padding:0 var(--pad)}
+.slides-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(62%,760px);scroll-snap-align:start;aspect-ratio:16/10;border-radius:10px;padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;color:var(--ivory);position:relative;overflow:hidden}
+.slide.tone-sand{color:var(--navy)}
+.slide h3{font-size:clamp(36px,4.4vw,72px);line-height:1;margin-top:auto}
+.slide-no{font-size:13px;letter-spacing:.08em;opacity:.75}
+.slide-no small{opacity:.6;font-size:inherit}
+.slide-icon{margin-top:clamp(24px,3vw,40px);width:clamp(84px,8vw,120px);height:clamp(84px,8vw,120px);border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:.95;transition:transform .7s var(--ease),background .5s}
+.slide-icon .value-icon{width:55%;height:55%}
+.slide:hover .slide-icon{transform:rotate(-8deg) scale(1.06);background:rgba(245,241,234,.12)}
+.slide .value-icon{stroke:currentColor;stroke-width:1.1}
+.slide.tone-navy .value-icon{stroke:var(--orange)}
+.slides-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px}
+.dots{display:flex;gap:10px}
+.dots button{width:28px;height:3px;border:0;background:var(--line);cursor:pointer;transition:background .4s,width .5s var(--ease)}
+.dots button.on{background:var(--orange);width:56px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .4s,color .4s,opacity .4s}
+.arrows button:hover:not(:disabled){background:var(--ink);color:var(--ivory)}
+.arrows button:disabled{opacity:.25;cursor:default}
+@media (max-width:700px){.slide{flex-basis:86%;aspect-ratio:4/5}}

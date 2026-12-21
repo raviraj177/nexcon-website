@@ -32,7 +32,7 @@ const icons = {
   // Impact: people joined around a heart; a portfolio folder; a ribbon star.
   'Community Impact': ['M24 6a5 5 0 1 1 0 10a5 5 0 1 1 0-10', 'M8 14a4 4 0 1 1 0 8a4 4 0 1 1 0-8', 'M40 14a4 4 0 1 1 0 8a4 4 0 1 1 0-8', 'M15 34c1-7 5-11 9-11s8 4 9 11', 'M2 33c.8-4.5 3-7 6-7s4.5 1.5 5.5 3.5', 'M46 33c-.8-4.5-3-7-6-7s-4.5 1.5-5.5 3.5', 'M24 44l-6-6a3.5 3.5 0 0 1 6-3.5a3.5 3.5 0 0 1 6 3.5z'],
   'Build Your Portfolio': ['M4 14h14l4 5h22v23H4z', 'M4 14V9h12l4 5', 'M14 33l6-6 5 4 9-9', 'M28 22h6v6'],
-  'Featured Programs': ['M24 4l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.3L24 32.2l-11 5.8 2.1-12.3-8.9-8.7 12.3-1.8z', 'M24 12v4M24 24h.01'],
+  'Featured Programs': ['M24 4l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.3L24 32.2l-11 5.8 2.1-12.3-8.9-8.7 12.3-1.8z'],
   // Eligibility: a checklist, a paper plane, a price tag.
   'Clear Guidelines': ['M10 6h28v38H10z', 'M18 3h12v6H18z', 'M16 18l2.5 2.5L23 16', 'M27 18h6', 'M16 28l2.5 2.5L23 26', 'M27 28h6', 'M16 37h17'],
   'Apply with Confidence': ['M44 4L4 21l15 6 6 15z', 'M44 4L19 27', 'M19 27v10l6-5'],
