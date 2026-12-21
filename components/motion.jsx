@@ -87,7 +87,8 @@ export function Counter({ to }) {
 
 // Image slot: wipes open, settles from a slight zoom and drifts on scroll.
 // Pass `src` and `alt` once real photos are ready; until then it shows a toned plate.
-export function Picture({ src, alt = '', label, tone = 'navy', className = '', drift = 8 }) {
+// `slot` names the file to add, shown on the empty placeholder.
+export function Picture({ src, alt = '', label, tone = 'navy', className = '', drift = 8, slot, person = false }) {
   const ref = useRef(null);
   const calm = useCalm();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -99,7 +100,15 @@ export function Picture({ src, alt = '', label, tone = 'navy', className = '', d
         transition={{ duration: 1.5, ease: easeInOut }}>
         <motion.div className={`plate tone-${tone}`} style={{ y }}
           variants={{ hide: { scale: 1.18 }, show: { scale: 1 } }} transition={{ duration: 2, ease }}>
-          {src ? <img src={src} alt={alt} loading="lazy" /> : <span>{label}</span>}
+          {src ? <img src={src} alt={alt} loading="lazy" /> : slot ? (
+            <span className="slot">
+              {person
+                ? <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8" /><path d="M8 42c2.5-8.5 8.6-13 16-13s13.5 4.5 16 13" /></svg>
+                : <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" /><circle cx="17" cy="20" r="3.5" /><path d="M6 33l11-9 8 6 6-5 11 9" /></svg>}
+              <span>{label}</span>
+              <small>{slot}</small>
+            </span>
+          ) : <span>{label}</span>}
         </motion.div>
       </motion.div>
     </motion.div>
