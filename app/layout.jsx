@@ -2,6 +2,7 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/manrope';
 import './globals.css';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import Providers from '../components/Providers';
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
           <main id="main">{children}</main>
           <Footer />
         </Providers>
+        <SpeedInsights />
       </body>
     </html>
   );

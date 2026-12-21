@@ -1,67 +1,213 @@
 // All site wording lives here, so it can be edited without touching the layout.
+// Text is carried over from the original nexcon.co.in pages.
 export const email = 'nexcon.co.in@gmail.com';
+export const phones = ['+91 94929 77000', '+91 99496 70000'];
 export const hours = 'Monday to Friday, 9 AM to 6 PM';
 
+export const servicePages = [
+  ['Internships', '/services/internships/'],
+  ['Mentorship & counselling', '/services/mentorship/'],
+  ['Job shadowing', '/services/job-shadowing/'],
+  ['Youth opportunities', '/services/youth-opportunities/'],
+];
+
 export const nav = [
-  ['About', '/#about'],
-  ['Services', '/services'],
-  ['Case studies', '/#cases'],
-  ['Testimonials', '/#testimonials'],
-  ['Contact', '/#contact'],
+  ['About', '/about/'],
+  ['Services', '/services/', servicePages],
+  ['Case studies', '/case-studies/'],
+  ['Testimonials', '/testimonials/'],
+  ['Contact', '/contact/'],
 ];
 
 export const stages = [
   { n: '01', name: 'Discover', line: 'Understand yourself.',
     items: ['Career identification', 'Psychometrics', 'Counselling', 'Career exploration'],
     services: [
-      ['Psychometric test and career analysis', 'In-depth insight into aptitude, interests and personality, followed by a personalised career roadmap and a one-to-one counselling session.'],
-      ['Career guidance package', 'Psychometric testing, a strategy session, pathway planning, skill-building recommendations and college and course mapping.'],
-    ] },
+      ['Psychometric test and career analysis', 'High schoolers, undergraduates, postgraduates and working professionals', 'Backed by 25+ years of industry expertise, our psychometric assessments offer in-depth insights into your aptitude, interests and personality, followed by a personalised career roadmap and a one-on-one expert counselling session.'],
+      ['Career guidance package', 'One-time support', 'Focused career guidance through psychometric testing, a one-on-one strategy session, career pathway planning, skill-building recommendations, and personalised college and course mapping to support informed decision-making.'],
+    ],
+    more: [['Mentorship & counselling', '/services/mentorship/']] },
   { n: '02', name: 'Experience', line: 'Try before you decide.',
     items: ['Immersion programs', 'Founder mentorship', 'Job shadowing', 'Industry exposure'],
     services: [
-      ['Internship support', 'End-to-end support for high school, undergraduate and postgraduate students: consultation, profile enhancement, applications and finalisation.'],
-      ['Peer advisory network', 'Mentorship from recent university alumni on applications, essays, interviews and campus life. From students, for students.'],
-    ] },
+      ['Internship support', 'High school, undergraduate and postgraduate students', 'End-to-end internship support, including career consultation, profile enhancement, application assistance and finalisation.'],
+      ['Peer advisory network', 'University applicants', 'From students, for students. Personalised mentorship from top university alumni, covering applications, essays, interview tips and campus insights.'],
+    ],
+    more: [['Internships', '/services/internships/'], ['Job shadowing', '/services/job-shadowing/']] },
   { n: '03', name: 'Build', line: 'Turn curiosity into capability.',
     items: ['Capstone projects', 'Research', 'Leadership', 'Portfolio development', 'Profile building'],
     services: [
-      ['Career roadmap and planning', 'Subject and extracurricular planning, university shortlisting, and skills built through internships and short projects.'],
-      ['Resume creation', 'A professionally formatted, ATS-friendly resume with clear, keyword-rich content.'],
-    ] },
+      ['Career roadmap and planning', 'Grades 8 to 12 and undergraduate students', 'Personalised career guidance and profile building through subject and extracurricular planning, tailored university shortlisting, and skill enhancement via internships and short projects.'],
+      ['Resume creation (ATS-friendly)', 'All age groups', 'An ATS-optimised, professionally formatted resume with keyword-rich content.'],
+    ],
+    more: [['Youth opportunities', '/services/youth-opportunities/']] },
   { n: '04', name: 'Apply', line: 'Take the next step.',
     items: ['University strategy', 'Applications', 'Essays', 'SAT / ACT / IELTS', 'Interviews'],
     services: [
-      ['Comprehensive guidance package', 'For Grades 8 to 12 and undergraduates: shortlisting, profile building, SAT and IELTS preparation, applications and coaching.'],
-      ['Essay writing support', 'Brainstorming, structure, multiple revisions and university-specific strategy for essays that sound like you.'],
-    ] },
+      ['Comprehensive career guidance package', 'Grades 8 to 12 and undergraduate students', 'Expert career guidance including university shortlisting, profile building, leadership development, career exploration, SAT/IELTS prep, application support and life coaching for emotional and strategic readiness.'],
+      ['Essay writing support', 'High school and undergraduate applicants', 'Expert guidance for impactful essays, including brainstorming, structural improvements, multiple revisions and university-specific strategies.'],
+    ],
+    more: [] },
 ];
 
 export const throughout = {
   title: 'Confidence & readiness coaching',
-  text: 'Emotional readiness matters as much as a strong profile. Coaching runs alongside every stage, for students and their parents.',
+  sub: 'High schoolers, college students, parents and working professionals',
+  text: 'Success isn’t just about qualifications and profile strength. It’s about being emotionally ready to pursue your dreams. Tailored life coaching focuses on emotional readiness, goal-setting, mindset building and long-term success strategies.',
 };
 
 export const stats = [
-  [3000, 'occupations explored'],
-  [250, 'career options mapped'],
+  [3000, 'occupations'],
+  [250, 'career options'],
   [79, 'career pathways'],
 ];
 
+export const intro = [
+  'The landscape of career opportunities is transforming, and true success requires more than academic achievement. It demands vision, strategy and resilience. At NexCon, we offer career guidance, expert career counselling and bespoke life coaching, empowering individuals to craft distinguished, future-ready careers with confidence and authenticity.',
+  'We don’t simply advise, we architect your journey, ensuring you are not only professionally equipped but also emotionally fortified to pursue your ambitions with clarity.',
+];
+
 export const statement =
-  'We don’t push students into a prestigious mould. We help them discover what truly fits, then build the confidence, experience and profile to pursue it.';
+  'We don’t push individuals into a prestigious mould. We help them discover what truly fits them.';
 
-export const why = ['Process-driven', 'Authentic guidance', 'Personalised support', 'Emotional readiness', 'Career satisfaction'];
+export const whyText =
+  'At NexCon, we go beyond career guidance. We cultivate purpose, confidence and lifelong growth. Our mission is to empower students, professionals and individuals at every stage of their journey with strategic career counselling, life coaching and transformative mentorship.';
+export const why = ['Process-driven', 'Authentic career guidance', 'Personalised career support', 'Emotional readiness', 'Career satisfaction'];
 
-// PLACEHOLDERS: replace with real case studies and photos before launch.
-export const cases = [
-  { title: 'From undecided to a clear direction', meta: 'Grade 11 · Discover and Build', tone: 'sand' },
-  { title: 'An internship that shaped a major', meta: 'Undergraduate · Experience', tone: 'navy' },
-  { title: 'A focused shortlist, a confident application', meta: 'Grade 12 · Apply', tone: 'clay' },
+export const universities = ['National University of Singapore', 'London School of Economics', 'New York University', 'Northwestern University', 'Northeastern University', 'Srishti School of Art, Design and Technology', 'Ashoka University'];
+
+export const story = [
+  'In today’s fast-changing world, there’s a gap between what we learn in structured education and the skills needed to succeed in the real world. This isn’t the fault of any one system. It’s a challenge we all face as industries evolve faster than traditional learning can keep up.',
+  'At NexCon, we aim to bridge this divide. We believe education should do more than inform: it should inspire, empower and equip people to step into their future with clarity and confidence. NexCon is built to connect knowledge with application, passion with purpose, and ambition with meaningful opportunities.',
+  'Our mission goes beyond traditional career guidance. We’re here to help individuals build careers that feel right: careers that reflect their values, embrace their strengths and align with their unique definition of success. Whether that path leads to established professions or newly emerging fields, we support every journey with respect, care and purpose.',
+  'NexCon operates on a foundation of integrity, innovation and inclusion. We are an ethical organisation that values your trust, placing privacy at the core of everything we do: your data stays with you. We’re not just a platform; we’re a partner in your growth. Through mentorship, counselling, hands-on experiences and tailored guidance, we help you transform potential into achievement and aspirations into reality.',
+  'Explore. Experience. Empower. At NexCon, we’re creating a future where the bridge between learning and life isn’t just crossed, it’s celebrated.',
 ];
 
-// From the current site. Check wording and permission before launch.
+export const team = [
+  { name: 'Vedika Agarwal', role: 'CEO & Founder', tone: 'sand', photo: null,
+    linkedin: 'https://www.linkedin.com/in/vedika-agarwal-6a03a726a/',
+    bio: 'Vedika Agarwal is driven by a passion for bridging the gap between academic knowledge and real-world application. A Kala Ratna Awardee, published author, poet and entrepreneur, she has founded social enterprises, worked extensively in corporate communications and collaborated with international journals, NGOs and impact-driven organisations. While pursuing her BSc in Economics and Management, she also works at a multinational IT services and consulting company, bringing together corporate expertise with her commitment to education and sustainability.' },
+  { name: 'Shruti Kaul', role: 'Advisor', tone: 'navy', photo: null,
+    linkedin: 'https://www.linkedin.com/in/shrutikauldhar/',
+    bio: 'Shruti Kaul is an experienced business professional with expertise in career development and education. With a Master’s in Information Management and an MBA, she has a strong foundation in business strategy, marketing and student counselling. Having worked with leading institutions, Shruti has helped individuals unlock their full potential. As an Advisor at NexCon, she leverages her insights and practical approach to guide students and professionals in navigating and advancing their careers.' },
+];
+
+export const values = ['Clarity first', 'Purpose over prestige', 'Own your path', 'Respect every hour', 'Grow daily'];
+
+// What NexCon has actually done, from the original site.
+export const work = [
+  { tag: 'Thought leadership', title: 'Career awareness, on stage',
+    text: 'Recognised as a voice in next-gen career development, NexCon addressed an audience of 200+ students on career pathways, strategic decision-making and future readiness.', tone: 'navy' },
+  { tag: 'NexCon × Kalpataru', title: 'Young Diplomats Program',
+    text: 'Builds diplomatic skills, global awareness and leadership in young people. Since September 2024 it has taught 20+ children aged 9 to 14, including special camps, in two-hour Saturday classes for junior and senior batches.', tone: 'clay' },
+  { tag: 'Peer network', title: 'From students, for students',
+    text: 'Students who have completed the college application process and now study at universities in India and abroad guide younger students one-on-one on applications, programme selection, career opportunities and university life.', tone: 'sand' },
+  { tag: 'Coming next', title: 'Udaan',
+    text: 'Planned career awareness workshops for students in private and public schools, broadening their understanding of career paths and building skills for the future.', tone: 'dusk' },
+];
+
+export const peerNetwork = [
+  'The Peer Network connects students who have completed the college application process and are currently studying at various universities or pursuing unique career paths with younger students who are exploring their options for studying abroad or within India.',
+  'Through one-on-one interactions, it offers guidance on university applications, programme selection, career opportunities and navigating life at university. By bridging the gap between current students and aspiring applicants, it empowers younger generations to make informed decisions about their future education and career paths.',
+];
+
+// From the original site. Check permission before launch.
 export const testimonials = [
-  { quote: 'Nexcon provided an incredibly enriching internship experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally.', name: 'Rishi Gupta', role: 'Internship programme' },
-  { quote: 'This step one was so insightful and elaborate. A very scientific approach as well.', name: 'Dr Palavi Kadam', role: 'Parent' },
+  { quote: 'Nexcon provided an incredibly enriching internship experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally. Highly recommended for anyone looking to kickstart their career!', name: 'Rishi Gupta', role: 'Internship' },
+  { quote: 'Thank you so much Vedika. This step one was so insightful and elaborate. A very scientific approach as well.', name: 'Dr Palavi Kadam', role: 'Career guidance' },
+  { quote: 'Shadowing a data analyst showed me what my future could look like. Thank you, NexCon!', name: 'Job shadowing participant', role: 'Job shadowing' },
+  { quote: 'This program gave me a clear direction for my next steps in education and career.', name: 'Job shadowing participant', role: 'Job shadowing' },
+  { quote: 'Learning from my mentor was the highlight of my year!', name: 'Job shadowing participant', role: 'Job shadowing' },
 ];
+
+export const faqs = [
+  ['What is NexCon?', ['NexCon is a platform focused on career development and technical education (CTE). We offer services like job shadowing, internships, mentorship, career counselling and skill assessments to help individuals explore and excel in their chosen fields.']],
+  ['Who can benefit from NexCon’s services?', ['Our services are designed for:'], ['High school and college students exploring career options.', 'Young professionals looking for career guidance and mentorship.', 'Individuals seeking practical exposure to different industries.']],
+  ['What is job shadowing, and how does it work at NexCon?', ['Job shadowing allows participants to observe professionals in real-world settings. NexCon connects you with industry experts, giving you hands-on insights into their daily tasks and responsibilities.']],
+  ['Do you offer virtual or in-person internships?', ['We provide both virtual and in-person internships, depending on the industry and availability. Virtual internships offer flexibility while delivering impactful learning experiences.']],
+  ['How does NexCon’s career counselling service work?', ['Our career counsellors provide personalised guidance by:'], ['Understanding your interests, strengths and goals.', 'Recommending academic or career paths that align with your aspirations.', 'Offering strategies to build a successful career roadmap.', 'Assisting you with college shortlisting and applications.']],
+  ['Are NexCon’s services suitable for beginners with no prior experience?', ['Absolutely. Our programs are designed for all levels, from beginners to those with some experience. We tailor our services to meet your individual needs.']],
+  ['How do I sign up for NexCon programs?', ['You can sign up through our website by:'], ['Browsing available programs.', 'Selecting the service(s) of interest.', 'Completing the registration form and payment, if applicable.']],
+  ['What industries do your programs cover?', ['We cover a range of industries, including:'], ['Technology', 'Healthcare', 'Business and finance', 'Creative arts', 'Marketing and communications']],
+  ['What is the duration of your programs?', ['The duration varies depending on the program, industry and the partner company.']],
+  ['How does mentorship and counselling work at NexCon?', ['Our mentorship and counselling programs pair participants with experienced professionals who provide:'], ['Career advice.', 'Industry insights and networking opportunities.', 'Guidance on navigating challenges and achieving goals.', 'University shortlisting and applications.']],
+  ['What are skill assessments, and why are they important?', ['Skill assessments evaluate your current abilities and help us identify areas where you can improve. They are a great starting point for career planning.']],
+  ['Can I get a letter of recommendation from NexCon?', ['Yes. Upon successful completion of our programs, we provide letters of recommendation based on your performance and participation.']],
+  ['How can I contact NexCon for additional queries?', [`Email ${'nexcon.co.in@gmail.com'}, or call +91 94929 77000 or +91 99496 70000.`]],
+];
+
+// Detail pages under /services. Each has an intro, steps, lists and a closing call to action.
+export const detail = {
+  internships: {
+    title: 'Internships', head: ['Real work,', 'real growth.'],
+    intro: 'At NexCon, we offer two pathways to help you gain real-world experience, build your profile and move closer to your career goals.',
+    tracks: [
+      ['Skillsphere program', 'Curated learning and real-time startup experience: a guided internship model combining structured learning with real-time projects at startups. Perfect for first-time interns to build skills, gain clarity and grow with mentorship.'],
+      ['Internship placement support', 'Personalised internship matching through our network, with resume, interview prep and end-to-end guidance, designed to help you access credible opportunities that fit your goals.'],
+    ],
+    stepsTitle: 'How it works',
+    steps: [
+      ['Discover your path', 'Fill out a short form so we can understand your background, interests and goals.'],
+      ['Build your profile', 'We create a professional, ATS-optimised resume and prepare you for interviews.'],
+      ['Explore opportunities', 'Based on your profile, we recommend curated learning experiences or connect you to relevant openings through our network.'],
+      ['Intern, learn and grow', 'Engage in real work, gain mentorship, and finish with new skills, experience and a certificate.'],
+    ],
+    lists: [
+      ['Who is it for?', ['Undergraduate and postgraduate students', 'Recent graduates exploring work experience', 'Students looking for remote, hybrid or offsite options', 'First-time interns or those switching domains']],
+      ['Why choose NexCon internships?', ['Dual-track: two pathways', 'Real experience', 'End-to-end support']],
+    ],
+    note: 'We collaborate with a wide range of esteemed companies to provide high-quality internship placements. A full list of partner companies is coming soon.',
+    cta: ['Build your skills or land your first internship.', 'Whether you want to build your skills or land your first internship, NexCon is your trusted partner. Apply today or book a free call with our team.', 'Apply now'],
+  },
+  mentorship: {
+    title: 'Mentorship & counselling', head: ['Guidance from', 'people who’ve been there.'],
+    intro: 'At NexCon, we offer two support systems to guide you through academic and professional decisions.',
+    tracks: [
+      ['College counselling', 'Expert counsellors, some experienced professionals and some recent successful applicants, help with course selection, profile building and university applications.'],
+      ['Professional mentorship', 'Industry professionals offer real-world insight, career clarity and skill-building tailored to your goals.'],
+    ],
+    stepsTitle: 'How it works',
+    steps: [
+      ['Submit your profile', 'Share your background, interests and goals through a short form.'],
+      ['Expert matching', 'We pair you with a mentor or counsellor based on your needs.'],
+      ['One-on-one sessions', 'Virtual or in-person sessions on academic planning, career clarity or skill development.'],
+      ['Ongoing support', 'Continuous guidance, feedback and practical next steps.'],
+    ],
+    lists: [
+      ['More than career advice: coaching for the real you', ['Career clarity', 'Emotional readiness', 'Real-world connection', 'Authentic growth']],
+    ],
+    note: 'For students and adults seeking emotional clarity, confidence and personal growth, a certified life coach helps with resilience, stress, mindset and life transitions.',
+    cta: ['Find your mentor.', 'Tell us where you are and where you want to go. We’ll match you with the right counsellor or mentor.', 'Get started'],
+  },
+  'job-shadowing': {
+    title: 'Job shadowing', head: ['See the work', 'before you choose it.'],
+    intro: 'Job shadowing lets you observe professionals in real-world settings. NexCon connects you with industry experts for hands-on insight into their daily tasks and responsibilities.',
+    tracks: [],
+    stepsTitle: 'How job shadowing works',
+    steps: [
+      ['Register', 'Sign up and select your area of interest.'],
+      ['Match', 'You’re paired with a mentor in your desired field.'],
+      ['Shadow', 'Observe professionals at work for a day or a week.'],
+      ['Learn', 'Gain real-world insights and clarify your career goals.'],
+    ],
+    lists: [
+      ['Benefits of job shadowing', ['Real-world insights: understand daily responsibilities and industry expectations', 'Networking: build connections with experienced professionals', 'Career clarity: find out whether a career suits you before committing', 'Skill development: see soft and technical skills in action', 'Inspiration: gain confidence and motivation for your future career']],
+      ['Your job shadowing journey', ['Pre-session preparation: a briefing on what to expect and how to prepare', 'Observation days: time with a professional, observing their daily tasks', 'Interactive opportunities: ask questions and learn directly from experts', 'Post-session reflection: evaluate your experience and receive feedback']],
+    ],
+    quotes: [2, 3, 4],
+    cta: ['Ready to start your career exploration?', 'Pick a field you’re curious about and we’ll find someone to shadow.', 'Apply for job shadowing'],
+  },
+  'youth-opportunities': {
+    title: 'Youth opportunities', head: ['Youth impact', 'opportunities.'],
+    intro: 'Programs that build community impact and a portfolio young people can be proud of.',
+    tracks: [
+      ['Young Diplomats Program', 'A NexCon × Kalpataru initiative that builds diplomatic skills, global awareness and leadership in young people. Since September 2024 it has taught 20+ children aged 9 to 14, including special camps, in two-hour Saturday classes for junior and senior batches. We’re looking for more facilitator volunteers.'],
+      ['Udaan', 'Planned career awareness workshops for students in private and public schools, broadening their understanding of career paths and building skills for the future.'],
+    ],
+    lists: [
+      ['What these programs offer', ['Community impact', 'Build your portfolio', 'Eligibility and compliance', 'Clear guidelines', 'Apply with confidence']],
+    ],
+    cta: ['Volunteer or take part.', 'Want to facilitate a Young Diplomats class or bring Udaan to your school? Get in touch.', 'Contact us'],
+  },
+};

@@ -6,9 +6,11 @@ import { useEffect, useState } from 'react';
 import { nav } from './content';
 import { ease, easeInOut } from './motion';
 
+const norm = (p) => (p || '/').replace(/\/?$/, '/');
+
 export default function Nav() {
   const { scrollY } = useScroll();
-  const path = usePathname();
+  const path = norm(usePathname());
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -22,7 +24,9 @@ export default function Nav() {
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [open]);
+  useEffect(() => setOpen(false), [path]);
   const close = () => setOpen(false);
+  const here = (h) => (h === '/' ? path === '/' : path.startsWith(h));
 
   return (
     <>
@@ -30,11 +34,18 @@ export default function Nav() {
         <div className="wrap">
           <Link href="/" className="logo" onClick={close}>Nex<b>con</b></Link>
           <nav className="links" aria-label="Main">
-            {nav.map(([t, h]) => (
-              <Link key={h} href={h} className={`ul ${path === h ? 'here' : ''}`}>{t}</Link>
+            {nav.map(([t, h, sub]) => (
+              <div key={h} className={sub ? 'has-sub' : ''}>
+                <Link href={h} className={`ul ${here(h) ? 'here' : ''}`}>{t}</Link>
+                {sub && (
+                  <div className="sub">
+                    {sub.map(([st, sh]) => <Link key={sh} href={sh} className="ul">{st}</Link>)}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
-          <Link href="/#contact" className="btn small">Get started <span className="arr">→</span></Link>
+          <Link href="/contact/" className="btn small">Get started <span className="arr">→</span></Link>
           <button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             <span /><span />
           </button>
@@ -45,13 +56,20 @@ export default function Nav() {
           <motion.nav className="sheet" aria-label="Mobile"
             initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.8, ease: easeInOut }}>
-            {nav.map(([t, h], i) => (
-              <span className="mask" key={h}>
-                <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }}
-                  transition={{ delay: 0.25 + 0.06 * i, duration: 0.8, ease }}>
-                  <Link href={h} onClick={close}>{t}</Link>
-                </motion.span>
-              </span>
+            {[['Home', '/'], ...nav].map(([t, h, sub], i) => (
+              <div key={h}>
+                <span className="mask">
+                  <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }}
+                    transition={{ delay: 0.25 + 0.06 * i, duration: 0.8, ease }}>
+                    <Link href={h} onClick={close}>{t}</Link>
+                  </motion.span>
+                </span>
+                {sub && (
+                  <motion.div className="sheet-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
+                    {sub.map(([st, sh]) => <Link key={sh} href={sh} onClick={close}>{st}</Link>)}
+                  </motion.div>
+                )}
+              </div>
             ))}
           </motion.nav>
         )}
