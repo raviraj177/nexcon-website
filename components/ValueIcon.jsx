@@ -8,8 +8,8 @@ const icons = {
   'Clarity first': ['M24 6a18 18 0 1 1 0 36a18 18 0 1 1 0-36', 'M24 15a9 9 0 1 1 0 18a9 9 0 1 1 0-18', 'M24 2v8M24 38v8M2 24h8M38 24h8'],
   // Purpose over prestige: a compass needle pointing its own way.
   'Purpose over prestige': ['M24 4a20 20 0 1 1 0 40a20 20 0 1 1 0-40', 'M31 17l-4.5 9.5L17 31l4.5-9.5z', 'M24 8v3M24 37v3M8 24h3M37 24h3'],
-  // Own your path: a winding route with your marker at the end.
-  'Own your path': ['M8 42c10 0 10-10 16-10s8-8 0-10-6-10 4-12', 'M30 4.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9', 'M6 42h4'],
+  // Own your path: a winding route that ends at your own flag.
+  'Own your path': ['M6 42c9 0 8-9 16-9s7-9 15-9', 'M6 42h0.01M12 41.5h0.01', 'M37 24V6', 'M37 6l9 3.5-9 3.5'],
   // Respect every hour: a clock face.
   'Respect every hour': ['M24 5a19 19 0 1 1 0 38a19 19 0 1 1 0-38', 'M24 13v11l7 5', 'M24 8v2M24 38v2M8 24h2M38 24h2'],
   // Grow daily: a sprout rising from a line.

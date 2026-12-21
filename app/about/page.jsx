@@ -66,11 +66,15 @@ export default function About() {
       <section className="pad values-wrap">
         <div className="wrap">
           <Reveal className="label">Core values</Reveal>
-          <ol className="values">
+          <ul className="value-row">
             {values.map((v, i) => (
-              <Reveal as="li" key={v} delay={i * 0.08}><span>{String(i + 1).padStart(2, '0')}</span><b>{v}</b><ValueIcon name={v} /></Reveal>
+              <Reveal as="li" key={v} delay={i * 0.1}>
+                <span className="ring"><ValueIcon name={v} /></span>
+                <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                <b>{v}</b>
+              </Reveal>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
