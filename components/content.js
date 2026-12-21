@@ -213,3 +213,32 @@ export const detail = {
     cta: ['Volunteer or take part.', 'Want to facilitate a Young Diplomats class or bring Udaan to your school? Get in touch.', 'Contact us'],
   },
 };
+
+// Services page: the nine services in a 3 by 3 grid, worded exactly as sent for the page.
+// Each `photo` is the file name to drop into public/images/services/ (see the README there).
+export const servicesIntro = {
+  label: 'Our Services',
+  title: 'We don’t just tell you what to do, we PLAN it with you',
+  text: 'Success isn’t just about qualifications and profile strength, it’s about being emotionally ready to pursue your dreams. Our personalized career guidance and life coaching services support students, professionals and adults at every stage of their journey.',
+};
+
+export const services = [
+  { photo: 'resume', art: 'resume', title: 'Resume creation (ATS-Friendly)', who: 'All age groups',
+    text: 'ATS-optimized, professionally formatted resume with keyword-rich content' },
+  { photo: 'internship', art: 'internship', title: 'Internship support', who: 'High school, undergraduate and postgraduate students',
+    text: 'End-to-end internship support, including career consultation, profile enhancement, application assistance and finalization' },
+  { photo: 'psychometric', art: 'psychometric', title: 'Psychometric test and career analysis', who: 'High schoolers, undergraduates, postgraduates and working professionals',
+    text: 'Backed by 25+ years of industry expertise, our psychometric assessments offers in-depth insights into your aptitude, interests and personality, followed by a personalized career roadmap and a one-on-one expert counseling session' },
+  { photo: 'roadmap', art: 'roadmap', title: 'Career roadmap and planning', who: 'For students from Grades 8 to 12 and undergraduate students',
+    text: 'Personalized career guidance and profile-building through subject and extracurricular planning, tailored university shortlisting, and skill enhancement via internships and short projects.' },
+  { photo: 'peer-advisory', art: 'peers', title: 'Peer advisory network', who: 'University applicants',
+    text: 'From students, for students - Receive personalized mentorship from top university alumni, covering applications, essays, interview tips and campus insights.' },
+  { photo: 'essay', art: 'essay', title: 'Essay writing support', who: 'High school and undergraduate applicants',
+    text: 'Expert career counseling and guidance for impactful essays, including brainstorming, structural improvements, multiple revisions and university-specific strategies.' },
+  { photo: 'life-coaching', art: 'coaching', title: 'Life coaching (Emotional readiness and career success)', who: 'High schoolers, college students, parents and working professionals',
+    text: 'We support your personal growth through tailored life coaching—focusing on emotional readiness, goal-setting, mindset building and long-term success strategies' },
+  { photo: 'career-guidance-package', art: 'compass', title: 'Career guidance package', who: 'One time support',
+    text: 'Focused career guidance through psychometric testing, a one-on-one strategy session, career pathway planning, skill-building recommendations, and personalized college and course mapping to support informed decision-making' },
+  { photo: 'comprehensive-package', art: 'summit', title: 'Comprehensive career guidance package', who: 'For students from Grades 8 to 12 and undergraduate students',
+    text: 'Expert career guidance including university shortlisting, profile building, leadership development, career exploration, SAT/IELTS prep, application support and life coaching to ensure emotional and strategic readiness for success' },
+];
