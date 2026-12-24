@@ -31,7 +31,7 @@ Crop off any white border first. The page blurs and tints the counter photos its
 | `srishti.png` | Srishti Manipal Institute of Art, Design and Technology |
 | `nyu.png` | New York University |
 | `ashoka.png` | Ashoka University |
-| `ihs.png` | IHS |
+| `fordham.png` | Fordham University |
 | `op-jindal.png` | O.P. Jindal Global University |
 | `case-western.png` | Case Western Reserve University |
 | `bristol.png` | University of Bristol |
@@ -42,6 +42,7 @@ Crop off any white border first. The page blurs and tints the counter photos its
 | `ut-dallas.png` | The University of Texas at Dallas |
 | `berklee.png` | Berklee College of Music |
 | `ntu.png` | Nanyang Technological University |
+| `miami.png` | University of Miami |
 | `pittsburgh.png` | University of Pittsburgh |
 | `trinity-dublin.png` | Trinity College Dublin, The University of Dublin |
 

@@ -57,7 +57,7 @@ h1 em,h2 em{color:var(--orange)}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:transform .7s var(--ease),background .4s,box-shadow .4s}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:100px}
-.nav.solid{background:rgba(245,241,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.solid{background:rgba(245,241,234,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav.away{transform:translateY(-100%)}
 .nav:focus-within{transform:none}
 .nav.open{background:transparent;box-shadow:none;color:var(--ivory)}

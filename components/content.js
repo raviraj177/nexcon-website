@@ -76,7 +76,6 @@ export const whyText =
 export const why = ['Process-driven', 'Authentic career guidance', 'Personalised career support', 'Emotional readiness', 'Career satisfaction'];
 
 // `file` is the logo's name in public/images/universities/; `short` shows until the logo is added.
-// TODO: 'IHS' needs its full name from Rishab.
 export const universities = [
   { file: 'nus', short: 'NUS', name: 'National University of Singapore' },
   { file: 'lse', short: 'LSE', name: 'London School of Economics and Political Science' },
@@ -85,7 +84,7 @@ export const universities = [
   { file: 'srishti', short: 'SMI', name: 'Srishti Manipal Institute of Art, Design and Technology' },
   { file: 'nyu', short: 'NYU', name: 'New York University' },
   { file: 'ashoka', short: 'Ashoka', name: 'Ashoka University' },
-  { file: 'ihs', short: 'IHS', name: 'IHS' },
+  { file: 'fordham', short: 'Fordham', name: 'Fordham University' },
   { file: 'op-jindal', short: 'JGU', name: 'O.P. Jindal Global University' },
   { file: 'case-western', short: 'CWRU', name: 'Case Western Reserve University' },
   { file: 'bristol', short: 'Bristol', name: 'University of Bristol' },
@@ -96,6 +95,7 @@ export const universities = [
   { file: 'ut-dallas', short: 'UTD', name: 'The University of Texas at Dallas' },
   { file: 'berklee', short: 'Berklee', name: 'Berklee College of Music' },
   { file: 'ntu', short: 'NTU', name: 'Nanyang Technological University' },
+  { file: 'miami', short: 'Miami', name: 'University of Miami' },
   { file: 'pittsburgh', short: 'Pitt', name: 'University of Pittsburgh' },
   { file: 'trinity-dublin', short: 'TCD', name: 'Trinity College Dublin, The University of Dublin' },
 ];
