@@ -39,9 +39,10 @@ export function Reveal({ children, delay = 0, y = 36, as = 'div', className, ...
 }
 
 // Headline lines rise out of a clipping mask, one after another.
-export function Lines({ as = 'h2', lines, className, delay = 0, onLoad = false }) {
+// With `onLoad` they start as soon as `play` is true instead of on scroll.
+export function Lines({ as = 'h2', lines, className, delay = 0, onLoad = false, play = true }) {
   const Tag = motion[as];
-  const trigger = onLoad ? { animate: 'show' } : { whileInView: 'show', viewport: view };
+  const trigger = onLoad ? { animate: play ? 'show' : 'hide' } : { whileInView: 'show', viewport: view };
   return (
     <Tag className={className} initial="hide" {...trigger}
       transition={{ staggerChildren: 0.12, delayChildren: delay }}>

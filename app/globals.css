@@ -677,3 +677,28 @@ figcaption span{display:block;color:var(--muted)}
   .stat{height:300px}
   .stat+.stat{border-left:0;border-top:1px solid var(--line-d)}
 }
+
+/* home page opening */
+.opening{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:60;overflow:hidden;pointer-events:none}
+.opening::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(217,122,60,.16),transparent) 50% 50%/min(1100px,150vw) min(760px,110vh) no-repeat,var(--ivory);transition:opacity .7s var(--ease)}
+.opening[data-phase=go]::before{opacity:0}
+.opening-mark{position:absolute;left:50%;top:50%;width:clamp(150px,17vw,230px);margin:calc(clamp(150px,17vw,230px)*-.52) 0 0 calc(clamp(150px,17vw,230px)*-.5);transform-origin:0 0}
+.opening-mark .mark{--mark:#193a6f;width:100%;animation:opening-mark 1s var(--ease) both}
+.opening-wave{position:absolute;left:0;right:0;top:50%;height:clamp(120px,22vh,200px);margin-top:calc(clamp(120px,22vh,200px)*-.5);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,transparent 41%,transparent 59%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,transparent 41%,transparent 59%,#000 78%,transparent);transition:transform .6s cubic-bezier(.65,0,.35,1),opacity .35s .4s;animation:opening-wave 1s .15s var(--ease) backwards}
+.opening[data-phase=go] .opening-wave{transform:scaleY(0);opacity:0}
+.opening-wave svg{position:absolute;left:0;top:0;width:max(200%,2000px);height:100%;animation:opening-flow 5s linear infinite}
+.opening-wave svg:nth-child(2){animation-duration:7s;opacity:.55}
+.opening-wave svg:nth-child(3){animation-duration:9s;animation-direction:reverse;opacity:.35}
+.opening-wave path{fill:none;stroke:var(--orange);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.opening-wave svg:nth-child(3) path{stroke:var(--navy)}
+@keyframes opening-mark{from{opacity:0;transform:translateY(22px) scale(.94);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes opening-wave{from{transform:scaleY(0);opacity:0}}
+@keyframes opening-flow{to{transform:translateX(-50%)}}
+.hero-logo .logo-name,.hero-logo .logo-tag{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hero-logo .logo-tag{transition-delay:.12s}
+.hero-logo.waiting .mark{visibility:hidden}
+.hero-logo.waiting .logo-name,.hero-logo.waiting .logo-tag{opacity:0;transform:translateY(12px)}
+@media (prefers-reduced-motion:no-preference){
+  body:has(.opening[data-phase=hold]) .nav:not(:focus-within){transform:translateY(-100%)}
+}
+@media (prefers-reduced-motion:reduce){.opening{display:none}}
