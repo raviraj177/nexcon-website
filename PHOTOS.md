@@ -20,6 +20,12 @@ To add a photo: rename it to the exact name below, upload it into that folder on
 
 Crop off any white border first. The page blurs and tints the counter photos itself.
 
+## Peer map: `public/images/peers/`
+
+`peer1.jpg` to `peer11.jpg` and `founder.jpg` are the faces in the orange pins on the home page map.
+Use a tight square crop of the face, about 256 px wide, with no name badges or other private details showing.
+Which city each one points to is set in `components/PeerMap.jsx`.
+
 ## University logos: `public/images/universities/`
 
 | File name | University |
