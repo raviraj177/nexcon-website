@@ -9,6 +9,45 @@ To add a photo: rename it to the exact name below, upload it into that folder on
 - Keep each file under about 500 KB so the site stays fast.
 - Until a photo is added, the page shows a designed placeholder in its place.
 
+## Home: `public/images/home/`
+
+| File name             | Where it shows |
+|-----------------------|----------------|
+| `occupations.jpg`     | Behind the 3000+ Occupations counter |
+| `career-options.jpg`  | Behind the 250+ Career Options counter |
+| `career-pathways.jpg` | Behind the 79+ Career Pathways counter |
+| `newspaper.jpg`       | Newspaper clipping beside "Why choose us" |
+
+Crop off any white border first. The page blurs and tints the counter photos itself.
+
+## University logos: `public/images/universities/`
+
+| File name | University |
+|-----------|------------|
+| `nus.png` | National University of Singapore |
+| `lse.png` | London School of Economics and Political Science |
+| `northeastern.png` | Northeastern University |
+| `northwestern.png` | Northwestern University |
+| `srishti.png` | Srishti Manipal Institute of Art, Design and Technology |
+| `nyu.png` | New York University |
+| `ashoka.png` | Ashoka University |
+| `fordham.png` | Fordham University |
+| `op-jindal.png` | O.P. Jindal Global University |
+| `case-western.png` | Case Western Reserve University |
+| `bristol.png` | University of Bristol |
+| `purdue.png` | Purdue University |
+| `arizona-state.png` | Arizona State University |
+| `texas-am.png` | Texas A&M University |
+| `smu.png` | Singapore Management University |
+| `ut-dallas.png` | The University of Texas at Dallas |
+| `berklee.png` | Berklee College of Music |
+| `ntu.png` | Nanyang Technological University |
+| `miami.png` | University of Miami |
+| `pittsburgh.png` | University of Pittsburgh |
+| `trinity-dublin.png` | Trinity College Dublin, The University of Dublin |
+
+`.svg` works here too. Use a white or transparent background, about 600 px wide.
+
 ## About us: `public/images/about/`
 
 | File name     | Where it shows                                  | Best shape |

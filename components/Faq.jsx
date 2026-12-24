@@ -1,6 +1,7 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
+import { nx } from './brand';
 import { ease } from './motion';
 
 export default function Faq({ items }) {
@@ -13,7 +14,7 @@ export default function Faq({ items }) {
           <div key={q} className={`qa ${on ? 'on' : ''}`}>
             <button aria-expanded={on} aria-controls={`a${i}`} id={`q${i}`} onClick={() => setOpen(on ? -1 : i)}>
               <span className="n">{String(i + 1).padStart(2, '0')}</span>
-              <span className="q">{q}</span>
+              <span className="q">{nx(q)}</span>
               <span className="pm" aria-hidden="true" />
             </button>
             <AnimatePresence initial={false}>
@@ -22,8 +23,8 @@ export default function Faq({ items }) {
                   initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.55, ease }}>
                   <div>
-                    {paras.map((p) => <p key={p}>{p}</p>)}
-                    {list && <ul>{list.map((x) => <li key={x}>{x}</li>)}</ul>}
+                    {paras.map((p) => <p key={p}>{nx(p)}</p>)}
+                    {list && <ul>{list.map((x) => <li key={x}>{nx(x)}</li>)}</ul>}
                   </div>
                 </motion.div>
               )}

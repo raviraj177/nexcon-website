@@ -1,6 +1,7 @@
 'use client';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import Logo from './Logo';
 import { ease, useCalm } from './motion';
 import ValueIcon from './ValueIcon';
 
@@ -80,9 +81,9 @@ export function Orbit() {
         <g className="o-spin fast">
           {dots(70, 3, 0).map(([x, y], i) => <circle key={i} className="o-dot acc" cx={x} cy={y} r="3.5" />)}
         </g>
-        <circle className="o-core" cx="200" cy="200" r="42" />
+        <circle className="o-core" cx="200" cy="200" r="58" />
       </svg>
-      <span className="o-name"><span>Nex<b>con</b></span></span>
+      <span className="o-name"><Logo /></span>
     </div>
   );
 }

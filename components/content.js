@@ -56,10 +56,11 @@ export const throughout = {
   text: 'Success isn’t just about qualifications and profile strength. It’s about being emotionally ready to pursue your dreams. Tailored life coaching focuses on emotional readiness, goal-setting, mindset building and long-term success strategies.',
 };
 
+// `photo` is the file name in public/images/home/, shown behind the number.
 export const stats = [
-  [3000, 'occupations'],
-  [250, 'career options'],
-  [79, 'career pathways'],
+  { to: 3000, label: 'Occupations', photo: 'occupations' },
+  { to: 250, label: 'Career Options', photo: 'career-options' },
+  { to: 79, label: 'Career Pathways', photo: 'career-pathways' },
 ];
 
 export const intro = [
@@ -74,7 +75,30 @@ export const whyText =
   'At NexCon, we go beyond career guidance. We cultivate purpose, confidence and lifelong growth. Our mission is to empower students, professionals and individuals at every stage of their journey with strategic career counselling, life coaching and transformative mentorship.';
 export const why = ['Process-driven', 'Authentic career guidance', 'Personalised career support', 'Emotional readiness', 'Career satisfaction'];
 
-export const universities = ['National University of Singapore', 'London School of Economics', 'New York University', 'Northwestern University', 'Northeastern University', 'Srishti School of Art, Design and Technology', 'Ashoka University'];
+// `file` is the logo's name in public/images/universities/; `short` shows until the logo is added.
+export const universities = [
+  { file: 'nus', short: 'NUS', name: 'National University of Singapore' },
+  { file: 'lse', short: 'LSE', name: 'London School of Economics and Political Science' },
+  { file: 'northeastern', short: 'NEU', name: 'Northeastern University' },
+  { file: 'northwestern', short: 'NU', name: 'Northwestern University' },
+  { file: 'srishti', short: 'SMI', name: 'Srishti Manipal Institute of Art, Design and Technology' },
+  { file: 'nyu', short: 'NYU', name: 'New York University' },
+  { file: 'ashoka', short: 'Ashoka', name: 'Ashoka University' },
+  { file: 'fordham', short: 'Fordham', name: 'Fordham University' },
+  { file: 'op-jindal', short: 'JGU', name: 'O.P. Jindal Global University' },
+  { file: 'case-western', short: 'CWRU', name: 'Case Western Reserve University' },
+  { file: 'bristol', short: 'Bristol', name: 'University of Bristol' },
+  { file: 'purdue', short: 'Purdue', name: 'Purdue University' },
+  { file: 'arizona-state', short: 'ASU', name: 'Arizona State University' },
+  { file: 'texas-am', short: 'TAMU', name: 'Texas A&M University' },
+  { file: 'smu', short: 'SMU', name: 'Singapore Management University' },
+  { file: 'ut-dallas', short: 'UTD', name: 'The University of Texas at Dallas' },
+  { file: 'berklee', short: 'Berklee', name: 'Berklee College of Music' },
+  { file: 'ntu', short: 'NTU', name: 'Nanyang Technological University' },
+  { file: 'miami', short: 'Miami', name: 'University of Miami' },
+  { file: 'pittsburgh', short: 'Pitt', name: 'University of Pittsburgh' },
+  { file: 'trinity-dublin', short: 'TCD', name: 'Trinity College Dublin, The University of Dublin' },
+];
 
 // About us page. Wording is exactly as Rishab sent it (Dec 21 2026): do not reword.
 export const story = [
@@ -117,7 +141,7 @@ export const peerNetwork = [
 
 // From the original site. Check permission before launch.
 export const testimonials = [
-  { quote: 'Nexcon provided an incredibly enriching internship experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally. Highly recommended for anyone looking to kickstart their career!', name: 'Rishi Gupta', role: 'Internship' },
+  { quote: 'NexCon provided an incredibly enriching internship experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally. Highly recommended for anyone looking to kickstart their career!', name: 'Rishi Gupta', role: 'Internship' },
   { quote: 'Thank you so much Vedika. This step one was so insightful and elaborate. A very scientific approach as well.', name: 'Dr Palavi Kadam', role: 'Career guidance' },
   { quote: 'Shadowing a data analyst showed me what my future could look like. Thank you, NexCon!', name: 'Job shadowing participant', role: 'Job shadowing' },
   { quote: 'This program gave me a clear direction for my next steps in education and career.', name: 'Job shadowing participant', role: 'Job shadowing' },

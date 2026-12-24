@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { nx } from './brand';
 import { Lines, Reveal } from './motion';
 
 export function PageHero({ label, lines, lede, children }) {
@@ -29,7 +30,7 @@ export function Cta({ title, text, button = 'Book a conversation', href = '/cont
 export function Quote({ t, i = 0 }) {
   return (
     <Reveal as="figure" delay={(i % 2) * 0.15} className="quote">
-      <blockquote>{t.quote}</blockquote>
+      <blockquote>{nx(t.quote)}</blockquote>
       <figcaption>{t.name}<span>{t.role}</span></figcaption>
     </Reveal>
   );

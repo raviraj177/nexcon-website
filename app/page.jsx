@@ -1,14 +1,18 @@
 import Link from 'next/link';
+import { nx } from '../components/brand';
 import Band from '../components/Band';
 import { Quote } from '../components/Blocks';
 import Contact from '../components/Contact';
 import Hero from '../components/Hero';
 import Journey from '../components/Journey';
 import Universities from '../components/Universities';
-import { email, hours, intro, statement, stats, testimonials, why, whyText, work } from '../components/content';
-import { Counter, Lines, Picture, Reveal, Words } from '../components/motion';
+import { email, hours, intro, statement, stats, testimonials, universities, why, whyText, work } from '../components/content';
+import { Lines, Picture, Reveal, Words } from '../components/motion';
+import { photo, withLogos } from '../components/photos';
+import Stats from '../components/Stats';
 
 export default function Home() {
+  const news = photo('home', 'newspaper');
   return (
     <>
       <Hero />
@@ -23,16 +27,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap figs" aria-label="We help you navigate">
-        {stats.map(([n, t], i) => (
-          <Reveal key={t} delay={i * 0.12} className="fig"><b><Counter to={n} /><sup>+</sup></b><span>{t}</span></Reveal>
-        ))}
-      </section>
+      <Stats items={stats.map(({ photo: file, ...s }) => ({ ...s, src: photo('home', file) }))} />
 
       <Journey />
 
       <section className="wrap split pad">
-        <Picture className="tall" tone="sand" label="Photo: a mentoring session" />
+        <Reveal as="figure" className="clipping">
+          <a href={news} target="_blank" rel="noopener noreferrer" aria-label="Open the newspaper article full size">
+            <img src={news} width="970" height="772" loading="lazy" alt="Hindi Milap newspaper report on a career guidance programme for school students in Hyderabad, with photos of the speakers and audience" />
+          </a>
+          <figcaption>Hindi Milap, 4 March 2025, page 15</figcaption>
+        </Reveal>
         <div>
           <Reveal className="label">Why choose us</Reveal>
           <Lines lines={['Where careers', <>align with <em>passion.</em></>]} />
@@ -52,7 +57,7 @@ export default function Home() {
             </div>
             <Reveal as="p" delay={0.2} className="body">The Peer Advisory Network connects students currently pursuing their education with those who have recently navigated their academic journey.</Reveal>
           </div>
-          <Universities />
+          <Universities items={withLogos(universities)} />
           <Reveal className="row"><Link href="/case-studies/#peer-network" className="btn">Join the network <span className="arr">→</span></Link></Reveal>
         </div>
       </section>
@@ -66,7 +71,7 @@ export default function Home() {
               <Reveal key={c.title} delay={i * 0.12} className="case">
                 <Link href="/case-studies/">
                   <Picture tone={c.tone} label="" drift={4} />
-                  <p className="meta">{c.tag}</p>
+                  <p className="meta">{nx(c.tag)}</p>
                   <h3>{c.title}</h3>
                 </Link>
               </Reveal>
