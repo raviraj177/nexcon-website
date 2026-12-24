@@ -36,8 +36,6 @@ export default function About() {
     <>
       <PageHero label="About us" lines={['Bridging learning', <>and <em>life.</em></>]} />
 
-      <Person m={founder} file="founder" />
-
       <section className="pad flush story">
         <div className="wrap">
           <Reveal className="label">Our story</Reveal>
@@ -60,6 +58,8 @@ export default function About() {
           <Reveal as="p" delay={0.3} className="note-big">{storyClose[1]}</Reveal>
         </div>
       </section>
+
+      <Person m={founder} file="founder" />
 
       <Person m={advisor} file="advisor" flip />
 
