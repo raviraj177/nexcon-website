@@ -1,6 +1,7 @@
 'use client';
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { nx } from './brand';
 
 export const ease = [0.22, 1, 0.36, 1];
 export const easeInOut = [0.65, 0, 0.35, 1];
@@ -32,7 +33,7 @@ export function Reveal({ children, delay = 0, y = 36, as = 'div', className, ...
   return (
     <Tag className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
       viewport={view} transition={{ duration: 1.1, delay, ease }} {...rest}>
-      {children}
+      {nx(children)}
     </Tag>
   );
 }
@@ -46,7 +47,7 @@ export function Lines({ as = 'h2', lines, className, delay = 0, onLoad = false }
       transition={{ staggerChildren: 0.12, delayChildren: delay }}>
       {lines.map((l, i) => (
         <span className="mask" key={i}>
-          <motion.span variants={{ hide: { y: '110%' }, show: { y: 0 } }} transition={{ duration: 1.25, ease }}>{l}</motion.span>
+          <motion.span variants={{ hide: { y: '110%' }, show: { y: 0 } }} transition={{ duration: 1.25, ease }}>{nx(l)}</motion.span>
         </span>
       ))}
     </Tag>
@@ -67,22 +68,7 @@ export function Words({ text, className }) {
 function Word({ p, at, n, children }) {
   const calm = useCalm();
   const o = useTransform(p, [at, at + 1 / n], [0.14, 1]);
-  return <><motion.span style={{ opacity: calm ? 1 : o }}>{children}</motion.span>{' '}</>;
-}
-
-// Counts up once when it scrolls into view.
-export function Counter({ to }) {
-  const ref = useRef(null);
-  const seen = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
-  const calm = useCalm();
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!seen) return;
-    if (calm) { setV(to); return; }
-    const c = animate(0, to, { duration: 1.8, ease: [0.16, 1, 0.3, 1], onUpdate: (x) => setV(Math.round(x)) });
-    return () => c.stop();
-  }, [seen, calm, to]);
-  return <span ref={ref}>{v.toLocaleString('en-IN')}</span>;
+  return <><motion.span style={{ opacity: calm ? 1 : o }}>{nx(children)}</motion.span>{' '}</>;
 }
 
 // Image slot: wipes open, settles from a slight zoom and drifts on scroll.

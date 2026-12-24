@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { nav, servicePages } from './content';
+import Logo from './Logo';
 import { ease, easeInOut } from './motion';
 
 const norm = (p) => (p || '/').replace(/\/?$/, '/');
@@ -34,7 +35,7 @@ export default function Nav() {
     <>
       <header className={`nav ${solid ? 'solid' : ''} ${over && !solid ? 'over' : ''} ${hidden && !open ? 'away' : ''} ${open ? 'open' : ''}`}>
         <div className="wrap">
-          <Link href="/" className="logo" onClick={close}>Nex<b>con</b></Link>
+          <Link href="/" className="logo" aria-label="NexCon home" onClick={close}><Logo /></Link>
           <nav className="links" aria-label="Main">
             {nav.map(([t, h, sub]) => (
               <div key={h} className={sub ? 'has-sub' : ''}>

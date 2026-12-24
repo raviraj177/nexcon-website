@@ -1,13 +1,14 @@
 'use client';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Logo from './Logo';
 import { ease, easeInOut, Lines } from './motion';
 
 const pts = [
-  { x: 60, y: 440, t: 'Discover' },
+  { x: 60, y: 400, t: 'Discover' },
   { x: 150, y: 320, t: 'Experience' },
   { x: 250, y: 250, t: 'Build' },
-  { x: 340, y: 60, t: 'Apply', end: true },
+  { x: 340, y: 84, t: 'Apply', end: true },
 ];
 
 export default function Hero() {
@@ -26,6 +27,8 @@ export default function Hero() {
           </motion.div>
           <motion.div className="cue" {...up(1.1)}><i />Scroll</motion.div>
         </div>
+        <div className="hero-side">
+        <motion.div className="hero-logo" role="img" aria-label="NexCon. Explore. Experience. Empower." {...up(0.3)}><Logo tagline /></motion.div>
         <motion.figure className="map" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.6, delay: 0.2, ease: easeInOut }}>
           <motion.svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
@@ -33,7 +36,7 @@ export default function Hero() {
             <defs><radialGradient id="g" cx=".7" cy=".25" r=".8"><stop offset="0" stopColor="#2b3d66" /><stop offset="1" stopColor="#0e1a30" /></radialGradient></defs>
             <rect width="400" height="500" fill="url(#g)" />
             <path d="M0 100H400M0 200H400M0 300H400M0 400H400M100 0V500M200 0V500M300 0V500" stroke="rgba(245,241,234,.06)" />
-            <motion.path d="M60 440 C 120 420, 80 340, 150 320 S 260 330, 250 250 S 170 170, 240 130 S 330 90, 340 60"
+            <motion.path d="M60 400 C 120 385, 80 335, 150 320 S 260 330, 250 250 S 170 170, 240 130 S 330 112, 340 84"
               fill="none" stroke="#d97a3c" strokeWidth="1.6"
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.6, delay: 0.9, ease: easeInOut }} />
             {pts.map((p, i) => (
@@ -45,6 +48,7 @@ export default function Hero() {
           </motion.svg>
           <figcaption><span>Your path, mapped</span><span>Explore · Experience · Empower</span></figcaption>
         </motion.figure>
+        </div>
       </div>
     </section>
   );

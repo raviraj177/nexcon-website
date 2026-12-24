@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from './Logo';
 import { email, hours, nav, phones, servicePages } from './content';
 
 export default function Footer() {
@@ -6,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div>
-          <Link href="/" className="logo">Nex<b>con</b></Link>
+          <Link href="/" className="logo" aria-label="NexCon home"><Logo /></Link>
           <p>Explore. Experience. Empower.</p>
         </div>
         <nav aria-label="Footer">
@@ -20,7 +21,7 @@ export default function Footer() {
           {phones.map((p) => <a key={p} className="ul" href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>)}
           <span>{hours}</span>
         </div>
-        <small>© {new Date().getFullYear()} NexCon</small>
+        <small>© {new Date().getFullYear()} <span className="nx">NexCon</span></small>
       </div>
     </footer>
   );

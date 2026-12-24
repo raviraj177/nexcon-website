@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Cta, PageHero } from '../../components/Blocks';
 import Universities from '../../components/Universities';
-import { peerNetwork, work } from '../../components/content';
+import { peerNetwork, universities, work } from '../../components/content';
 import { Lines, Picture, Reveal } from '../../components/motion';
+import { withLogos } from '../../components/photos';
 
 export const metadata = { title: 'Case studies' };
 
@@ -31,7 +32,7 @@ export default function CaseStudies() {
           <Lines lines={['The peer', <em key="e">network.</em>]} />
           <div className="cols">{peerNetwork.map((p, i) => <Reveal as="p" key={i} delay={i * 0.12} className="body">{p}</Reveal>)}</div>
           <Reveal className="label" style={{ marginTop: 72 }}>Where our peers study</Reveal>
-          <Universities />
+          <Universities items={withLogos(universities)} />
           <Reveal><Link href="/contact/" className="btn light">Join the network <span className="arr">→</span></Link></Reveal>
         </div>
       </section>
