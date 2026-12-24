@@ -9,7 +9,7 @@ import Footer from '../components/Footer';
 import Providers from '../components/Providers';
 
 export const metadata = {
-  title: { default: 'NexCon | Career guidance, mentorship and university strategy', template: '%s | NexCon' },
+  title: { default: 'NexCon', template: '%s | NexCon' },
   description: 'NexCon helps students discover what fits them, gain real experience, build their profile and apply with confidence.',
 };
 
