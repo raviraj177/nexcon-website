@@ -15,9 +15,9 @@ To add a photo: rename it to the exact name below, upload it into that folder on
 |---------------|-------------------------------------------------|------------|
 | `founder.jpg` | Round photo of Vedika Agarwal (CEO & Founder)   | square, face in the centre |
 | `advisor.jpg` | Round photo of Shruti Kaul (Advisor)            | square, face in the centre |
-| `story-1.jpg` | Our story, first photo (above paragraph 01)     | portrait 4:5 |
-| `story-2.jpg` | Our story, second photo (above paragraph 02)    | portrait 4:5 |
-| `story-3.jpg` | Our story, third photo (above paragraph 03)     | portrait 4:5 |
+| `story-1.jpg` | Our story, first photo (above paragraph 01)     | landscape 4:3 |
+| `story-2.jpg` | Our story, second photo (above paragraph 02)    | landscape 4:3 |
+| `story-3.jpg` | Our story, third photo (above paragraph 03)     | landscape 4:3 |
 
 ## Services: `public/images/services/`
 
