@@ -1,18 +1,15 @@
 'use client';
-import { motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
-import { Mark } from './Logo';
-import { easeInOut } from './motion';
+import { useEffect, useState } from 'react';
 
-const HOLD = 1500; // ms the mark and wave stay on screen, counted from first paint
-const FLIGHT = 1.15; // s for the mark to travel to its place in the hero
+const HOLD = 3200; // ms the words and name play for, counted from first paint (matches the CSS timings)
+const OPEN = 1350; // ms for the doors to clear the screen
 const FONT_WAIT = 2500; // ms before giving up on slow fonts
 const SKIP = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 // Set once the opening has played, so coming back to the home page doesn't replay it.
 let played = false;
 
-// 'hold': mark and wave on screen. 'go': mark flies home, the hero enters. 'done': overlay gone.
+// 'hold': words and name play. 'go': the doors part and the hero enters. 'done': overlay gone.
 export function useOpening() {
   const [first] = useState(() => !played);
   const [phase, setPhase] = useState(first ? 'hold' : 'done');
@@ -45,42 +42,38 @@ export function useOpening() {
   return { first, phase, finish: () => setPhase('done') };
 }
 
-// A line that repeats every half of its width, so sliding it by 50% loops without a seam.
-const wave = (cycles, amp, shift) => {
-  let d = '';
-  for (let x = 0; x <= 2400; x += 12) {
-    const t = (x / 1200) * Math.PI * 2;
-    const y = 100 + amp * Math.sin(t * cycles + shift) * (0.6 + 0.4 * Math.sin(t * 2 + shift));
-    d += `${x ? 'L' : 'M'}${x} ${y.toFixed(1)}`;
-  }
-  return d;
-};
-const waves = [wave(5, 78, 0), wave(4, 58, 1.4), wave(3, 40, 2.6)];
+// The four steps roll over into what NexCon offers. `x` staggers the lines, `from` is the side they enter from.
+const lines = [
+  { a: 'Discover', b: 'Mentorship', x: 0.6, from: 1 },
+  { a: 'Experience', b: 'Internships', x: 1.7, from: -1 },
+  { a: 'Build', b: 'Counselling', x: 0, from: 1 },
+  { a: 'Apply', b: 'Universities', x: 2.2, from: -1 },
+];
 
-export default function Opening({ phase, target, onDone }) {
-  const mark = useRef(null);
-  const [flight, setFlight] = useState(null);
-
+// Words, then the name between two bars. On 'go' the bars grow and part like doors onto the page.
+// The words run on CSS alone, so they start at first paint without waiting for the scripts.
+export default function Opening({ phase, onDone }) {
   useEffect(() => {
     if (phase !== 'go') return;
-    const to = target.current?.querySelector('.mark')?.getBoundingClientRect();
-    const from = mark.current.getBoundingClientRect();
-    if (!to?.width) return onDone();
-    setFlight({ x: to.left - from.left, y: to.top - from.top, scale: to.width / from.width });
+    const t = setTimeout(onDone, OPEN);
+    return () => clearTimeout(t);
   }, [phase]);
 
   if (phase === 'done') return null;
   return (
     <div className="opening" data-phase={phase} aria-hidden="true">
-      <div className="opening-wave">
-        {waves.map((d, i) => (
-          <svg key={i} viewBox="0 0 2400 200" preserveAspectRatio="none"><path d={d} /></svg>
+      <div className="door" />
+      <div className="opening-name">
+        {[...'NexCon'].map((c, i) => <span key={i} style={{ '--i': i }}><b className={i > 2 ? 'con' : ''}>{c}</b></span>)}
+      </div>
+      <div className="door" />
+      <div className="opening-words">
+        {lines.map((l, i) => (
+          <span key={l.a} style={{ '--i': i, '--x': `${l.x}em`, '--from': `${l.from * 105}%` }}>
+            <b className="a">{l.a}</b><b className="b">{l.b}</b>
+          </span>
         ))}
       </div>
-      <motion.div ref={mark} className="opening-mark" animate={flight ?? undefined}
-        transition={{ duration: FLIGHT, ease: easeInOut }} onAnimationComplete={() => flight && onDone()}>
-        <Mark />
-      </motion.div>
     </div>
   );
 }
