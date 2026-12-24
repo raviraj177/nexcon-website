@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { nx } from '../components/brand';
-import Band from '../components/Band';
 import { Quote } from '../components/Blocks';
 import Contact from '../components/Contact';
 import Hero from '../components/Hero';
 import Journey from '../components/Journey';
+import PeerMap from '../components/PeerMap';
 import Universities from '../components/Universities';
 import { email, hours, intro, statement, stats, testimonials, universities, why, whyText, work } from '../components/content';
 import { Lines, Picture, Reveal, Words } from '../components/motion';
@@ -46,7 +46,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Band lines={['Explore. Experience.', <em key="e">Empower.</em>]} note="Placeholder for a real session photo" />
+      <PeerMap />
 
       <section className="pad">
         <div className="wrap">
