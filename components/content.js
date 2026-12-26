@@ -15,6 +15,7 @@ export const nav = [
   ['About', '/about/'],
   ['Services', '/services/', servicePages],
   ['Case studies', '/case-studies/'],
+  ['Placements', '/placements/'],
   ['Testimonials', '/testimonials/'],
   ['Contact', '/contact/'],
 ];
@@ -137,6 +138,15 @@ export const work = [
 export const peerNetwork = [
   'The Peer Network connects students who have completed the college application process and are currently studying at various universities or pursuing unique career paths with younger students who are exploring their options for studying abroad or within India.',
   'Through one-on-one interactions, it offers guidance on university applications, programme selection, career opportunities and navigating life at university. By bridging the gap between current students and aspiring applicants, it empowers younger generations to make informed decisions about their future education and career paths.',
+];
+
+// Students placed through NexCon. To add one, copy a line and fill it in; the page lays itself out.
+// `file` is the photo name in public/images/placements/ (see PHOTOS.md).
+export const placements = [
+  { name: 'Hanish Sagar', cohort: '2026', file: 'hanish-sagar',
+    acceptances: ['Tetr College of Business', 'Temple University', 'Loyola Marymount University', 'University of Birmingham', 'Middlesex University'] },
+  { name: 'Asmitha Gorantla', cohort: '2027', file: 'asmitha-gorantla',
+    acceptances: ['Savannah College of Art and Design'] },
 ];
 
 // From the original site. Check permission before launch.

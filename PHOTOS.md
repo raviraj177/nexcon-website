@@ -54,6 +54,16 @@ Which city each one points to is set in `components/PeerMap.jsx`.
 
 `.svg` works here too. Use a white or transparent background, about 600 px wide.
 
+## Placements: `public/images/placements/`
+
+| File name              | Student |
+|------------------------|---------|
+| `hanish-sagar.jpg`     | Hanish Sagar |
+| `asmitha-gorantla.jpg` | Asmitha Gorantla |
+
+Best shape: portrait 4:5, face in the upper half, about 900 px wide.
+To add a student, add a line to `placements` in `components/content.js`; its `file` is the photo name.
+
 ## About us: `public/images/about/`
 
 | File name     | Where it shows                                  | Best shape |
