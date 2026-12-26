@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { completeJourney, nav } from './content';
 import Logo from './Logo';
 import { ease, easeInOut } from './motion';
+import { skipOpening } from './Opening';
 
 const norm = (p) => (p || '/').replace(/\/?$/, '/');
 
@@ -26,6 +27,7 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', esc);
   }, [open]);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => { if (path !== '/') skipOpening(); }, [path]);
   const close = () => setOpen(false);
   // Service pages open on a dark photo hero, so the bar starts light there.
   const over = /\/services\/[^/]+\/$/.test(path);
