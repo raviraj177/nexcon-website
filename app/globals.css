@@ -265,20 +265,46 @@ figcaption span{display:block;color:var(--muted)}
 /* dropdown */
 .links>div{position:relative}
 /* the panel is always ivory, so its text sets its own colour: over a dark hero the bar's text is ivory too */
-.sub{position:absolute;top:100%;left:-120px;padding:20px 0 0;width:min(720px,64vw);color:var(--navy);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .35s,transform .5s var(--ease),visibility .35s}
-.sub-in{background:var(--ivory);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px -20px rgba(14,26,48,.35);padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sub a{display:block;padding:18px 20px;border-radius:4px;transition:background .3s,color .3s}
-.sub a b{display:block;font:400 23px/1.15 var(--serif);transition:color .3s}
-.sub a span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.links>.has-sub{position:static}
+.sub{position:absolute;top:60px;left:0;right:0;margin:0 auto;padding:38px 0 0;width:min(1080px,100% - 2*var(--pad));white-space:normal;color:var(--navy);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .35s,transform .5s var(--ease),visibility .35s}
+.sub-in{background:var(--ivory);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px -20px rgba(14,26,48,.35);padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sub a{display:block;padding:20px clamp(12px,1.5vw,20px);border-radius:4px;transition:background .3s,color .3s}
+.sub a b{display:block;font:400 clamp(21px,1.8vw,24px)/1.15 var(--serif);transition:color .3s}
+.sub a:not(.sub-all) b{min-height:2.3em}
+.sub a span{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:#4b5262}
 .sub a:hover,.sub a:focus-visible{background:rgba(217,122,60,.1)}
 .sub a.here b{color:#b4571c}
-.sub .sub-all{grid-column:1/-1;margin-top:8px;background:var(--navy);color:var(--ivory)}
-.sub .sub-all span{color:rgba(245,241,234,.72)}
+.sub .sub-all{grid-column:1/-1;padding:24px 20px 26px;text-align:center;background:var(--navy);color:var(--ivory)}
+.sub .sub-all b{font-size:30px}
+.sub .sub-all span{color:rgba(245,241,234,.8)}
 .sub .sub-all:hover,.sub .sub-all:focus-visible{background:#193a6f}
+/* lines from the four services: they grow down, meet, and the point where they join lights up */
+.sub-join{grid-column:1/-1;position:relative;height:76px;margin-top:6px}
+.sub-join svg{width:100%;height:100%;clip-path:inset(0 0 100%)}
+.sub-join path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:color .3s}
+.sub-join :is(path,i){color:#b3b0ab}
+.sub-join :is(i,b){position:absolute;border-radius:50%}
+.sub-join i{width:7px;height:7px;top:-3px;margin-left:-3.5px;background:currentColor;transition:color .3s}
+.sub-join i:nth-of-type(1){left:12.5%}.sub-join i:nth-of-type(2){left:37.5%}.sub-join i:nth-of-type(3){left:62.5%}.sub-join i:nth-of-type(4){left:87.5%}
+.sub-join b{left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;background:var(--orange);border:2px solid var(--ivory);transform:scale(0);z-index:1}
+.sub-in:has(a:nth-child(1):is(:hover,:focus-visible)) :is(path,i):nth-of-type(1),
+.sub-in:has(a:nth-child(2):is(:hover,:focus-visible)) :is(path,i):nth-of-type(2),
+.sub-in:has(a:nth-child(3):is(:hover,:focus-visible)) :is(path,i):nth-of-type(3),
+.sub-in:has(a:nth-child(4):is(:hover,:focus-visible)) :is(path,i):nth-of-type(4),
+.sub-in:has(.sub-all:is(:hover,:focus-visible)) :is(path,i){color:var(--orange)}
 .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+:is(.has-sub:hover,.has-sub:focus-within) .sub-join svg{clip-path:inset(0);transition:clip-path .9s .25s cubic-bezier(.65,0,.35,1)}
+:is(.has-sub:hover,.has-sub:focus-within) .sub-join b{transform:none;transition:transform .5s 1.05s var(--ease)}
+@media (prefers-reduced-motion:reduce){.sub-join :is(svg,b){transition-delay:0s!important}}
 .sheet{overflow:auto;justify-content:flex-start;padding-top:110px}
-.sheet-sub{display:grid;gap:6px;margin:4px 0 12px}
+.sheet-sub{position:relative;display:grid;gap:6px;margin:4px 0 12px}
 .sheet-sub a{font-family:var(--sans);font-size:15px;color:rgba(245,241,234,.7);line-height:1.6}
+/* phone menu: the four services hang on one line that ends at the complete journey */
+.sheet-sub::before{content:"";position:absolute;left:3px;top:12px;bottom:14px;width:1px;background:rgba(245,241,234,.35)}
+.sheet-sub a{position:relative;padding-left:22px}
+.sheet-sub a::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#8f949e}
+.sheet-sub a:last-child{color:var(--ivory)}
+.sheet-sub a:last-child::before{background:var(--orange);width:11px;height:11px;margin:-5.5px 0 0 -2px}
 
 /* shared */
 .meta{font-size:14px;color:var(--muted);display:block}

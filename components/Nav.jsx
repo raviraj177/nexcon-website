@@ -46,6 +46,13 @@ export default function Nav() {
                       {sub.map(([st, sh, text]) => (
                         <Link key={sh} href={sh} className={here(sh) ? 'here' : ''}><b>{st}</b><span>{text}</span></Link>
                       ))}
+                      {/* A line from each service, all joining at the complete journey. */}
+                      <div className="sub-join" aria-hidden="true">
+                        <svg viewBox="0 0 1000 80" preserveAspectRatio="none">
+                          {[125, 375, 625, 875].map((x) => <path key={x} d={`M${x} 0C${x} 52 500 24 500 80`} />)}
+                        </svg>
+                        <i /><i /><i /><i /><b />
+                      </div>
                       <Link href={completeJourney[1]} className="sub-all"><b>{completeJourney[0]}</b><span>{completeJourney[2]}</span></Link>
                     </div>
                   </div>
