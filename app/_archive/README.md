@@ -10,7 +10,7 @@ name starts with `_` into a page, so nothing here appears on the live site.
 | `services/youth-opportunities/` | Youth opportunities, including Udaan and its photo strip |
 | `services/[slug]/` | Mentorship & counselling, and Job shadowing |
 
-Their wording is in `content.js` here. The animations they use are shared with the live pages, in `components/`.
+Their wording is in `content.js` here, along with the peer network text that used to be on Case studies. The animations they use are shared with the live pages, in `components/`.
 
 **To look at them:** rename `app/_archive` to `app/old`, run `npm run dev` and open `/old/services/`.
 Rename it back before publishing.

@@ -54,7 +54,7 @@ export default function Journey() {
           <Reveal className="label">What we do</Reveal>
           <Lines lines={['One journey,', <em key="e">four stages.</em>]} />
         </div>
-        <Reveal as="p" delay={0.2}>Every student moves from self-understanding to a confident application, with coaching alongside the whole way.</Reveal>
+        <Reveal as="p" delay={0.2}>Every student moves from self-understanding to a confident application.</Reveal>
       </div>
       {pinned ? (
         <div ref={outer} style={{ height: `calc(100vh + ${dist}px)` }}>
