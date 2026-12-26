@@ -9,11 +9,11 @@ export default function Envelope({ cohort, acceptances }) {
   return (
     <motion.div className="envelope" initial="hide" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
       <ul className="letters">
-        {acceptances.map((name, i) => (
-          <motion.li key={name} variants={{ hide: { y: (n - i) * 90 + 130 }, show: { y: 0 } }}
+        {acceptances.map(([name, course], i) => (
+          <motion.li key={name} variants={{ hide: { y: (n - i) * 110 + 130 }, show: { y: 0 } }}
             transition={{ duration: 1.2, delay: i * 0.13, ease }}>
             <div className="letter">
-              <span>{name}</span>
+              <div><span>{name}</span>{course && <small>{course}</small>}</div>
               <svg viewBox="0 0 32 32" aria-hidden="true">
                 <circle cx="16" cy="16" r="14" />
                 <motion.path d="M10 16.5l4.2 4.2L22.5 12" variants={{ hide: { pathLength: 0, opacity: 0 }, show: { pathLength: 1, opacity: 1 } }}

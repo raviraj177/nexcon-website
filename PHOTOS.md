@@ -59,6 +59,7 @@ Which city each one points to is set in `components/PeerMap.jsx`.
 | File name              | Student |
 |------------------------|---------|
 | `hanish-sagar.jpg`     | Hanish Sagar |
+| `izaan-lakhani.jpg`    | Izaan Lakhani |
 | `asmitha-gorantla.jpg` | Asmitha Gorantla |
 
 Best shape: portrait 4:5, face in the upper half, about 900 px wide.

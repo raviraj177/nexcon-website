@@ -23,7 +23,7 @@ export default function Placements() {
             </div>
             <div>
               <Lines lines={[s.name]} />
-              <Reveal as="p" className="placement-year" delay={0.15}>{s.cohort} cohort</Reveal>
+              <Reveal as="p" className="placement-year" delay={0.15}>{s.school}{s.cohort && <span>{s.cohort} cohort</span>}</Reveal>
               <Envelope cohort={s.cohort} acceptances={s.acceptances} />
             </div>
           </div>
