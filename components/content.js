@@ -140,7 +140,6 @@ export const peerNetwork = [
 // Students placed through NexCon. To add one, copy an entry and fill it in; the page lays itself out.
 // `file` is the photo name in public/images/placements/ (see PHOTOS.md). Leave out `cohort` if unknown.
 // Each acceptance is [university, course]; leave the course out if there isn't one.
-// Still to add: Aryaman Aisola, Hyderabad Public School (HPS), 2026 cohort, once the acceptances arrive.
 export const placements = [
   { name: 'Hanish Sagar', school: 'Sreenidhi International School', cohort: '2026', file: 'hanish-sagar',
     acceptances: [
@@ -155,6 +154,8 @@ export const placements = [
       ['Tetr College of Business', 'BS Management & Technology'],
       ['University of Birmingham Dubai', 'BSc'],
     ] },
+  { name: 'Aryaman Aisola', school: 'Hyderabad Public School (HPS)', cohort: '2026', file: 'aryaman-aisola',
+    acceptances: [['University of Edinburgh', 'Computer Science and Mathematics']] },
   { name: 'Asmitha Gorantla', school: 'Gaudium School', cohort: '2027', file: 'asmitha-gorantla',
     acceptances: [['Savannah College of Art and Design']] },
 ];
