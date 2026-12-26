@@ -907,31 +907,44 @@ figcaption span{display:block;color:var(--muted)}
   .stat+.stat{border-left:0;border-top:1px solid var(--line-d)}
 }
 
-/* home page opening. Phases and what each does: components/Opening.jsx. The drawing (0-2.5s) is all CSS, so it
+/* home page opening. Phases and what each does: components/Opening.jsx. The drawing (0-2.15s) is all CSS, so it
    starts at first paint. The page underneath is still empty, so the ivory cover can go once the bar arrives. */
 .opening{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:60;overflow:hidden;pointer-events:none;background:var(--ivory);transition:opacity .3s}
 .opening[data-phase=bar],.opening[data-phase=landed]{background:none}
 .opening[data-phase=go]{opacity:0}
-.opening canvas{position:absolute;inset:0;width:100%;height:100%}
+.opening{--w:clamp(150px,19.5vw,280px);--grow:1.31;--hover:1.7}
+@media (max-width:700px){.opening{--grow:1.7;--hover:1.05}}
 /* the measured box is the logo at its resting size; .o-size draws it larger, then settles to that */
-.o-mark{--w:clamp(150px,15vw,216px);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.576);margin:calc(var(--w)*-.288) 0 0 calc(var(--w)*-.5);transform-origin:0 0;--mark:#193a6f}
-.o-size{position:absolute;inset:0;animation:o-settle .6s 1.95s cubic-bezier(.65,0,.35,1) backwards}
+.o-mark{font-size:calc(var(--w)*.1);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.576);margin:calc(var(--w)*-.288) 0 0 calc(var(--w)*-.5);transform-origin:0 0;--mark:#193a6f}
+.o-size{position:absolute;inset:0;animation:o-settle .6s 1.55s cubic-bezier(.65,0,.35,1) backwards}
 .o-size .mark{position:absolute;inset:0;width:100%;height:100%;animation:o-fill .75s 1.05s ease-in-out backwards}
-.o-guides{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:o-clear 2.35s linear}
+.o-guides{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:o-clear 2.05s linear}
 .o-guides path{fill:none;stroke:var(--navy);stroke-opacity:.6;stroke-width:4.2;stroke-dasharray:1;animation:o-draw 1.15s calc(var(--i)*.028s) cubic-bezier(.5,0,.2,1) backwards}
 .o-guides .c{stroke:var(--orange);stroke-opacity:1}
-.o-under{position:absolute;left:0;right:0;top:100%;margin-top:.35em;overflow:hidden;text-align:center;font:600 calc(var(--w)*.17)/1.2 'Poppins',var(--sans);letter-spacing:-.02em}
-.o-under span{display:block;transform:translateY(105%);animation:o-under 1.05s 1.45s linear}
-.o-under b,.o-word .con{font-weight:600;color:var(--orange)}
-.o-word{position:absolute;left:0;top:0;transform-origin:0 0;font:600 clamp(40px,5vw,72px)/1 'Poppins',var(--sans);letter-spacing:-.02em;white-space:nowrap;visibility:hidden}
+/* icons: drift in from the right, rush the logo, knock back, then sink into their part of it. 1em is a tenth of the logo's width */
+.o-chip{--s:max(46px,2.4em);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.5);border-radius:50%;background:#193a6f;color:var(--ivory);display:grid;place-items:center;opacity:0}
+.o-chip.c{background:#fb9b50;color:var(--navy)}
+.o-chip svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.o-ring{position:absolute;left:50%;top:50%;width:14em;height:14em;margin:-7em 0 0 -7em;border-radius:50%;border:1px solid var(--orange);opacity:0}
+.opening:is([data-phase=hit],[data-phase=slide]) .o-chip{animation:o-chip 1.5s calc(var(--i)*.007s) both}
+.opening:is([data-phase=hit],[data-phase=slide]) .o-ring{animation:o-ring .8s 1.11s var(--ease)}
+.o-word .con{font-weight:600;color:var(--orange)}
+.o-word{position:absolute;left:0;top:0;transform-origin:0 0;font:600 clamp(38px,6.4vw,92px)/1 'Poppins',var(--sans);letter-spacing:-.02em;white-space:nowrap;visibility:hidden}
 .o-word span{display:inline-block}
 .opening:is([data-phase=slide],[data-phase=bar]) .o-word{visibility:visible}
-.opening:is([data-phase=slide],[data-phase=bar]) .o-word span{animation:o-letter .55s calc(.12s + var(--i)*.055s) var(--ease) backwards}
+.opening:is([data-phase=slide],[data-phase=bar]) .o-word span{animation:o-letter .55s calc(.62s + var(--i)*.055s) var(--ease) backwards}
 @keyframes o-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes o-clear{0%,84%{opacity:1}100%{opacity:0}}
 @keyframes o-fill{from{opacity:0}}
-@keyframes o-settle{from{transform:scale(1.7)}}
-@keyframes o-under{0%{transform:translateY(105%);animation-timing-function:cubic-bezier(.22,1,.36,1)}40%,70%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:translateY(105%)}}
+@keyframes o-settle{from{transform:scale(var(--grow))}}
+@keyframes o-chip{
+  0%{opacity:0;transform:translate(calc(var(--fx)*62vw),calc(var(--fy)*62vh)) rotate(var(--r)) scale(1.1);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  38%{opacity:1;transform:translate(calc(var(--fx)*34vw),calc(var(--fy)*34vh)) rotate(calc(var(--r)*.25)) scale(var(--hover));animation-timing-function:cubic-bezier(.6,-.12,.9,.5)}
+  74%{opacity:1;transform:translate(calc(var(--x)*.5em),calc(var(--y)*.5em)) rotate(0) scale(1.2);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
+  85%{opacity:1;transform:translate(calc(var(--x)*.95em),calc(var(--y)*.95em)) rotate(calc(var(--r)*-.12)) scale(1);animation-timing-function:cubic-bezier(.5,0,.8,.5)}
+  100%{opacity:0;transform:translate(calc(var(--x)*1em),calc(var(--y)*1em)) rotate(0) scale(.25)}
+}
+@keyframes o-ring{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.6)}}
 @keyframes o-letter{from{opacity:0;transform:translateX(-.35em)}}
 /* the real menu bar: unseen in the middle of the screen, opens there as a floating bar, then rises to the top */
 @media (prefers-reduced-motion:no-preference){
