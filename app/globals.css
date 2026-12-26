@@ -229,6 +229,8 @@ figcaption span{display:block;color:var(--muted)}
 .cta .body{color:rgba(245,241,234,.65)}
 .cta.center{text-align:center}
 .cta.center .body{margin:28px auto 44px}
+/* no paragraph between title and button: keep the button clear of the descenders */
+.cta.center h2+div{margin-top:clamp(40px,4vw,60px)}
 .form{display:grid;gap:28px}
 .form label{display:grid;gap:6px;font-size:14px;color:rgba(245,241,234,.6)}
 .form input,.form textarea{font:16px var(--sans);color:var(--ivory);background:none;border:0;border-bottom:1px solid var(--line-d);padding:10px 0;resize:vertical;transition:border-color .4s}
