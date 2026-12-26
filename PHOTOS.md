@@ -63,7 +63,7 @@ Which city each one points to is set in `components/PeerMap.jsx`.
 | `izaan-lakhani.jpg`    | Izaan Lakhani |
 | `asmitha-gorantla.jpg` | Asmitha Gorantla |
 
-Best shape: portrait 4:5, face in the upper half, about 900 px wide.
+Best shape: square, head and shoulders with the face in the centre, about 600 px wide. Shown as a small round photo.
 To add a student, add a line to `placements` in `components/content.js`; its `file` is the photo name.
 
 ## About us: `public/images/about/`
