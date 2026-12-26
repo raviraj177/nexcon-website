@@ -1,15 +1,15 @@
 import Link from 'next/link';
-import { internships as d, servicePages } from '../../../components/content';
-import { HowSteps, Orbit, WhyBoxes } from '../../../components/Internships';
-import { Lines, Picture, Reveal, Words } from '../../../components/motion';
-import { photo } from '../../../components/photos';
-import ServiceHero from '../../../components/ServiceHero';
-import ValueIcon from '../../../components/ValueIcon';
+import { internships as d, servicePages } from '../../content';
+import { HowSteps, Orbit, WhyBoxes } from '../../../../components/Internships';
+import { Lines, Picture, Reveal, Words } from '../../../../components/motion';
+import { photo } from '../../../../components/photos';
+import ServiceHero from '../../../../components/ServiceHero';
+import ValueIcon from '../../../../components/ValueIcon';
 
 export const metadata = { title: 'Internships' };
 
 export default function Internships() {
-  const others = servicePages.filter(([, h]) => h !== '/services/internships/');
+  const others = servicePages.filter(([, h]) => h !== '/old/services/internships/');
   return (
     <>
       <ServiceHero src={photo('heroes', 'internships')} lines={['Internship', <em key="e">opportunities</em>]} />

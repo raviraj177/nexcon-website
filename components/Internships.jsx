@@ -24,12 +24,12 @@ export function HowSteps({ steps }) {
     <div className="hiw" ref={ref}>
       <div className="hiw-line" aria-hidden="true"><motion.i style={{ scaleX: calm ? 1 : fill }} /></div>
       <ol className="hiw-row">
-        {steps.map(([t, x], i) => (
+        {steps.map(([t, x, icon], i) => (
           <motion.li key={t} className="hiw-card" onPointerMove={follow}
             initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={view}
             transition={{ duration: 1.1, delay: i * 0.14, ease }}>
             <div className="hiw-top">
-              <span className="ring"><ValueIcon name={t} /></span>
+              <span className="ring"><ValueIcon name={icon || t} /></span>
               <span className="hiw-no">{String(i + 1).padStart(2, '0')}<small>/{String(steps.length).padStart(2, '0')}</small></span>
             </div>
             <h3>{t}</h3>
@@ -46,11 +46,11 @@ export function HowSteps({ steps }) {
 export function WhyBoxes({ items }) {
   return (
     <ul className="why-row">
-      {items.map(([t, sub], i) => (
+      {items.map(([t, sub, icon], i) => (
         <motion.li key={t} className="why-box" onPointerMove={follow}
           initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={view}
           transition={{ duration: 1.1, delay: i * 0.14, ease }}>
-          <span className="ring"><ValueIcon name={t} /></span>
+          <span className="ring"><ValueIcon name={icon || t} /></span>
           <span className="no">{String(i + 1).padStart(2, '0')}</span>
           <b>{t}</b>
           {sub && <span className="sub-line">{sub}</span>}
@@ -60,8 +60,9 @@ export function WhyBoxes({ items }) {
   );
 }
 
-// Partners: orbits that turn slowly around NexCon, with open places waiting for partner names.
-export function Orbit() {
+// Orbits that turn slowly around NexCon. Pass `places` to set names on the outer ring (they stay
+// upright as it turns); without them the ring carries empty tiles.
+export function Orbit({ places }) {
   const dots = (r, n, off) => Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2 + off;
     return [200 + r * Math.cos(a), 200 + r * Math.sin(a)];
@@ -73,7 +74,14 @@ export function Orbit() {
         <circle className="o-ring dash" cx="200" cy="200" r="120" />
         <circle className="o-ring" cx="200" cy="200" r="175" />
         <g className="o-spin slow">
-          {dots(175, 8, 0.3).map(([x, y], i) => <rect key={i} className="o-tile" x={x - 15} y={y - 15} width="30" height="30" rx="8" />)}
+          {places ? dots(175, places.length, 0.6).map(([x, y], i) => (
+            <g key={places[i]} transform={`translate(${x} ${y})`}>
+              <g className="o-place">
+                <rect x="-46" y="-19" width="92" height="38" rx="19" />
+                <text textAnchor="middle" dy="5">{places[i]}</text>
+              </g>
+            </g>
+          )) : dots(175, 8, 0.3).map(([x, y], i) => <rect key={i} className="o-tile" x={x - 15} y={y - 15} width="30" height="30" rx="8" />)}
         </g>
         <g className="o-spin rev">
           {dots(120, 5, 1.1).map(([x, y], i) => <circle key={i} className={`o-dot${i === 0 ? ' acc' : ''}`} cx={x} cy={y} r={i === 0 ? 7 : 5} />)}

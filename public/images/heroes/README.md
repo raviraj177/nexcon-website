@@ -6,9 +6,9 @@ well-lit photo works; it does not need to be sharp. Until a file is here, a desi
 
 | File name                 | Page                         |
 |---------------------------|------------------------------|
-| internships.jpg           | Internship opportunities     |
-| youth-opportunities.jpg   | Youth opportunities          |
-| mentorship.jpg            | Mentorship & counselling     |
-| job-shadowing.jpg         | Job shadowing                |
+| career-guidance.jpg       | Career Assessment & Guidance |
+| profile-building.jpg      | Profile Building             |
+| communication-skills.jpg  | Communication & Skills Development |
+| university-admissions.jpg | University Admissions        |
 
 Best shape: wide landscape, about 2400×1350 (16:9). Keep each file under about 600 KB.

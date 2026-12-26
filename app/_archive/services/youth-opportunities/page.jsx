@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { servicePages, youth as d } from '../../../components/content';
-import { WhyBoxes } from '../../../components/Internships';
-import { Lines, Reveal } from '../../../components/motion';
-import { photo } from '../../../components/photos';
-import ServiceHero from '../../../components/ServiceHero';
-import Slides from '../../../components/Slides';
-import UdaanStrip from '../../../components/Udaan';
+import { servicePages, youth as d } from '../../content';
+import { WhyBoxes } from '../../../../components/Internships';
+import { Lines, Reveal } from '../../../../components/motion';
+import { photo } from '../../../../components/photos';
+import ServiceHero from '../../../../components/ServiceHero';
+import Slides from '../../../../components/Slides';
+import PhotoStrip from '../../../../components/PhotoStrip';
 
 export const metadata = { title: 'Youth opportunities' };
 
@@ -13,8 +13,8 @@ export const metadata = { title: 'Youth opportunities' };
 const twoLines = (t) => [t.split(' ').slice(0, -1).join(' '), <em key="e">{t.split(' ').at(-1)}</em>];
 
 export default function YouthOpportunities() {
-  const others = servicePages.filter(([, h]) => h !== '/services/youth-opportunities/');
-  const photos = d.udaanPhotos.map((name) => ({ name, src: photo('youth-opportunities', name) }));
+  const others = servicePages.filter(([, h]) => h !== '/old/services/youth-opportunities/');
+  const photos = d.udaanPhotos.map((name) => ({ name, title: 'Udaan', src: photo('youth-opportunities', name) }));
   return (
     <>
       <ServiceHero tone="clay" src={photo('heroes', 'youth-opportunities')}
@@ -54,7 +54,7 @@ export default function YouthOpportunities() {
           <Lines lines={[<em key="e">{d.udaanTitle}</em>]} />
           <Reveal as="p" delay={0.15} className="udaan-text">{d.udaan}</Reveal>
         </div>
-        <Reveal delay={0.2}><UdaanStrip photos={photos} /></Reveal>
+        <Reveal delay={0.2}><PhotoStrip label="Udaan workshop photos" photos={photos} /></Reveal>
       </section>
 
       {/* Eligibility & Compliance */}
