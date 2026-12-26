@@ -12,16 +12,15 @@ const pts = [
 ];
 
 export default function Hero() {
-  const { first, phase, finish } = useOpening();
+  const { first, phase, on, setPhase } = useOpening();
   // Everything waits in its starting position until the opening hands over.
-  const on = phase !== 'hold';
   const play = (to) => (on ? to : undefined);
-  // After the opening, the page starts a beat later so the doors are already moving.
+  // After the opening, the page starts a beat later so the menu bar is already on its way up.
   const beat = first ? 0.4 : 0;
   const up = (d) => ({ initial: { opacity: 0, y: 24 }, animate: play({ opacity: 1, y: 0 }), transition: { delay: d, duration: 1.2, ease } });
   return (
     <section className="hero">
-      <Opening phase={phase} onDone={finish} />
+      <Opening phase={phase} setPhase={setPhase} />
       <div className="wrap">
         <div>
           <Lines as="h1" onLoad play={on} delay={0.1 + beat} lines={['Find the', 'career that', <em key="e">fits you.</em>]} />
