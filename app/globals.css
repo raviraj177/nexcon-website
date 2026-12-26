@@ -832,8 +832,7 @@ figcaption span{display:block;color:var(--muted)}
 .stat p>span:last-child{font-size:clamp(17px,1.4vw,20px)}
 
 /* newspaper clipping */
-.clipping a{display:block;transform:rotate(-3.2deg);transition:transform .8s var(--ease)}
-.clipping a:hover{transform:none}
+.clipping a{display:block}
 .newspaper{--paper:#fbf8f1;position:relative;display:block}
 .newspaper span{display:block}
 .np-page{background:var(--paper)}
