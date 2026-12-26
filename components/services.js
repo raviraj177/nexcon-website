@@ -1,5 +1,6 @@
 // Wording for the four core services and the Complete University Admissions Journey.
 // The names and the `bullets` are exactly as Rishab sent them (Dec 26 2026): do not reword those.
+// A section with `hidden: true` is kept here but not shown; delete that to bring it back.
 // Photos go in public/images/<slug>/ under the `photo` names below (see PHOTOS.md).
 import { stats } from './content';
 
@@ -108,7 +109,7 @@ export const offerings = [
         'AI is already part of how people study and work. Knowing how to use it well is becoming as basic as knowing how to search.',
         'You learn what these tools are good at and where they make things up, how to give clear instructions, and how to check what comes back. We also talk about honesty: what counts as your own work, and why admissions essays should sound like you.',
       ], facts: [['Understand', 'what the tools can and can’t do'], ['Ask', 'with clear, specific instructions'], ['Check', 'every answer before you use it'], ['Own', 'the thinking and the final words']] },
-      { type: 'steps', title: ['How you’ll', 'learn'], items: [
+      { type: 'steps', hidden: true, title: ['How you’ll', 'learn'], items: [
         ['See where you are', 'A short conversation about what you find easy and what you avoid.', 'Clarity first'],
         ['Join a group', 'We suggest the cohort or workshop that suits your age and goal.', 'Community Impact'],
         ['Practise out loud', 'You write, speak and present in most sessions, not just listen.', 'speech'],
@@ -132,7 +133,7 @@ export const offerings = [
     adds: 'You bring it all together in a shortlist, essays, tests and interviews that tell one story.',
     intro: 'Applications have many moving parts, and each country does things its own way. We help you choose where to apply, plan the work so that deadlines don’t pile up, and make sure every part of the application sounds like the same person.',
     blocks: [
-      { type: 'orbit', label: 'Where we guide applications', places: ['US', 'UK', 'Singapore', 'India'], lead: 'Four destinations, each with its own way of choosing students.',
+      { type: 'flags', label: 'Where we guide applications', flags: [['us.webp', 'United States'], ['uk.svg', 'United Kingdom'], ['singapore.webp', 'Singapore'], ['india.webp', 'India']], lead: 'Four destinations, each with its own way of choosing students.',
         text: 'Some put the most weight on academic fit, others look closely at your activities and essays. We plan for the countries you choose so that you put your effort where it counts.' },
       { type: 'slides', title: ['Every part of', 'the application'], text: 'Six areas of support. Choose the ones you need.', items: [
         ['University and course shortlisting', 'A balanced list across the US, UK, Singapore and India, based on your profile, your budget and the kind of place where you’d be happy.', ['Comparing courses, not only university names', 'A mix of ambitious and safer choices', 'Entry requirements checked early'], 'cap'],

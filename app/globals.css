@@ -749,10 +749,10 @@ figcaption span{display:block;color:var(--muted)}
 .blurred .hiw-card{background:rgba(14,26,48,.72)}
 
 .who-list.plain li{grid-template-columns:48px 1fr}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(0,176px));gap:clamp(18px,2.2vw,32px);justify-content:center}
+.flags img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:0 50%;border-radius:6px;box-shadow:0 0 0 1px rgba(14,26,48,.1),0 18px 30px -18px rgba(14,26,48,.45)}
+.flags [src$="uk.svg"]{object-position:50%}
 .orbit-text{margin-top:32px;color:var(--muted);font-size:clamp(16px,1.2vw,19px);max-width:520px}
-.o-place{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite reverse}
-.o-place rect{fill:var(--ivory);stroke:rgba(14,26,48,.25)}
-.o-place text{font:500 15px var(--sans);fill:var(--navy)}
 .diplomats .facts b{font-size:clamp(32px,3.2vw,50px)}
 
 .strip-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--muted)}

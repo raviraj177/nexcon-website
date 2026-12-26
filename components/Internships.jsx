@@ -60,9 +60,8 @@ export function WhyBoxes({ items }) {
   );
 }
 
-// Orbits that turn slowly around NexCon. Pass `places` to set names on the outer ring (they stay
-// upright as it turns); without them the ring carries empty tiles.
-export function Orbit({ places }) {
+// Orbits that turn slowly around NexCon, with empty tiles on the outer ring.
+export function Orbit() {
   const dots = (r, n, off) => Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2 + off;
     return [200 + r * Math.cos(a), 200 + r * Math.sin(a)];
@@ -74,14 +73,7 @@ export function Orbit({ places }) {
         <circle className="o-ring dash" cx="200" cy="200" r="120" />
         <circle className="o-ring" cx="200" cy="200" r="175" />
         <g className="o-spin slow">
-          {places ? dots(175, places.length, 0.6).map(([x, y], i) => (
-            <g key={places[i]} transform={`translate(${x} ${y})`}>
-              <g className="o-place">
-                <rect x="-46" y="-19" width="92" height="38" rx="19" />
-                <text textAnchor="middle" dy="5">{places[i]}</text>
-              </g>
-            </g>
-          )) : dots(175, 8, 0.3).map(([x, y], i) => <rect key={i} className="o-tile" x={x - 15} y={y - 15} width="30" height="30" rx="8" />)}
+          {dots(175, 8, 0.3).map(([x, y], i) => <rect key={i} className="o-tile" x={x - 15} y={y - 15} width="30" height="30" rx="8" />)}
         </g>
         <g className="o-spin rev">
           {dots(120, 5, 1.1).map(([x, y], i) => <circle key={i} className={`o-dot${i === 0 ? ' acc' : ''}`} cx={x} cy={y} r={i === 0 ? 7 : 5} />)}
