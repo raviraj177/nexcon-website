@@ -61,6 +61,7 @@ Which city each one points to is set in `components/PeerMap.jsx`.
 |------------------------|---------|
 | `hanish-sagar.jpg`     | Hanish Sagar |
 | `izaan-lakhani.jpg`    | Izaan Lakhani |
+| `aryaman-aisola.jpg`   | Aryaman Aisola |
 | `asmitha-gorantla.jpg` | Asmitha Gorantla |
 
 Best shape: square, head and shoulders with the face in the centre, about 600 px wide. Shown as a small round photo.
