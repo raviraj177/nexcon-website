@@ -5,7 +5,6 @@ import { icons } from './ValueIcon';
 
 const DRAW = 2150; // ms the drawing plays for, counted from first paint (matches the CSS timings)
 const IMPACT = 1110; // ms from the icons setting off to them all meeting at the logo (74% of o-chip)
-const SIDE = -1; // which side the icons come from: -1 left, 1 right. The knock goes the other way.
 const LEAVE = 1000; // ms from the menu bar lifting to the overlay being removed
 const FONT_WAIT = 2500; // ms before giving up on slow fonts
 const SKIP = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -17,8 +16,8 @@ export const skipOpening = () => { played = true; };
 
 // The phases, in order. The stylesheet also reads them (as data-phase) to place the real menu bar.
 // draw:   guide lines map out the logo, it fills in and the lines clear
-// hit:    icons fly in from one side and rush the logo
-// slide:  they collide with it and sink into it; the knock pushes the logo back, it slides left, and once the icons are gone
+// hit:    icons fly in from the right and rush the logo
+// slide:  they collide with it and sink into it; the knock pushes the logo left, and once the icons are gone
 //         the name appears beside it
 // bar:    logo and name shrink into the menu bar, which opens in the middle of the screen
 // landed: the menu bar's own logo takes over
@@ -114,7 +113,7 @@ export default function Opening({ phase, setPhase }) {
       await sleep(IMPACT);
       if (!live.current) return;
 
-      // The knock: the logo is squeezed, is pushed back by the hit, then slides left until logo and name are centred as a pair.
+      // The knock: the logo is squeezed, is pushed left by the hit until logo and name are centred as a pair.
       const box = mark.current.getBoundingClientRect();
       const gap = box.width * 0.12;
       const left = (root.current.clientWidth - box.width - gap - word.current.offsetWidth) / 2;
@@ -125,11 +124,7 @@ export default function Opening({ phase, setPhase }) {
         { transform: 'scale(1)' }, { transform: 'scale(.84)', offset: 0.14 }, { transform: 'scale(1.07)', offset: 0.45 },
         { transform: 'scale(.985)', offset: 0.72 }, { transform: 'scale(1)' },
       ], { duration: 560, easing: 'ease-out' });
-      await glide(mark.current, [
-        { transform: 'translateX(0)', easing: 'cubic-bezier(.1,.7,.3,1)' },
-        { transform: `translateX(${box.width * -0.17 * SIDE}px)`, offset: 0.2, easing: 'cubic-bezier(.5,0,.15,1)' },
-        { transform: `translateX(${x}px)` },
-      ], 1150, 'linear');
+      await glide(mark.current, [{ transform: 'translateX(0)' }, { transform: `translateX(${x}px)` }], 1000, EASE);
       await sleep(350);
       if (!live.current) return;
 
@@ -182,7 +177,7 @@ export default function Opening({ phase, setPhase }) {
         <i className="o-ring" />
         {chips.map((c, i) => (
           <span key={i} className={`o-chip ${c.c ? 'c' : ''}`}
-            style={{ '--i': i, '--x': c.x, '--y': c.y, '--fx': c.fx * SIDE, '--fy': c.fy, '--r': `${c.r}deg` }}>
+            style={{ '--i': i, '--x': c.x, '--y': c.y, '--fx': c.fx, '--fy': c.fy, '--r': `${c.r}deg` }}>
             <svg viewBox="0 0 48 48">{c.d.map((p) => <path key={p} d={p} />)}</svg>
           </span>
         ))}
