@@ -76,46 +76,30 @@ To add a student, add a line to `placements` in `components/content.js`; its `fi
 | `story-2.jpg` | Our story, second photo (above paragraph 02)    | landscape 4:3 |
 | `story-3.jpg` | Our story, third photo (above paragraph 03)     | landscape 4:3 |
 
-## Services: `public/images/services/`
+## Services: one folder per service
 
-| File name                     | Card |
-|-------------------------------|------|
-| `resume.jpg`                  | 01 Resume creation (ATS-Friendly) |
-| `internship.jpg`              | 02 Internship support |
-| `psychometric.jpg`            | 03 Psychometric test and career analysis |
-| `roadmap.jpg`                 | 04 Career roadmap and planning |
-| `peer-advisory.jpg`           | 05 Peer advisory network |
-| `essay.jpg`                   | 06 Essay writing support |
-| `life-coaching.jpg`           | 07 Life coaching |
-| `career-guidance-package.jpg` | 08 Career guidance package |
-| `comprehensive-package.jpg`   | 09 Comprehensive career guidance package |
+`public/images/career-guidance/`, `profile-building/`, `communication-skills/` and `university-admissions/`
+(create the folder when you upload its first photo).
 
-Best shape: landscape 4:3.
-
-## Internships: `public/images/internships/`
-
-| File name         | Card |
-|-------------------|------|
-| `skillsphere.jpg` | Pathway 01 Skillsphere program |
-| `placement.jpg`   | Pathway 02 Internship placement support |
-
-Best shape: landscape 16:10.
-
-## Youth opportunities: `public/images/youth-opportunities/`
-
-| File name                       | Where it shows |
-|---------------------------------|----------------|
-| `udaan-1.jpg` to `udaan-6.jpg`  | The six Udaan workshop cards, in order |
-
-Best shape: landscape 4:3.
+| File name | Folder | Where it shows | Best shape |
+|-----------|--------|----------------|------------|
+| `card.jpg` | all four | The service's card on the main Services page | landscape 16:10 |
+| `steps.jpg` | all four | Behind the four steps, blurred and tinted | landscape 16:9 |
+| `assessment.jpg` | `career-guidance` | Psychometric assessments cell | landscape 16:10 |
+| `counselling.jpg` | `career-guidance` | Individual counselling cell | landscape 16:10 |
+| `cohort.jpg` | `communication-skills` | Cohort-based programmes cell | landscape 16:10 |
+| `workshop.jpg` | `communication-skills` | Seasonal workshops cell | landscape 16:10 |
+| `immersion-1.jpg` to `immersion-5.jpg` | `profile-building` | The photo strip you can drag, in order | landscape 4:3 |
 
 ## Service page backgrounds: `public/images/heroes/`
 
-| File name                 | Page |
-|---------------------------|------|
-| `internships.jpg`         | Internship opportunities |
-| `youth-opportunities.jpg` | Youth opportunities |
-| `mentorship.jpg`          | Mentorship & counselling |
-| `job-shadowing.jpg`       | Job shadowing |
+| File name                   | Page |
+|-----------------------------|------|
+| `career-guidance.jpg`       | Career Assessment & Guidance |
+| `profile-building.jpg`      | Profile Building |
+| `communication-skills.jpg`  | Communication & Skills Development |
+| `university-admissions.jpg` | University Admissions |
 
 Best shape: wide landscape 16:9. These are blurred and tinted, so they don't need to be sharp.
+
+Photo names for the older, hidden service pages are in `app/_archive/README.md`.

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { nav, servicePages } from './content';
+import { completeJourney, nav } from './content';
 import Logo from './Logo';
 import { ease, easeInOut } from './motion';
 
@@ -28,7 +28,7 @@ export default function Nav() {
   useEffect(() => setOpen(false), [path]);
   const close = () => setOpen(false);
   // Service pages open on a dark photo hero, so the bar starts light there.
-  const over = servicePages.some(([, h]) => path === h);
+  const over = /\/services\/[^/]+\/$/.test(path);
   const here = (h) => (h === '/' ? path === '/' : path.startsWith(h));
 
   return (
@@ -42,7 +42,12 @@ export default function Nav() {
                 <Link href={h} className={`ul ${here(h) ? 'here' : ''}`}>{t}</Link>
                 {sub && (
                   <div className="sub">
-                    {sub.map(([st, sh]) => <Link key={sh} href={sh} className="ul">{st}</Link>)}
+                    <div className="sub-in">
+                      {sub.map(([st, sh, text]) => (
+                        <Link key={sh} href={sh} className={here(sh) ? 'here' : ''}><b>{st}</b><span>{text}</span></Link>
+                      ))}
+                      <Link href={completeJourney[1]} className="sub-all"><b>{completeJourney[0]}</b><span>{completeJourney[2]}</span></Link>
+                    </div>
                   </div>
                 )}
               </div>
@@ -69,7 +74,7 @@ export default function Nav() {
                 </span>
                 {sub && (
                   <motion.div className="sheet-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
-                    {sub.map(([st, sh]) => <Link key={sh} href={sh} onClick={close}>{st}</Link>)}
+                    {[...sub, completeJourney].map(([st, sh]) => <Link key={sh} href={sh} onClick={close}>{st}</Link>)}
                   </motion.div>
                 )}
               </div>

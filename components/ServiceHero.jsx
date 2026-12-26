@@ -6,14 +6,14 @@ import { ease, Lines, useCalm } from './motion';
 // Full-width hero for each service page: a softly blurred photo under a navy-to-ivory
 // tint in the site's colours, with the service name set large on top.
 // `src` comes from photo('heroes', <slug>); until that file exists a designed backdrop shows.
-export default function ServiceHero({ label = 'Services', lines, src, tone = 'navy' }) {
+export default function ServiceHero({ label = 'Services', lines, src, tone = 'navy', className = '' }) {
   const ref = useRef(null);
   const calm = useCalm();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], calm ? ['0%', '0%'] : ['0%', '18%']);
   const fade = useTransform(scrollYProgress, [0, 0.7], calm ? [1, 1] : [1, 0]);
   return (
-    <section ref={ref} className={`svc-hero tone-${tone}`}>
+    <section ref={ref} className={`svc-hero tone-${tone} ${className}`}>
       <motion.div className="svc-hero-bg" style={{ y }}
         initial={{ scale: calm ? 1.08 : 1.22, opacity: 0 }} animate={{ scale: 1.08, opacity: 1 }}
         transition={{ duration: 2.2, ease }}>
