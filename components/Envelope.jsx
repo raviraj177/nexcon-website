@@ -10,7 +10,7 @@ export default function Envelope({ cohort, acceptances }) {
     <motion.div className="envelope" initial="hide" whileInView="show" viewport={{ once: true, amount: 0.35 }}>
       <ul className="letters">
         {acceptances.map(([name, course], i) => (
-          <motion.li key={name} variants={{ hide: { y: (n - i) * 110 + 130 }, show: { y: 0 } }}
+          <motion.li key={name} variants={{ hide: { y: (n - i) * 60 + 90 }, show: { y: 0 } }}
             transition={{ duration: 1.2, delay: i * 0.13, ease }}>
             <div className="letter">
               <div><span>{name}</span>{course && <small>{course}</small>}</div>
