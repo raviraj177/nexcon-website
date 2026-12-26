@@ -6,7 +6,7 @@ import { photo } from '../../components/photos';
 
 export const metadata = {
   title: 'Placements',
-  description: 'NexCon students and the universities that accepted them.',
+  description: 'NexCon scholars and the universities that accepted them.',
 };
 
 const initials = (name) => name.split(' ').map((w) => w[0]).join('');
@@ -15,7 +15,7 @@ export default function Placements() {
   return (
     <>
       <PageHero label="Placements" lines={[<>Where our students <em>got in.</em></>]}
-        lede="NexCon students, and the universities that accepted them." />
+        lede="NexCon scholars, and the universities that accepted them." />
       <section className="placements">
         <div className="wrap">
           {placements.map((s) => (
