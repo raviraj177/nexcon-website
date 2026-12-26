@@ -5,6 +5,7 @@ import { icons } from './ValueIcon';
 
 const DRAW = 2150; // ms the drawing plays for, counted from first paint (matches the CSS timings)
 const IMPACT = 1110; // ms from the icons setting off to them all meeting at the logo (74% of o-chip)
+const SIDE = -1; // which side the icons come from: -1 left, 1 right. The knock goes the other way.
 const LEAVE = 1000; // ms from the menu bar lifting to the overlay being removed
 const FONT_WAIT = 2500; // ms before giving up on slow fonts
 const SKIP = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -16,8 +17,8 @@ export const skipOpening = () => { played = true; };
 
 // The phases, in order. The stylesheet also reads them (as data-phase) to place the real menu bar.
 // draw:   guide lines map out the logo, it fills in and the lines clear
-// hit:    icons fly in from every side and rush the logo
-// slide:  they collide with it and sink into it; the knock sends the logo left, and once the icons are gone
+// hit:    icons fly in from one side and rush the logo
+// slide:  they collide with it and sink into it; the knock pushes the logo back, it slides left, and once the icons are gone
 //         the name appears beside it
 // bar:    logo and name shrink into the menu bar, which opens in the middle of the screen
 // landed: the menu bar's own logo takes over
@@ -50,20 +51,20 @@ export function useOpening() {
 }
 
 // Study icons that collide with the logo. `x`/`y` is the spot on the logo each one sinks into, in tenths of its width
-// from the centre, `fx`/`fy` the direction it flies in from, `c` marks the ones that land on the orange C.
+// from the centre, `fx`/`fy` how far out and how high it hovers before the rush, `c` marks the ones that land on the orange C.
 const university = ['M4 18L24 6l20 12z', 'M9 18v18M19 18v18M29 18v18M39 18v18', 'M4 42h40M7 36h34'];
 const book = ['M24 12c-5-4-11-5-19-5v30c8 0 14 1 19 5 5-4 11-5 19-5V7c-8 0-14 1-19 5z', 'M24 12v30'];
 const chips = [
-  { d: icons.cap, x: -4.4, y: -0.9, fx: -1, fy: -0.75, r: -60 },
-  { d: icons.sheet, x: -4.2, y: 1.3, fx: -1.05, fy: 0.2, r: 50 },
-  { d: icons['Skillsphere program'], x: -2.6, y: 0.6, fx: -0.75, fy: 0.95, r: -80 },
-  { d: university, x: -0.7, y: -1.2, fx: -0.35, fy: -1.05, r: 40 },
-  { d: icons['Real experience'], x: 0.2, y: 2.5, fx: -0.1, fy: 1.1, r: -50 },
-  { d: book, x: 3.6, y: 1.8, fx: 0.95, fy: 0.85, r: 70 },
-  { d: icons.pen, x: 2.8, y: -2.3, fx: 0.4, fy: -1, r: -45, c: true },
-  { d: icons['Apply with Confidence'], x: 1.1, y: -1.2, fx: 1.05, fy: -0.7, r: 80, c: true },
-  { d: icons['Intern, learn and grow'], x: 1, y: 0.7, fx: 0.45, fy: 1.05, r: 55, c: true },
-  { d: icons['Purpose over prestige'], x: 2.2, y: 1.7, fx: 1.1, fy: 0.1, r: -70, c: true },
+  { d: icons.cap, x: -4.4, y: -0.9, fx: 1.25, fy: -0.72, r: -60 },
+  { d: icons.sheet, x: -4.2, y: 1.3, fx: 1.3, fy: -0.08, r: 50 },
+  { d: icons['Skillsphere program'], x: -2.6, y: 0.6, fx: 1.22, fy: 0.56, r: -80 },
+  { d: university, x: -0.7, y: -1.2, fx: 1.08, fy: -1.12, r: 40 },
+  { d: icons['Real experience'], x: 0.2, y: 2.5, fx: 1.1, fy: 1.1, r: -50 },
+  { d: book, x: 3.6, y: 1.8, fx: 0.9, fy: 0.8, r: 70 },
+  { d: icons.pen, x: 2.8, y: -2.3, fx: 0.88, fy: -0.8, r: -45, c: true },
+  { d: icons['Apply with Confidence'], x: 1.1, y: -1.2, fx: 0.98, fy: -0.36, r: 80, c: true },
+  { d: icons['Intern, learn and grow'], x: 1, y: 0.7, fx: 0.92, fy: 0.32, r: 55, c: true },
+  { d: icons['Purpose over prestige'], x: 2.2, y: 1.7, fx: 0.86, fy: -0.02, r: -70, c: true },
 ];
 
 // Guide lines on the logo's own grid (1538 x 886): its edges, its slopes and the circles its curves sit on.
@@ -113,7 +114,7 @@ export default function Opening({ phase, setPhase }) {
       await sleep(IMPACT);
       if (!live.current) return;
 
-      // The knock: the logo is squeezed, gives a little, then is thrown left until logo and name are centred as a pair.
+      // The knock: the logo is squeezed, is pushed back by the hit, then slides left until logo and name are centred as a pair.
       const box = mark.current.getBoundingClientRect();
       const gap = box.width * 0.12;
       const left = (root.current.clientWidth - box.width - gap - word.current.offsetWidth) / 2;
@@ -125,11 +126,11 @@ export default function Opening({ phase, setPhase }) {
         { transform: 'scale(.985)', offset: 0.72 }, { transform: 'scale(1)' },
       ], { duration: 560, easing: 'ease-out' });
       await glide(mark.current, [
-        { transform: 'translateX(0)', easing: 'ease-out' },
-        { transform: `translateX(${box.width * 0.035}px)`, offset: 0.1, easing: EASE },
+        { transform: 'translateX(0)', easing: 'cubic-bezier(.1,.7,.3,1)' },
+        { transform: `translateX(${box.width * -0.17 * SIDE}px)`, offset: 0.2, easing: 'cubic-bezier(.5,0,.15,1)' },
         { transform: `translateX(${x}px)` },
-      ], 1000, 'linear');
-      await sleep(300);
+      ], 1150, 'linear');
+      await sleep(350);
       if (!live.current) return;
 
       // Shrink onto the menu bar's own logo, which is waiting unseen in the middle of the screen.
@@ -181,7 +182,7 @@ export default function Opening({ phase, setPhase }) {
         <i className="o-ring" />
         {chips.map((c, i) => (
           <span key={i} className={`o-chip ${c.c ? 'c' : ''}`}
-            style={{ '--i': i, '--x': c.x, '--y': c.y, '--fx': c.fx, '--fy': c.fy, '--r': `${c.r}deg` }}>
+            style={{ '--i': i, '--x': c.x, '--y': c.y, '--fx': c.fx * SIDE, '--fy': c.fy, '--r': `${c.r}deg` }}>
             <svg viewBox="0 0 48 48">{c.d.map((p) => <path key={p} d={p} />)}</svg>
           </span>
         ))}
