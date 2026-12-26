@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { easeInOut, useCalm } from './motion';
 
 // Thin line icons for the core values. Each one draws itself in when it scrolls into view.
-const icons = {
+export const icons = {
   // Clarity first: a lens bringing one point into focus.
   'Clarity first': ['M24 6a18 18 0 1 1 0 36a18 18 0 1 1 0-36', 'M24 15a9 9 0 1 1 0 18a9 9 0 1 1 0-18', 'M24 2v8M24 38v8M2 24h8M38 24h8'],
   // Purpose over prestige: a compass needle pointing its own way.

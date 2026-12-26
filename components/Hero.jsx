@@ -1,7 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Logo from './Logo';
 import { ease, easeInOut, Lines } from './motion';
 import Opening, { useOpening } from './Opening';
 
@@ -35,8 +34,6 @@ export default function Hero() {
           </motion.div>
           <motion.div className="cue" {...up(1.1 + beat)}><i />Scroll</motion.div>
         </div>
-        <div className="hero-side">
-        <motion.div className="hero-logo" role="img" aria-label="NexCon. Explore. Experience. Empower." {...up(0.3 + beat)}><Logo tagline /></motion.div>
         <motion.figure className="map" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={play({ clipPath: 'inset(0% 0 0 0)' })}
           transition={{ duration: 1.6, delay: 0.2 + beat, ease: easeInOut }}>
           <motion.svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
@@ -56,7 +53,6 @@ export default function Hero() {
           </motion.svg>
           <figcaption><span>Your path, mapped</span><span>Explore · Experience · Empower</span></figcaption>
         </motion.figure>
-        </div>
       </div>
     </section>
   );
