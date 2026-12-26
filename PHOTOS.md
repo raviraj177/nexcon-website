@@ -90,7 +90,6 @@ To add a student, add a line to `placements` in `components/content.js`; its `fi
 | `counselling.jpg` | `career-guidance` | Individual counselling cell | landscape 16:10 |
 | `cohort.jpg` | `communication-skills` | Cohort-based programmes cell | landscape 16:10 |
 | `workshop.jpg` | `communication-skills` | Seasonal workshops cell | landscape 16:10 |
-| `immersion-1.jpg` to `immersion-5.jpg` | `profile-building` | The photo strip you can drag, in order | landscape 4:3 |
 
 ## Service page backgrounds: `public/images/heroes/`
 

@@ -52,26 +52,22 @@ export const offerings = [
     slug: 'profile-building', href: '/services/profile-building/',
     title: 'Profile Building', hero: ['Profile', 'Building'], tone: 'clay',
     brief: 'Do work that shows who you are. We help you find a thread that is yours and build projects, research and leadership around it.',
-    bullets: ['Extracurricular strategy and ideation', 'Research and capstone projects', 'Leadership initiatives', 'Portfolio development', 'Immersion programmes'],
+    bullets: ['Extracurricular strategy and ideation', 'Research and capstone projects', 'Leadership initiatives', 'Portfolio development'],
     phase: 'Profile development',
     adds: 'You turn that direction into projects, research and leadership a university can see.',
     intro: 'A strong profile is a few things done with care, not a long list of certificates. We help you decide what is worth your time, get it done well, and present it so that someone who has never met you understands it.',
     blocks: [
-      { type: 'slides', title: ['Five ways', 'to build'], text: 'Take one, or let them feed each other.', items: [
+      { type: 'slides', title: ['Four ways', 'to build'], text: 'Take one, or let them feed each other.', items: [
         ['Extracurricular strategy and ideation', 'We look at what you already do, what you care about and the time you have, then plan activities that belong together.', ['An honest review of your current activities', 'Ideas shaped around your interests and intended course', 'A plan that leaves room for school'], 'Grow daily'],
         ['Research and capstone projects', 'You take a question you are curious about and follow it to a finished piece of work, with guidance at each stage.', ['Choosing a question that is narrow enough to answer', 'Reading, method and structure', 'A paper, prototype or presentation at the end'], 'flask'],
         ['Leadership initiatives', 'Leadership is starting something and seeing it through. We help you spot a need around you and organise people to meet it.', ['Finding a cause or problem close to home', 'Planning, building a team and sharing the work', 'Recording what changed because of it'], 'Community Impact'],
-        ['Portfolio development', 'Your best work, chosen and explained. For design and arts applicants it can decide the application; for everyone else it is proof.', ['Selecting pieces that show range and progress', 'Writing the story behind each one', 'Layout suited to what each course asks for'], 'Build Your Portfolio'],
-        ['Immersion programmes', 'Time inside a field before you commit to it, so that your choice rests on experience.', ['Exposure to how a field works in practice', 'Conversations with people who do the job', 'Reflection you can draw on in essays and interviews'], 'Real experience'],
+        ['Portfolio development', 'Your best work, chosen and explained.', ['Selecting pieces that show range and progress', 'Writing the story behind each one', 'Layout suited to what each course asks for'], 'Build Your Portfolio'],
       ] },
       { type: 'steps', title: ['How a profile', 'takes shape'], items: [
         ['Find your thread', 'We start from your interests and goals and look for the idea that ties them together.', 'Clarity first'],
         ['Plan the year', 'You get a realistic calendar of activities that fits around exams.', 'Respect every hour'],
         ['Do the work', 'You build, research and lead, with regular check-ins to keep things moving.', 'Real experience'],
         ['Show it well', 'Everything comes together in a portfolio and an activity list you can use in applications.', 'Build Your Portfolio'],
-      ] },
-      { type: 'strip', title: ['Immersion', 'programmes'], text: 'Reading about a field tells you only so much. Immersion programmes put you close to the work: you watch, ask, try things yourself and find out whether the reality matches the idea you had. Whatever you decide afterwards, you decide it knowing more.', photos: [
-        ['immersion-1', 'Inside the workplace'], ['immersion-2', 'Learning by doing'], ['immersion-3', 'Meeting professionals'], ['immersion-4', 'Working in teams'], ['immersion-5', 'Presenting ideas'],
       ] },
       { type: 'who', items: [
         'Students in Grades 8 to 12 planning ahead',
