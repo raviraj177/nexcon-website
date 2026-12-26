@@ -4,9 +4,10 @@ import { Quote } from '../components/Blocks';
 import Contact from '../components/Contact';
 import Hero from '../components/Hero';
 import Journey from '../components/Journey';
+import Newspaper from '../components/Newspaper';
 import PeerMap from '../components/PeerMap';
 import Universities from '../components/Universities';
-import { email, hours, intro, statement, stats, testimonials, universities, why, whyText, work } from '../components/content';
+import { email, hours, intro, newsText, statement, stats, testimonials, universities, why, work } from '../components/content';
 import { Lines, Picture, Reveal, Words } from '../components/motion';
 import { photo, withLogos } from '../components/photos';
 import Stats from '../components/Stats';
@@ -34,14 +35,14 @@ export default function Home() {
       <section className="wrap split pad">
         <Reveal as="figure" className="clipping">
           <a href={news} target="_blank" rel="noopener noreferrer" aria-label="Open the newspaper article full size">
-            <img src={news} width="970" height="772" loading="lazy" alt="Hindi Milap newspaper report on a career guidance programme for school students in Hyderabad, with photos of the speakers and audience" />
+            <Newspaper src={news} cover={photo('home', 'newspaper-cover')} width={970} height={772} alt="Hindi Milap newspaper report on a career guidance programme for school students in Hyderabad, with photos of the speakers and audience" />
           </a>
           <figcaption>Hindi Milap, 4 March 2025, page 15</figcaption>
         </Reveal>
         <div>
           <Reveal className="label">Why choose us</Reveal>
-          <Lines lines={['Where careers', <>align with <em>passion.</em></>]} />
-          <Reveal as="p" delay={0.2} className="body">{whyText}</Reveal>
+          <Lines className="news-title" lines={['Recognized for', 'thought leadership', <>in <em>career awareness</em></>]} />
+          <Reveal as="p" delay={0.2} className="body">{newsText}</Reveal>
           <ul className="why">{why.map((w, i) => <Reveal as="li" key={w} delay={0.2 + i * 0.06}>{w}</Reveal>)}</ul>
         </div>
       </section>

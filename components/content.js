@@ -71,8 +71,8 @@ export const intro = [
 export const statement =
   'We don’t push individuals into a prestigious mould. We help them discover what truly fits them.';
 
-export const whyText =
-  'At NexCon, we go beyond career guidance. We cultivate purpose, confidence and lifelong growth. Our mission is to empower students, professionals and individuals at every stage of their journey with strategic career counselling, life coaching and transformative mentorship.';
+export const newsText =
+  "Honored to be invited to address 200+ students, sharing insights on career pathways, guidance and strategic decision-making. This feature in leading regional media reflects NexCon's commitment to advancing student success and next-gen career development.";
 export const why = ['Process-driven', 'Authentic career guidance', 'Personalised career support', 'Emotional readiness', 'Career satisfaction'];
 
 // `file` is the logo's name in public/images/universities/; `short` shows until the logo is added.
