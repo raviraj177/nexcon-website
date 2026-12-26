@@ -681,9 +681,31 @@ figcaption span{display:block;color:var(--muted)}
 .stat p>span:last-child{font-size:clamp(17px,1.4vw,20px)}
 
 /* newspaper clipping */
-.clipping a{display:block;background:#fff;padding:clamp(10px,1.2vw,18px);transform:rotate(-1.6deg);box-shadow:0 40px 60px -40px rgba(14,26,48,.45),0 1px 3px rgba(14,26,48,.14);transition:transform .8s var(--ease)}
+.clipping a{display:block;transform:rotate(-1.6deg);transition:transform .8s var(--ease)}
 .clipping a:hover{transform:none}
-.clipping img{width:100%;height:auto}
+.newspaper{--paper:#fbf8f1;position:relative;display:block}
+.newspaper span{display:block}
+.np-page{background:var(--paper)}
+.newspaper .np-page{display:flow-root}
+.np-page img{width:95.2%;margin:2.4%;height:auto;mix-blend-mode:multiply}
+.np-flat{position:relative;visibility:hidden}
+.is-open .np-flat{visibility:visible}
+.np-flat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 45%,rgba(60,48,30,.09) 49.9%,rgba(255,255,255,.12) 50.1%,transparent 53%)}
+.is-open .np-flat::after{animation:np-crease .9s ease-out}
+@keyframes np-crease{from{opacity:0}}
+.np-ground{position:absolute;inset:0;transform-origin:left;background:var(--paper);box-shadow:0 1px 0 #ddd6c6,0 3px 0 -1px #f3eee2,0 4px 0 -1px #d5cebd,0 40px 60px -34px rgba(14,26,48,.5),0 2px 6px rgba(14,26,48,.14)}
+.np-fold{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 40%}
+.np-left{position:absolute;inset:0 50% 0 0;transform-origin:right}
+.np-strip{position:absolute;top:0;bottom:0;transform-origin:left;transform-style:preserve-3d}
+.np-face{position:absolute;inset:0 -1.5px 0 0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.np-left .np-face{inset:0}
+.np-face .np-page{position:absolute;top:0}
+.np-back{transform:rotateY(180deg)}
+.np-back img{position:absolute;top:0;height:100%;max-width:none}
+.np-shade,.np-cast{position:absolute;inset:0}
+.np-back .np-shade{transform:scaleX(-1)}
+.np-cast{background:linear-gradient(270deg,rgba(42,34,19,.75),rgba(42,34,19,.12) 70%,transparent)}
+.news-title{font-size:clamp(38px,4.7vw,72px);line-height:1.04}
 .clipping figcaption{margin-top:28px;font-size:13px;color:var(--muted)}
 
 /* universities */

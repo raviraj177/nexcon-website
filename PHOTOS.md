@@ -17,6 +17,7 @@ To add a photo: rename it to the exact name below, upload it into that folder on
 | `career-options.jpg`  | Behind the 250+ Career Options counter |
 | `career-pathways.jpg` | Behind the 79+ Career Pathways counter |
 | `newspaper.jpg`       | Newspaper clipping beside "Why choose us" |
+| `newspaper-cover.jpg` | Outside page of the folded newspaper, seen before it opens |
 
 Crop off any white border first. The page blurs and tints the counter photos itself.
 
