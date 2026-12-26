@@ -4,13 +4,13 @@ export const email = 'nexcon.co.in@gmail.com';
 export const phones = ['+91 94929 77000', '+91 99496 70000'];
 export const hours = 'Monday to Friday, 9 AM to 6 PM';
 
-// The four core services: name, link, and the line that explains it in the Services menu.
+// The four core services: name and link, as they appear in the Services menu.
 // Each page's full text is in services.js.
 export const servicePages = [
-  ['Career Assessment & Guidance', '/services/career-guidance/', 'Find out what suits you, through psychometric assessments and one-to-one counselling.'],
-  ['Profile Building', '/services/profile-building/', 'Turn your interests into projects, research and leadership you can show.'],
-  ['Communication & Skills Development', '/services/communication-skills/', 'Write, speak, present and use AI well, in cohorts and seasonal workshops.'],
-  ['University Admissions', '/services/university-admissions/', 'Shortlisting, essays, test preparation and interviews, held together in one plan.'],
+  ['Career Assessment & Guidance', '/services/career-guidance/'],
+  ['Profile Building', '/services/profile-building/'],
+  ['Communication & Skills Development', '/services/communication-skills/'],
+  ['University Admissions', '/services/university-admissions/'],
 ];
 export const completeJourney = ['Complete University Admissions Journey', '/services/#complete-journey', 'All four services in one plan, from career discovery to university applications.'];
 
