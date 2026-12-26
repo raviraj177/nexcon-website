@@ -25,25 +25,25 @@ export const nav = [
 
 export const stages = [
   { n: '01', name: 'Discover', line: 'Understand yourself.',
-    items: ['Career identification', 'Psychometrics', 'Counselling', 'Career exploration'],
+    items: ['Career assessments', 'Aptitude analysis', 'Interest mapping', 'Personality profiling', 'Career guidance'],
     services: [
       ['Psychometric test and career analysis', 'High schoolers, undergraduates, postgraduates and working professionals', 'Backed by 25+ years of industry expertise, our psychometric assessments offer in-depth insights into your aptitude, interests and personality, followed by a personalised career roadmap and a one-on-one expert counselling session.'],
       ['Career guidance package', 'One-time support', 'Focused career guidance through psychometric testing, a one-on-one strategy session, career pathway planning, skill-building recommendations, and personalised college and course mapping to support informed decision-making.'],
     ], },
   { n: '02', name: 'Experience', line: 'Try before you decide.',
-    items: ['Immersion programs', 'Founder mentorship', 'Job shadowing', 'Industry exposure'],
+    items: ['Immersion programmes', 'Experiential learning', 'Practical exploration'],
     services: [
       ['Internship support', 'High school, undergraduate and postgraduate students', 'End-to-end internship support, including career consultation, profile enhancement, application assistance and finalisation.'],
       ['Peer advisory network', 'University applicants', 'From students, for students. Personalised mentorship from top university alumni, covering applications, essays, interview tips and campus insights.'],
     ], },
   { n: '03', name: 'Build', line: 'Turn curiosity into capability.',
-    items: ['Capstone projects', 'Research', 'Leadership', 'Portfolio development', 'Profile building'],
+    items: ['Profile building', 'Research projects', 'Leadership initiatives', 'Writing & communication', 'AI & presentation skills'],
     services: [
       ['Career roadmap and planning', 'Grades 8 to 12 and undergraduate students', 'Personalised career guidance and profile building through subject and extracurricular planning, tailored university shortlisting, and skill enhancement via internships and short projects.'],
       ['Resume creation (ATS-friendly)', 'All age groups', 'An ATS-optimised, professionally formatted resume with keyword-rich content.'],
     ], },
   { n: '04', name: 'Apply', line: 'Take the next step.',
-    items: ['University strategy', 'Applications', 'Essays', 'SAT / ACT / IELTS', 'Interviews'],
+    items: ['University strategy', 'Applications', 'Essays', 'SAT / ACT / IELTS', 'Resume & interviews'],
     services: [
       ['Comprehensive career guidance package', 'Grades 8 to 12 and undergraduate students', 'Expert career guidance including university shortlisting, profile building, leadership development, career exploration, SAT/IELTS prep, application support and life coaching for emotional and strategic readiness.'],
       ['Essay writing support', 'High school and undergraduate applicants', 'Expert guidance for impactful essays, including brainstorming, structural improvements, multiple revisions and university-specific strategies.'],
@@ -128,13 +128,6 @@ export const work = [
     text: 'Recognised as a voice in next-gen career development, NexCon addressed an audience of 200+ students on career pathways, strategic decision-making and future readiness.', tone: 'navy' },
   { tag: 'NexCon × Kalpataru', title: 'Young Diplomats Program',
     text: 'Builds diplomatic skills, global awareness and leadership in young people. Since September 2024 it has taught 20+ children aged 9 to 14, including special camps, in two-hour Saturday classes for junior and senior batches.', tone: 'clay' },
-  { tag: 'Peer network', title: 'From students, for students',
-    text: 'Students who have completed the college application process and now study at universities in India and abroad guide younger students one-on-one on applications, programme selection, career opportunities and university life.', tone: 'sand' },
-];
-
-export const peerNetwork = [
-  'The Peer Network connects students who have completed the college application process and are currently studying at various universities or pursuing unique career paths with younger students who are exploring their options for studying abroad or within India.',
-  'Through one-on-one interactions, it offers guidance on university applications, programme selection, career opportunities and navigating life at university. By bridging the gap between current students and aspiring applicants, it empowers younger generations to make informed decisions about their future education and career paths.',
 ];
 
 // Students placed through NexCon. To add one, copy an entry and fill it in; the page lays itself out.

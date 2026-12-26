@@ -39,7 +39,7 @@ export default function Nav() {
           <nav className="links" aria-label="Main">
             {nav.map(([t, h, sub]) => (
               <div key={h} className={sub ? 'has-sub' : ''}>
-                <Link href={h} className={`ul ${here(h) ? 'here' : ''}`}>{t}</Link>
+                <Link href={h} className={`ul ${here(h) ? 'here' : ''}`} aria-current={here(h) ? 'page' : undefined}>{t}</Link>
                 {sub && (
                   <div className="sub">
                     <div className="sub-in">
@@ -70,7 +70,7 @@ export default function Nav() {
                 <span className="mask">
                   <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }}
                     transition={{ delay: 0.25 + 0.06 * i, duration: 0.8, ease }}>
-                    <Link href={h} onClick={close}>{t}</Link>
+                    <Link href={h} onClick={close} className={here(h) ? 'here' : ''} aria-current={here(h) ? 'page' : undefined}>{t}</Link>
                   </motion.span>
                 </span>
                 {sub && (

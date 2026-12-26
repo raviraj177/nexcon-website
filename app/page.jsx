@@ -59,7 +59,7 @@ export default function Home() {
             <Reveal as="p" delay={0.2} className="body">The Peer Advisory Network connects students currently pursuing their education with those who have recently navigated their academic journey.</Reveal>
           </div>
           <Universities items={withLogos(universities)} />
-          <Reveal className="row"><Link href="/case-studies/#peer-network" className="btn">Join the network <span className="arr">→</span></Link></Reveal>
+          <Reveal className="row"><Link href="/contact/" className="btn">Join the network <span className="arr">→</span></Link></Reveal>
         </div>
       </section>
 
@@ -68,7 +68,7 @@ export default function Home() {
           <Reveal className="label">Case studies</Reveal>
           <Lines lines={['What we’ve', <>actually <em>done.</em></>]} />
           <div className="cases">
-            {work.slice(0, 3).map((c, i) => (
+            {work.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.12} className="case">
                 <Link href="/case-studies/">
                   <Picture tone={c.tone} label="" drift={4} />

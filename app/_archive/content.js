@@ -124,3 +124,13 @@ export const youth = {
 // The Udaan entry that used to be fourth in `work` (Case studies page).
 export const udaanWork = { tag: 'Coming next', title: 'Udaan',
     text: 'Planned career awareness workshops for students in private and public schools, broadening their understanding of career paths and building skills for the future.', tone: 'dusk' };
+
+// Peer network, taken off Case studies and the home page's case study cards on Dec 26 2026.
+export const peerNetworkCase = [
+  { tag: 'Peer network', title: 'From students, for students',
+    text: 'Students who have completed the college application process and now study at universities in India and abroad guide younger students one-on-one on applications, programme selection, career opportunities and university life.', tone: 'sand' },
+];
+export const peerNetwork = [
+  'The Peer Network connects students who have completed the college application process and are currently studying at various universities or pursuing unique career paths with younger students who are exploring their options for studying abroad or within India.',
+  'Through one-on-one interactions, it offers guidance on university applications, programme selection, career opportunities and navigating life at university. By bridging the gap between current students and aspiring applicants, it empowers younger generations to make informed decisions about their future education and career paths.',
+];

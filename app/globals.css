@@ -38,7 +38,7 @@ h1 em,h2 em{color:var(--orange)}
 /* links and buttons */
 .ul{position:relative}
 .ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
-.ul:hover::after,.ul.here::after{transform:scaleX(1);transform-origin:left}
+.ul:hover::after{transform:scaleX(1);transform-origin:left}
 .btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);font:500 15px var(--sans);color:var(--ink);background:none;position:relative;overflow:hidden;isolation:isolate;cursor:pointer;transition:color .5s var(--ease),border-color .5s}
 .btn::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
 .btn:hover{color:var(--ivory)}
@@ -65,6 +65,12 @@ h1 em,h2 em{color:var(--orange)}
 .logo{font-size:30px;line-height:1;position:relative;z-index:2}
 .logo b{font-weight:400;color:var(--orange)}
 .links{display:flex;gap:clamp(18px,2.5vw,36px);font-size:15px;white-space:nowrap}
+/* the tab you are on sits on a faint tinted plate; the plate hangs outside the word, so nothing shifts */
+.links .ul{isolation:isolate}
+.links .ul::before{content:"";position:absolute;z-index:-1;inset:-8px clamp(-14px,-1vw,-9px);border-radius:10px;background:rgba(217,122,60,.16);opacity:0;transition:opacity .4s,background .4s}
+.links .ul.here::before{opacity:1}
+.links .ul.here::after{content:none}
+.nav.over .links .ul::before{background:rgba(245,241,234,.18)}
 .menu{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;color:inherit;z-index:2}
 .menu span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
 .menu span:first-child{top:18px}.menu span:last-child{top:25px}
@@ -72,11 +78,17 @@ h1 em,h2 em{color:var(--orange)}
 .open .menu span:last-child{top:21px;transform:rotate(-45deg)}
 .sheet{position:fixed;inset:0;z-index:45;background:var(--navy);display:flex;flex-direction:column;justify-content:center;padding:var(--pad)}
 .sheet a{color:var(--ivory);font-size:clamp(44px,11vw,72px);line-height:1.15}
+.sheet .mask{margin-left:-14px}
+.sheet .mask a{display:block;padding:0 14px;border-radius:12px}
+.sheet .mask a.here{background:rgba(245,241,234,.12)}
 
-/* hero */
+/* hero: the map is exactly as tall as the text. --map-w is 4/5 of that text height (three headline lines,
+   three lede lines, the buttons and the scroll cue), so the map keeps its 4:5 shape */
 .hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;width:100%}
-.map{aspect-ratio:4/5;background:var(--navy);border-radius:6px;overflow:hidden;position:relative}
+.hero .wrap{--h1:clamp(56px,9.4vw,140px);--map-w:calc(.8*(2.94*var(--h1) + 4.95*clamp(17px,1.4vw,20px) + 226px));display:grid;grid-template-columns:minmax(414px,1fr) minmax(0,var(--map-w));gap:clamp(28px,5vw - 20px,64px);width:100%}
+.hero h1{font-size:var(--h1)}
+.hero .lede{max-width:23em}
+.map{background:var(--navy);border-radius:6px;overflow:hidden;position:relative}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map text{font:11px var(--sans);fill:rgba(245,241,234,.75)}
 .map figcaption{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;gap:12px;color:rgba(245,241,234,.7);font-size:13px}
@@ -98,12 +110,11 @@ h1 em,h2 em{color:var(--orange)}
 .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .track{display:flex;gap:24px;padding:0 var(--pad);width:max-content}
 .track.stacked{flex-direction:column;width:auto;max-width:1320px;margin:0 auto;padding:56px var(--pad) clamp(96px,12vw,160px)}
-.stage{width:min(440px,78vw);height:min(560px,70vh);border-top:1px solid var(--line-d);padding-top:28px;display:flex;flex-direction:column}
-.stacked .stage{width:auto;height:auto}
+.stage{width:min(440px,78vw);border-top:1px solid var(--line-d);padding-top:28px;display:flex;flex-direction:column}
+.stacked .stage{width:auto}
 .stage .no{font-size:14px;color:var(--orange)}
 .stage h3{font-size:clamp(44px,5vw,76px);line-height:1;margin:20px 0 8px}
 .stage .tag{font-family:var(--serif);font-style:italic;font-size:24px;color:rgba(245,241,234,.75);margin-bottom:32px}
-.stage ul{margin-top:auto}
 .stage li{padding:14px 0;border-bottom:1px solid rgba(245,241,234,.12);display:flex;justify-content:space-between;color:rgba(245,241,234,.85);transition:padding .5s var(--ease),color .3s}
 .stage li::after{content:"→";opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
 .stage li:hover{padding-left:10px;color:var(--ivory)}
@@ -119,7 +130,7 @@ h1 em,h2 em{color:var(--orange)}
 .picture .clip{width:100%;height:100%;overflow:hidden}
 .picture.tall{aspect-ratio:4/5}
 .picture.wide{aspect-ratio:16/10;margin-top:40px}
-.case .picture{aspect-ratio:3/4}
+.case .picture{aspect-ratio:5/4}
 .plate{width:100%;height:116%;margin-top:-8%;display:flex;align-items:flex-end;padding:24px;color:rgba(245,241,234,.7);font-size:13px;position:relative}
 .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -170,8 +181,7 @@ h1 em,h2 em{color:var(--orange)}
 @keyframes pin-ring{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(2.4)}}
 
 /* cases */
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:72px}
-.case:nth-child(2){margin-top:80px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:72px}
 .case .picture{position:relative;cursor:pointer}
 .case .plate{transition:filter .8s var(--ease)}
 .case:hover .plate{filter:brightness(1.06)}
@@ -453,7 +463,6 @@ figcaption span{display:block;color:var(--muted)}
   .menu{display:block}
   .hero .wrap,.split,.quotes,.cases{grid-template-columns:minmax(0,1fr)}
   .map{aspect-ratio:1/1}
-  .case:nth-child(2){margin-top:0}
   .stage-row.flip .sticky{order:0}
   .sticky{position:static}
 }
