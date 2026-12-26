@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { nx } from '../../../components/brand';
 import { Cta } from '../../../components/Blocks';
-import { HowSteps, Orbit, WhyBoxes } from '../../../components/Internships';
+import { HowSteps, WhyBoxes } from '../../../components/Internships';
 import { Lines, Picture, Reveal, Words } from '../../../components/motion';
 import PhotoStrip from '../../../components/PhotoStrip';
 import { photo } from '../../../components/photos';
@@ -117,11 +117,15 @@ const blocks = {
       </div>
     </section>
   ),
-  // The NexCon orbit, with names on its outer ring.
-  orbit: ({ b }) => (
+  // Country flags, without names, beside a short text.
+  flags: ({ b }) => (
     <section className="partners">
       <div className="wrap split">
-        <Reveal><Orbit places={b.places} /></Reveal>
+        <ul className="flags">
+          {b.flags.map(([file, name], i) => (
+            <Reveal as="li" key={file} delay={i * 0.1} y={20}><img src={`/images/flags/${file}`} alt={name} /></Reveal>
+          ))}
+        </ul>
         <div>
           <Reveal className="label">{b.label}</Reveal>
           <Words className="partners-lead" text={b.lead} />
@@ -150,11 +154,11 @@ export default async function ServicePage({ params }) {
       <ServiceHero src={photo('heroes', slug)} tone={s.tone} className={slug === 'profile-building' ? '' : 'long'}
         lines={[s.hero[0], <em key="e">{s.hero[1]}</em>]} />
 
-      <section className={`svc-intro${s.blocks[0].type === 'orbit' ? ' gap' : ''}`}>
+      <section className={`svc-intro${s.blocks[0].type === 'flags' ? ' gap' : ''}`}>
         <div className="wrap"><Reveal as="p" className="lede">{nx(s.intro)}</Reveal></div>
       </section>
 
-      {s.blocks.map((b, i) => {
+      {s.blocks.filter((b) => !b.hidden).map((b, i) => {
         const Block = blocks[b.type];
         return <Block key={i} b={b} slug={slug} tone={s.tone} />;
       })}
@@ -164,7 +168,6 @@ export default async function ServicePage({ params }) {
         <div className="wrap">
           <div className="block-head">
             <h2><Link href="/services/#complete-journey">{complete.title.join(' ')}</Link></h2>
-            <Reveal as="p">{s.title} works on its own, or as one of four services in the complete journey.</Reveal>
           </div>
           <ol className="route-row">
             {offerings.map((o) => (
