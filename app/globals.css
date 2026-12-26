@@ -64,7 +64,7 @@ h1 em,h2 em{color:var(--orange)}
 .nav.open .btn{visibility:hidden}
 .logo{font-size:30px;line-height:1;position:relative;z-index:2}
 .logo b{font-weight:400;color:var(--orange)}
-.links{display:flex;gap:36px;font-size:15px}
+.links{display:flex;gap:clamp(18px,2.5vw,36px);font-size:15px;white-space:nowrap}
 .menu{display:none;background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;color:inherit;z-index:2}
 .menu span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
 .menu span:first-child{top:18px}.menu span:last-child{top:25px}
@@ -188,6 +188,40 @@ blockquote::before{content:"“";color:var(--orange)}
 blockquote::after{content:"”";color:var(--orange)}
 figcaption{font-size:15px}
 figcaption span{display:block;color:var(--muted)}
+
+/* placements: each student's offer letters rise out of an envelope */
+.placement{border-top:1px solid var(--line);padding:clamp(64px,8vw,120px) 0}
+.placement .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,112px);align-items:start}
+.placement.flip .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.placement .wrap>div:last-child{align-self:center}
+.placement-photo{position:sticky;top:120px}
+.placement.flip .placement-photo{order:2}
+.placement-photo .picture{aspect-ratio:4/5}
+.placement h2{font-size:clamp(42px,5.2vw,84px)}
+.placement-year{font-size:clamp(17px,1.4vw,20px);color:var(--muted);margin:12px 0 clamp(36px,4vw,56px)}
+.placement-year span{display:block}
+.envelope{position:relative;clip-path:inset(-60px -30px 0 -30px)}
+.envelope::before{content:"";position:absolute;inset:auto 0 0;height:clamp(150px,15vw,190px);background:#1b2a49;border-radius:6px}
+.letters{position:relative;padding:0 5%}
+.letters li{position:relative;z-index:0}
+.letters li+li{margin-top:-46px}
+.letter{padding:22px clamp(18px,2.4vw,34px) 68px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:#fffdf9;border:1px solid var(--line);border-radius:3px 3px 0 0;box-shadow:0 -10px 24px -16px rgba(14,26,48,.4);transition:transform .6s var(--ease)}
+.letters li:nth-child(even) .letter{transform:rotate(.7deg)}
+.letters li:nth-child(3n+1) .letter{transform:rotate(-.6deg)}
+.letters li:hover .letter{transform:translateY(-12px)}
+.letter span{font-family:var(--serif);font-size:clamp(23px,2.3vw,34px);line-height:1.12}
+.letter small{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+.letter svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--orange);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pocket{position:relative;z-index:1;margin-top:-46px;height:clamp(130px,13vw,166px);color:var(--ivory);display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(18px,2.4vw,30px) clamp(18px,2vw,26px);filter:drop-shadow(0 -4px 8px rgba(14,26,48,.25))}
+.pocket::before{content:"";position:absolute;inset:0;background:var(--navy);clip-path:polygon(0 0,50% 26%,100% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}
+.pocket p{position:relative;font-size:15px}
+.stamp{position:relative;display:grid;justify-items:center;gap:5px;padding:9px 12px 7px;background:var(--ivory);color:var(--navy);outline:2px dotted var(--ivory);outline-offset:-1px;font:500 13px/1 var(--sans)}
+.stamp .mark{width:40px;height:auto}
+@media (max-width:900px){
+  .placement .wrap,.placement.flip .wrap{grid-template-columns:minmax(0,1fr)}
+  .placement-photo{position:static}
+  .placement.flip .placement-photo{order:0}
+}
 
 /* cta, form, footer */
 .cta{background:var(--navy);color:var(--ivory)}
