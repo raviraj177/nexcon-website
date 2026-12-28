@@ -17,10 +17,9 @@ function Person({ m, file, flip }) {
       <div className="wrap split top">
         <div className="portrait">
           <Picture className="round" tone={m.tone} src={photo('about', file)} alt={m.name} label={m.name} slot={`images/about/${file}.jpg`} person drift={0} />
-          <span className="portrait-tag">{m.role}</span>
         </div>
         <div className="person-text">
-          <Reveal className="label">{m.role}</Reveal>
+          <Reveal className="label role">{m.role}</Reveal>
           <Lines lines={[first, <em key="e">{rest.join(' ')}</em>]} />
           <Reveal as="p" delay={0.2} className="bio">{m.bio}</Reveal>
           <Reveal delay={0.3}>

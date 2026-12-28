@@ -180,7 +180,7 @@ export const placements = [
 
 // From the original site. Check permission before launch.
 export const testimonials = [
-  { quote: 'NexCon provided an incredibly enriching internship experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally. Highly recommended for anyone looking to kickstart their career!', name: 'Rishi Gupta', role: 'Internship' },
+  { quote: 'NexCon provided an incredibly enriching immersion program experience, offering hands-on learning and valuable industry exposure. The supportive mentors and practical projects helped me grow both professionally and personally. Highly recommended for anyone looking to kickstart their career!', name: 'Rishi Gupta', role: 'Internship' },
   { quote: 'Thank you so much Vedika. This step one was so insightful and elaborate. A very scientific approach as well.', name: 'Dr Palavi Kadam', role: 'Career guidance' },
   { quote: 'Shadowing a data analyst showed me what my future could look like. Thank you, NexCon!', name: 'Job shadowing participant', role: 'Job shadowing' },
   { quote: 'This program gave me a clear direction for my next steps in education and career.', name: 'Job shadowing participant', role: 'Job shadowing' },

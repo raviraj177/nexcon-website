@@ -350,7 +350,8 @@ figcaption span{display:block;color:var(--muted)}
 .picture.round .clip{border-radius:50%}
 .picture.round .plate{height:100%;margin-top:0}
 .round .slot{inset:9%;border-radius:50%;padding:12%}
-.portrait-tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.person .role{font-size:clamp(20px,1.7vw,25px);font-weight:600;line-height:1.3;color:var(--orange);gap:14px;margin-bottom:22px}
+.person .role::before{width:36px;height:2px;opacity:1}
 .value-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
 .value-row li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:clamp(36px,4vw,56px) 16px}
 .value-row li+li{border-left:1px solid var(--line-d)}
