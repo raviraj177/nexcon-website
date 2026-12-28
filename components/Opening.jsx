@@ -4,7 +4,8 @@ import { Mark } from './Logo';
 import { icons } from './ValueIcon';
 
 const DRAW = 2150; // ms the drawing plays for, counted from first paint (matches the CSS timings)
-const IMPACT = 1110; // ms from the icons setting off to them all meeting at the logo (74% of o-chip)
+const FIRST = 720; // ms from the icons setting off to the first one striking the logo
+const MELT = 160; // ms an icon takes to vanish into the logo once it strikes
 const LEAVE = 1000; // ms from the menu bar lifting to the overlay being removed
 const FONT_WAIT = 2500; // ms before giving up on slow fonts
 const SKIP = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -16,9 +17,9 @@ export const skipOpening = () => { played = true; };
 
 // The phases, in order. The stylesheet also reads them (as data-phase) to place the real menu bar.
 // draw:   guide lines map out the logo, it fills in and the lines clear
-// hit:    icons fly in from the right and rush the logo
-// slide:  they collide with it and sink into it; the knock pushes the logo left, and once the icons are gone
-//         the name appears beside it
+// hit:    icons race in from beyond the right of the screen and strike one after another; each vanishes as it
+//         strikes and shoves the logo further left
+// slide:  the last one has struck; the logo settles and the name appears beside it
 // bar:    logo and name shrink into the menu bar, which opens in the middle of the screen
 // landed: the menu bar's own logo takes over
 // go:     the bar rises to the top and the hero enters
@@ -49,22 +50,81 @@ export function useOpening() {
   return { first, phase, on, setPhase };
 }
 
-// Study icons that collide with the logo. `x`/`y` is the spot on the logo each one sinks into, in tenths of its width
-// from the centre, `fx`/`fy` how far out and how high it hovers before the rush, `c` marks the ones that land on the orange C.
+// Study icons that race to the logo. `x`/`y` is the point on the logo's outline each one strikes, in tenths of its
+// width from the centre, `a` the direction it comes from (degrees, 0 is straight from the right, minus is from above),
+// `r` how much it turns on the way, `c` marks the orange ones. Order, speed and exact angle are random on every visit.
 const university = ['M4 18L24 6l20 12z', 'M9 18v18M19 18v18M29 18v18M39 18v18', 'M4 42h40M7 36h34'];
 const book = ['M24 12c-5-4-11-5-19-5v30c8 0 14 1 19 5 5-4 11-5 19-5V7c-8 0-14 1-19 5z', 'M24 12v30'];
 const chips = [
-  { d: icons.cap, x: -4.4, y: -0.9, fx: 1.25, fy: -0.72, r: -60 },
-  { d: icons.sheet, x: -4.2, y: 1.3, fx: 1.3, fy: -0.08, r: 50 },
-  { d: icons['Skillsphere program'], x: -2.6, y: 0.6, fx: 1.22, fy: 0.56, r: -80 },
-  { d: university, x: -0.7, y: -1.2, fx: 1.08, fy: -1.12, r: 40 },
-  { d: icons['Real experience'], x: 0.2, y: 2.5, fx: 1.1, fy: 1.1, r: -50 },
-  { d: book, x: 3.6, y: 1.8, fx: 0.9, fy: 0.8, r: 70 },
-  { d: icons.pen, x: 2.8, y: -2.3, fx: 0.88, fy: -0.8, r: -45, c: true },
-  { d: icons['Apply with Confidence'], x: 1.1, y: -1.2, fx: 0.98, fy: -0.36, r: 80, c: true },
-  { d: icons['Intern, learn and grow'], x: 1, y: 0.7, fx: 0.92, fy: 0.32, r: 55, c: true },
-  { d: icons['Purpose over prestige'], x: 2.2, y: 1.7, fx: 0.86, fy: -0.02, r: -70, c: true },
+  { d: icons.cap, x: 2.2, y: -2.85, a: -58, r: -60 },
+  { d: icons.pen, x: 3.2, y: -2.6, a: -44, r: -45, c: true },
+  { d: university, x: 4, y: -2.2, a: -31, r: 40 },
+  { d: icons['Apply with Confidence'], x: 4.1, y: -1.9, a: -18, r: 80, c: true },
+  { d: icons.sheet, x: 4.4, y: -1.5, a: -8, r: 50 },
+  { d: icons['Purpose over prestige'], x: 4.7, y: 0.9, a: 4, r: -70, c: true },
+  { d: icons['Skillsphere program'], x: 4.7, y: 1.3, a: 15, r: -80 },
+  { d: icons['Intern, learn and grow'], x: 4.3, y: 1.7, a: 28, r: 55, c: true },
+  { d: icons['Real experience'], x: 3.4, y: 2.2, a: 42, r: -50 },
+  { d: book, x: 2.2, y: 2.7, a: 56, r: 70 },
 ];
+
+const between = (a, b) => a + Math.random() * (b - a);
+
+// Sends the icons off and returns when each one strikes (ms, in order). `shift` is how far left the logo ends up:
+// the icons move along with it, so they set off that much further out to stay beyond the edge of the screen.
+function race(els, rings, em, screen, shift, scale) {
+  const order = els.map((el, i) => i).sort(() => Math.random() - 0.5);
+  let at = FIRST;
+  return order.map((i, n) => {
+    if (n) at += between(45, 125);
+    const c = chips[i];
+    const a = ((c.a + between(-5, 5)) * Math.PI) / 180;
+    const [cos, sin] = [Math.cos(a), Math.sin(a)];
+    const half = els[i].offsetWidth / 2;
+    const [ex, ey] = [c.x * em, c.y * em];
+    // Walk back along the icon's own line until all of it is past the edge of the screen.
+    const clear = half * scale * 1.5;
+    const out = Math.min((screen.w / 2 + shift + clear - ex) / cos, sin ? (screen.h / 2 + clear - Math.sign(sin) * ey) / Math.abs(sin) : Infinity);
+    const spot = (d, k, turn) => `translate(${ex + cos * d}px,${ey + sin * d}px) rotate(${turn}deg) scale(${k})`;
+    const near = scale * 0.72;
+    const flight = between(560, at - 10);
+    els[i].animate([
+      { opacity: 1, transform: spot(out, scale, c.r) },
+      { opacity: 1, transform: spot(half * near, near, 0) },
+    ], { duration: flight, delay: at - flight, easing: 'cubic-bezier(.4,.15,.8,.75)' });
+    els[i].animate([
+      { opacity: 1, transform: spot(half * near, near, 0) },
+      { opacity: 0, transform: spot(0, 0, 0) },
+    ], { duration: MELT, delay: at, easing: 'cubic-bezier(.2,.6,.4,1)' });
+    rings[i].animate([
+      { opacity: 0.7, transform: `translate(${ex}px,${ey}px) scale(.25)` },
+      { opacity: 0, transform: `translate(${ex}px,${ey}px) scale(1)` },
+    ], { duration: 520, delay: at, easing: 'cubic-bezier(.22,1,.36,1)' });
+    return at;
+  });
+}
+
+// The logo's answer to the strikes, worked out frame by frame so that shoves which overlap add up smoothly:
+// every strike moves it an equal step left and gives it a small squeeze that springs back.
+function shoves(strikes, x, length) {
+  const moves = [];
+  const squeezes = [];
+  for (let t = 0; t <= length; t += 1000 / 60) {
+    let gone = 0;
+    let squeeze = 0;
+    strikes.forEach((at) => {
+      const s = (t - at) / 1000;
+      if (s <= 0) return;
+      gone += 1 - (1 + 11 * s) * Math.exp(-11 * s);
+      squeeze += Math.exp(-9 * s) * Math.sin(20 * s);
+    });
+    moves.push({ transform: `translateX(${(x * gone) / strikes.length}px)` });
+    squeezes.push({ transform: `scale(${1 - 0.06 * squeeze},${1 - 0.025 * squeeze})` });
+  }
+  moves.push({ transform: `translateX(${x}px)` });
+  squeezes.push({ transform: 'scale(1)' });
+  return { moves, squeezes };
+}
 
 // Guide lines on the logo's own grid (1538 x 886): its edges, its slopes and the circles its curves sit on.
 const F = 4600; // far enough to run off any screen
@@ -109,22 +169,27 @@ export default function Opening({ phase, setPhase }) {
       ]);
       if (!live.current) return;
 
-      next('hit');
-      await sleep(IMPACT);
-      if (!live.current) return;
-
-      // The knock: the logo is squeezed, is pushed left by the hit until logo and name are centred as a pair.
+      // The logo ends up where logo and name are centred as a pair.
       const box = mark.current.getBoundingClientRect();
       const gap = box.width * 0.12;
       const left = (root.current.clientWidth - box.width - gap - word.current.offsetWidth) / 2;
       const x = left - box.left;
       Object.assign(word.current.style, { left: `${left + box.width + gap}px`, top: `${box.top + (box.height - word.current.offsetHeight) / 2}px` });
+
+      next('hit');
+      const screen = { w: root.current.clientWidth, h: root.current.clientHeight };
+      const strikes = race(
+        [...mark.current.querySelectorAll('.o-chip')], [...mark.current.querySelectorAll('.o-ring')],
+        box.width / 10, screen, -x, screen.w > 700 ? 1.7 : 1.15,
+      );
+      const last = strikes[strikes.length - 1];
+      const { moves: steps, squeezes } = shoves(strikes, x, last + 900);
+      size.current.animate(squeezes, last + 900);
+      const settled = glide(mark.current, steps, last + 900, 'linear');
+      await sleep(last);
+      if (!live.current) return;
       next('slide');
-      size.current.animate([
-        { transform: 'scale(1)' }, { transform: 'scale(.84)', offset: 0.14 }, { transform: 'scale(1.07)', offset: 0.45 },
-        { transform: 'scale(.985)', offset: 0.72 }, { transform: 'scale(1)' },
-      ], { duration: 560, easing: 'ease-out' });
-      await glide(mark.current, [{ transform: 'translateX(0)' }, { transform: `translateX(${x}px)` }], 1000, EASE);
+      await settled;
       await sleep(350);
       if (!live.current) return;
 
@@ -168,19 +233,18 @@ export default function Opening({ phase, setPhase }) {
   return (
     <div ref={root} className="opening" data-phase={phase} aria-hidden="true">
       <div className="o-mark" ref={mark}>
+        {chips.map((c, i) => (
+          <span key={i} className={`o-chip ${c.c ? 'c' : ''}`}>
+            <svg viewBox="0 0 48 48">{c.d.map((p) => <path key={p} d={p} />)}</svg>
+          </span>
+        ))}
+        {chips.map((c, i) => <i key={i} className={`o-ring ${c.c ? 'c' : ''}`} />)}
         <div className="o-size" ref={size}>
           <svg className="o-guides" viewBox="0 0 1538 886">
             {[...guides, ...curves].map((g, i) => <path key={i} className={g.c ? 'c' : ''} d={g.d} pathLength="1" style={{ '--i': i }} />)}
           </svg>
           <Mark />
         </div>
-        <i className="o-ring" />
-        {chips.map((c, i) => (
-          <span key={i} className={`o-chip ${c.c ? 'c' : ''}`}
-            style={{ '--i': i, '--x': c.x, '--y': c.y, '--fx': c.fx, '--fy': c.fy, '--r': `${c.r}deg` }}>
-            <svg viewBox="0 0 48 48">{c.d.map((p) => <path key={p} d={p} />)}</svg>
-          </span>
-        ))}
       </div>
       <div className="o-word" ref={word}>
         {name.map((l, i) => <span key={i} className={i > 2 ? 'con' : ''} style={{ '--i': i }}>{l}</span>)}
