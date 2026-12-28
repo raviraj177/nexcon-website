@@ -103,9 +103,15 @@ export const universities = [
 // About us page. Wording is exactly as Rishab sent it (Dec 21 2026): do not reword.
 export const story = [
   'In today’s fast-changing world, there’s a gap between what we learn in structured education and the skills needed to succeed in the real world. This isn’t the fault of any one system—it’s a challenge we all face as industries evolve faster than traditional learning can keep up.',
-  'At NexCon, we aim to bridge this divide. We believe education should do more than inform—it should inspire, empower, and equip people to step into their future with clarity and confidence. NexCon is built to connect knowledge with application, passion with purpose, and ambition with meaningful opportunities.',
-  'Our mission goes beyond traditional career guidance. We’re here to help individuals build careers that feel right—careers that reflect their values, embrace their strengths, and align with their unique definition of success. Whether that path leads to established professions or newly emerging fields, we support every journey with respect, care, and purpose.',
-  'NexCon operates on a foundation of integrity, innovation, and inclusion. We are an ethical organisation that values your trust, placing privacy at the core of everything we do—your data stays with you. We’re not just a platform; we’re a partner in your growth. Through mentorship, counselling, hands-on experiences, and tailored guidance, we help you transform potential into achievement and aspirations into reality.',
+];
+// The three numbered texts under the story photos, in Rishab's words (Dec 28 2026).
+export const storyParts = [
+  { title: 'The Starting Point',
+    text: 'The choices students make today shape a lot of what comes next. But knowing where to start isn’t always easy. NexCon came from a simple idea: make the process of figuring it out a little less overwhelming and a lot more intentional.' },
+  { title: 'The Bigger Picture',
+    text: 'A career isn’t a checklist to complete. It’s something you discover, build and sometimes rethink. We think students deserve the space to explore beyond conventional choices and make decisions based on what genuinely interests them.' },
+  { title: 'Our Approach',
+    text: 'We’re big on asking the right questions, looking beyond the obvious and getting the details right. No borrowed definitions of success, no unnecessary pressure. Just thoughtful guidance and a more considered approach to what comes next.' },
 ];
 export const team = [
   { name: 'Vedika Agarwal', role: 'CEO & Founder', tone: 'sand', photo: null,

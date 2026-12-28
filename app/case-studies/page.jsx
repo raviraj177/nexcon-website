@@ -7,8 +7,7 @@ export const metadata = { title: 'Case studies' };
 export default function CaseStudies() {
   return (
     <>
-      <PageHero label="Case studies" lines={['What we’ve', <>actually <em>done.</em></>]}
-        lede="Programs and talks NexCon has built with students, schools and partners." />
+      <PageHero label="Case studies" lines={['On record', <>Things that <em>happened</em></>]} />
 
       {work.map((w, i) => (
         <section key={w.title} className={`work-row ${i % 2 ? 'flip' : ''}`}>

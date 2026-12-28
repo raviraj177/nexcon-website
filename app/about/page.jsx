@@ -1,7 +1,8 @@
 import { Cta, PageHero } from '../../components/Blocks';
 import Compass from '../../components/Compass';
-import { story, team, values } from '../../components/content';
+import { story, storyParts, team, values } from '../../components/content';
 import { Lines, Picture, Reveal, Words } from '../../components/motion';
+import { nx } from '../../components/brand';
 import { photo } from '../../components/photos';
 import ValueIcon from '../../components/ValueIcon';
 
@@ -42,11 +43,14 @@ export default function About() {
           <Reveal className="label">Our story</Reveal>
           <Words className="story-lead" text={story[0]} />
           <div className="story-cols">
-            {story.slice(1).map((p, i) => (
-              <Reveal key={i} delay={i * 0.12} className="story-col">
+            {storyParts.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.12} className="story-col">
                 <Picture tone={['sand', 'clay', 'navy'][i]} src={photo('about', `story-${i + 1}`)} alt="" label={`Our story ${i + 1}`} slot={`images/about/story-${i + 1}.jpg`} drift={5} />
-                <span className="no">{String(i + 1).padStart(2, '0')}</span>
-                <p>{p}</p>
+                <div className="story-head">
+                  <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{p.title}</h3>
+                </div>
+                <p>{nx(p.text)}</p>
               </Reveal>
             ))}
           </div>
