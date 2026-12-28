@@ -956,35 +956,50 @@ figcaption span{display:block;color:var(--muted)}
 
 /* About us: the compass. Everything is laid out finished; the hidden starting states and the motion
    sit in the no-preference block, so reduced motion simply shows the finished picture. */
-.field{overflow-x:clip;--sage:#9db3a5;--sage-d:#2f5546;--text-at:4s}
+.field{overflow-x:clip;--rule:#9a9fa9;--text-at:4s;--spin:cubic-bezier(.3,.3,.25,1)}
 .field-head{text-align:center;max-width:900px;margin:0 auto}
 .field-head h2{font-size:clamp(38px,4.6vw,68px);line-height:1.04}
 .field-head p{max-width:620px;margin:24px auto 0;color:var(--muted);font-size:clamp(16px,1.2vw,18px)}
 .field-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(500px,42%) minmax(0,1fr);align-items:stretch;margin-top:88px}
 .field-stage{grid-area:1/2;position:relative;aspect-ratio:474/376}
 .field-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.field-lines path{fill:none;stroke:var(--sage);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0}
-.field-lines circle{fill:var(--sage);transform-box:fill-box;transform-origin:center}
-.compass{position:absolute;left:50%;top:46%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%);perspective:900px}
+.field-lines path{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0}
+.field-lines circle{fill:var(--navy);transform-box:fill-box;transform-origin:center}
+.field-lines .open path{stroke:var(--orange);stroke-width:2}
+.field-lines .open circle{fill:var(--orange);r:5.5px}
+.compass{position:absolute;left:50%;top:46%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%)}
 .cmp-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cmp-shadow{position:absolute;inset:5% -1% -8%;border-radius:50%;background:radial-gradient(closest-side,rgba(47,77,65,.34) 78%,rgba(47,77,65,0))}
-.cmp-tag text{font:500 10.5px var(--sans);fill:#25382f;letter-spacing:.01em}
+.cmp-turn{position:absolute;inset:0}
+.cmp-shadow{position:absolute;inset:5% -1% -8%;border-radius:50%;background:radial-gradient(closest-side,rgba(14,26,48,.34) 78%,rgba(14,26,48,0))}
+.cmp-tag text{font:500 10.5px var(--sans);fill:var(--navy);letter-spacing:.01em}
 .cmp-tag text[font-weight]{font-weight:700}
-.cmp-tag rect{filter:drop-shadow(0 3px 4px rgba(47,77,65,.22))}
+.cmp-tag rect{filter:drop-shadow(0 3px 4px rgba(14,26,48,.22))}
 .ways{position:relative}
 .ways.left{grid-area:1/1}.ways.right{grid-area:1/3}
-.ways h3{font:600 14px/1.3 var(--sans);letter-spacing:.02em;color:var(--sage-d)}
+.ways h3{font:600 14px/1.3 var(--sans);letter-spacing:.02em;color:var(--navy)}
 .ways ol{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));height:100%}
-.way{display:flex;align-items:center;gap:16px}
-.way-icon{flex:none;width:66px;height:66px;border-radius:50%;border:1.5px solid var(--sage);background:#faf8f1;box-shadow:0 6px 14px rgba(47,77,65,.14);display:grid;place-items:center}
-.way-icon svg{width:36px;height:36px;stroke:#2f4d41;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
-.way-icon .a{fill:#8fab9d}.way-icon .s{fill:#ccd8cd}.way-icon .p{fill:#fdfbf4}.way-icon .t{fill:#dda27c}
+.way{position:relative;display:flex;align-items:center;gap:16px}
+.way:has(:focus-visible){outline:2px solid var(--orange);outline-offset:4px;border-radius:12px}
+.way-icon{flex:none;width:66px;height:66px;border-radius:50%;border:1.5px solid var(--navy);background:#fffdf9;box-shadow:0 6px 14px rgba(14,26,48,.12);display:grid;place-items:center}
+.way-icon svg{width:36px;height:36px;stroke:var(--navy);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;transition:stroke .3s,transform .5s var(--ease)}
+.way-icon .a{fill:#c9ccd2}.way-icon .s{fill:#e6e7ea}.way-icon .p{fill:#fffdf9}.way-icon .t{fill:var(--orange)}
 .way-icon .o{stroke:var(--orange);stroke-width:1.4}.way-icon .dash{stroke-dasharray:2.5 3}
+.way-icon .a,.way-icon .s,.way-icon .p{transition:fill .3s}
+.way.open .way-icon{background:var(--navy);box-shadow:0 0 0 5px rgba(217,122,60,.2),0 8px 18px rgba(14,26,48,.2)}
+.way.open .way-icon svg{stroke:var(--ivory);transform:scale(1.1)}
+.way.open .way-icon .a,.way.open .way-icon .t{fill:var(--orange)}
+.way.open .way-icon .s{fill:#eba673}.way.open .way-icon .p{fill:var(--navy)}
+.way.open .way-icon .o{stroke:#eba673}
 .way-text{flex:1}
-.way h4{font:600 17px/1.3 var(--sans);letter-spacing:-.01em}
-.way h4 span{color:#4d7363}
-.way p{font-size:14px;text-wrap:pretty;line-height:1.45;color:var(--muted);margin-top:4px}
-.field-result{width:fit-content;max-width:100%;margin:36px auto 0;padding:14px 28px;border-radius:32px;background:#fffdf8;border:1px solid #d5dbd0;box-shadow:0 6px 18px rgba(47,77,65,.09);text-align:center}
+.way h4{font:600 18px/1.3 var(--sans);letter-spacing:-.01em}
+.way button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer;outline:0}
+.way button::after{content:"";position:absolute;inset:0}
+.way-no{color:var(--orange)}
+.way-more{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s,visibility 0s .5s}
+.way-more p{overflow:hidden;font-size:14px;text-wrap:pretty;line-height:1.45;color:var(--muted)}
+.way-more p::before{content:"";display:block;height:4px}
+.way.open .way-more{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.field-result{width:fit-content;max-width:100%;margin:36px auto 0;padding:14px 28px;border-radius:32px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 6px 18px rgba(14,26,48,.09);text-align:center}
 @media (min-width:1260px){
   .field .wrap{max-width:1360px;padding-inline:clamp(20px,3vw,72px)}
   .ways h3{position:absolute;bottom:calc(100% + 14px);white-space:nowrap}
@@ -1001,8 +1016,10 @@ figcaption span{display:block;color:var(--muted)}
   .field-stage{aspect-ratio:auto;height:min(100vw - 2*var(--pad),480px)}
   .ways{margin-top:56px}
   .ways ol{height:auto;grid-template-rows:none;gap:26px;margin-top:24px}
-  .way{align-items:flex-start}
-  .way p{font-size:15px}
+  .ways .way{min-height:66px}
+  .way-more p{font-size:15px}
+  .way::after{content:"+";flex:none;font:400 26px/1 var(--sans);color:var(--orange);transition:rotate .4s var(--ease)}
+  .way.open::after{rotate:45deg}
 }
 @media (min-width:760px) and (max-width:1259px){
   .ways ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
@@ -1010,14 +1027,14 @@ figcaption span{display:block;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){
   .cmp-layer{scale:0}
   .cmp-shadow{opacity:0}
-  .on .cmp-needle{animation:cmp-pop .7s .1s cubic-bezier(.34,1.5,.64,1) both,cmp-seek 3.6s .3s ease-in-out both}
-  .on .cmp-hub{animation:cmp-grow 1.7s .8s var(--ease) both,cmp-spin-a 2.9s .8s ease-in-out both,cmp-tilt-a 2.9s .8s ease-in-out both}
-  .on .cmp-dial{animation:cmp-grow 2s 1.4s var(--ease) both,cmp-spin-b 2.6s 1.4s ease-in-out both,cmp-tilt-b 2.6s 1.4s ease-in-out both}
-  .on .cmp-bezel{animation:cmp-grow 2s 1.5s var(--ease) both,cmp-spin-c 2.6s 1.5s ease-in-out both,cmp-tilt-c 2.6s 1.5s ease-in-out both}
+  .on .cmp-needle{animation:cmp-grow .6s .1s var(--ease) both,cmp-spin-needle 3.4s .1s var(--spin) both}
+  .on .cmp-hub{animation:cmp-grow 1.7s .8s var(--ease) both,cmp-spin-hub 2.9s .8s var(--spin) both}
+  .on .cmp-dial{animation:cmp-grow 2s 1.4s var(--ease) both,cmp-spin-dial 2.4s 1.4s var(--spin) both}
+  .on .cmp-bezel{animation:cmp-grow 2s 1.5s var(--ease) both,cmp-spin-bezel 2.3s 1.5s var(--spin) both}
   .on .cmp-shadow{animation:cmp-fade .9s 3.2s both}
   .cmp-book{transform-origin:15% 80%}.cmp-tag{transform-origin:80% 84%}
-  .on .cmp-book{animation:cmp-pop .6s 3.8s cubic-bezier(.34,1.3,.64,1) both}
-  .on .cmp-tag{animation:cmp-pop .6s 3.95s cubic-bezier(.34,1.3,.64,1) both}
+  .on .cmp-book{animation:cmp-grow .6s 3.8s var(--ease) both}
+  .on .cmp-tag{animation:cmp-grow .6s 3.95s var(--ease) both}
 
   /* the words follow: a dot on the compass, a line out of it, the icon turning in, the text uncovered away from it */
   .field-head .mask>span{transform:translateY(112%);transition:transform 1.1s var(--ease)}
@@ -1027,20 +1044,22 @@ figcaption span{display:block;color:var(--muted)}
   .on .field-head .mask+.mask>span{transition-delay:calc(var(--text-at) + .12s)}
   .on .field-head p,.on .ways h3,.on .field-result{opacity:1;transform:none;transition-delay:calc(var(--text-at) + .3s)}
   .on .field-result{transition-delay:calc(var(--text-at) + 1.7s)}
-  .field-lines path{stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-in-out}
-  .field-lines circle{scale:0;transition:scale .35s var(--ease)}
+  .field-lines path{stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-in-out,stroke .3s}
+  .field-lines circle{scale:0;transition:scale .35s var(--ease),fill .3s,r .3s}
   .on .field-lines g{--d:calc(var(--text-at) + .2s + var(--i)*.22s)}
-  .on .field-lines path{stroke-dashoffset:0;transition-delay:calc(var(--d) + .1s)}
-  .on .field-lines circle{scale:1;transition-delay:var(--d)}
+  .on .field-lines path{stroke-dashoffset:0;transition-delay:calc(var(--d) + .1s),0s}
+  .on .field-lines circle{scale:1;transition-delay:var(--d),0s,0s}
   .way{--d:0s}
-  .way-icon{scale:0;rotate:-160deg;transition:scale .7s var(--ease),rotate .9s var(--ease)}
+  .way-icon{scale:0;rotate:-160deg;transition:scale .7s var(--ease),rotate .9s var(--ease),background .3s,box-shadow .3s}
   .right .way-icon{rotate:160deg}
+  .way::after{opacity:0;transition:opacity .5s .3s,rotate .4s var(--ease)}
+  .way.in::after{opacity:1}
   .way-text{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-14px);transition:clip-path .9s var(--ease),opacity .5s,transform .9s var(--ease)}
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:1260px){
   .left .way-text{clip-path:inset(0 0 0 100%);transform:translateX(14px)}
   .on .way{--d:calc(var(--text-at) + .65s + var(--i)*.22s)}
-  .on .way .way-icon{scale:1;rotate:0deg;transition-delay:var(--d)}
+  .on .way .way-icon{scale:1;rotate:0deg;transition-delay:var(--d),var(--d),0s,0s}
   .on .way .way-text{clip-path:inset(0);opacity:1;transform:none;transition-delay:calc(var(--d) + .15s)}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:1259px){
@@ -1048,13 +1067,10 @@ figcaption span{display:block;color:var(--muted)}
   .way.in .way-icon{scale:1;rotate:0deg}
   .way.in .way-text{clip-path:inset(0);opacity:1;transform:none;transition-delay:.15s}
 }
-@keyframes cmp-pop{from{scale:0}to{scale:1}}
 @keyframes cmp-grow{from{scale:0}to{scale:1}}
 @keyframes cmp-fade{from{opacity:0}to{opacity:1}}
-@keyframes cmp-seek{0%{rotate:-140deg}22%{rotate:75deg}45%{rotate:-60deg}66%{rotate:32deg}84%{rotate:-10deg}100%{rotate:0deg}}
-@keyframes cmp-spin-a{0%{rotate:-430deg}62%{rotate:48deg}86%{rotate:-8deg}100%{rotate:0deg}}
-@keyframes cmp-spin-b{0%{rotate:400deg}66%{rotate:-36deg}88%{rotate:6deg}100%{rotate:0deg}}
-@keyframes cmp-spin-c{0%{rotate:-500deg}70%{rotate:26deg}100%{rotate:0deg}}
-@keyframes cmp-tilt-a{0%{transform:rotateX(75deg) rotateY(0deg)}35%{transform:rotateX(-48deg) rotateY(38deg)}65%{transform:rotateX(26deg) rotateY(-30deg)}100%{transform:rotateX(0deg) rotateY(0deg)}}
-@keyframes cmp-tilt-b{0%{transform:rotateX(0deg) rotateY(-75deg)}35%{transform:rotateX(40deg) rotateY(50deg)}65%{transform:rotateX(-26deg) rotateY(-18deg)}100%{transform:rotateX(0deg) rotateY(0deg)}}
-@keyframes cmp-tilt-c{0%{transform:rotateX(-80deg) rotateY(20deg)}38%{transform:rotateX(58deg) rotateY(-34deg)}70%{transform:rotateX(-22deg) rotateY(24deg)}100%{transform:rotateX(0deg) rotateY(0deg)}}
+/* flat turns that slow to a stop, each ring the opposite way to the one inside it */
+@keyframes cmp-spin-needle{from{rotate:-720deg}}
+@keyframes cmp-spin-hub{from{rotate:540deg}}
+@keyframes cmp-spin-dial{from{rotate:-450deg}}
+@keyframes cmp-spin-bezel{from{rotate:540deg}}
