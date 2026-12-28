@@ -4,8 +4,8 @@ import { Mark } from './Logo';
 import { icons } from './ValueIcon';
 
 const DRAW = 2150; // ms the drawing plays for, counted from first paint (matches the CSS timings)
-const FIRST = 720; // ms from the icons setting off to the first one striking the logo
-const MELT = 160; // ms an icon takes to vanish into the logo once it strikes
+const FIRST = 520; // ms from the icons setting off to the first one striking the logo
+const MELT = 130; // ms an icon takes to vanish into the logo once it strikes
 const LEAVE = 1000; // ms from the menu bar lifting to the overlay being removed
 const FONT_WAIT = 2500; // ms before giving up on slow fonts
 const SKIP = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -50,56 +50,48 @@ export function useOpening() {
   return { first, phase, on, setPhase };
 }
 
-// Study icons that race to the logo. `x`/`y` is the point on the logo's outline each one strikes, in tenths of its
-// width from the centre, `a` the direction it comes from (degrees, 0 is straight from the right, minus is from above),
-// `r` how much it turns on the way, `c` marks the orange ones. Order, speed and exact angle are random on every visit.
+// Study icons that race to the logo, straight in from the right edge of the screen and level with it. They come in
+// bursts, each burst spread over the logo's height, and repeat the same few drawings. `c` marks the orange ones.
 const university = ['M4 18L24 6l20 12z', 'M9 18v18M19 18v18M29 18v18M39 18v18', 'M4 42h40M7 36h34'];
 const book = ['M24 12c-5-4-11-5-19-5v30c8 0 14 1 19 5 5-4 11-5 19-5V7c-8 0-14 1-19 5z', 'M24 12v30'];
-const chips = [
-  { d: icons.cap, x: 2.2, y: -2.85, a: -58, r: -60 },
-  { d: icons.pen, x: 3.2, y: -2.6, a: -44, r: -45, c: true },
-  { d: university, x: 4, y: -2.2, a: -31, r: 40 },
-  { d: icons['Apply with Confidence'], x: 4.1, y: -1.9, a: -18, r: 80, c: true },
-  { d: icons.sheet, x: 4.4, y: -1.5, a: -8, r: 50 },
-  { d: icons['Purpose over prestige'], x: 4.7, y: 0.9, a: 4, r: -70, c: true },
-  { d: icons['Skillsphere program'], x: 4.7, y: 1.3, a: 15, r: -80 },
-  { d: icons['Intern, learn and grow'], x: 4.3, y: 1.7, a: 28, r: 55, c: true },
-  { d: icons['Real experience'], x: 3.4, y: 2.2, a: 42, r: -50 },
-  { d: book, x: 2.2, y: 2.7, a: 56, r: 70 },
+const drawings = [
+  icons.cap, icons.pen, university, icons['Apply with Confidence'], icons.sheet, icons['Purpose over prestige'],
+  icons['Skillsphere program'], icons['Intern, learn and grow'], book, icons['Real experience'],
 ];
+const BURSTS = 8;
+const LANES = [-1.7, -0.57, 0.57, 1.7]; // heights the icons of a burst come in at, in tenths of the logo's width from its middle
+const chips = Array.from({ length: BURSTS * LANES.length }, (_, i) => ({ d: drawings[i % drawings.length], c: i % 2 === 1 }));
 
 const between = (a, b) => a + Math.random() * (b - a);
+const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
 
 // Sends the icons off and returns when each one strikes (ms, in order). `shift` is how far left the logo ends up:
 // the icons move along with it, so they set off that much further out to stay beyond the edge of the screen.
-function race(els, rings, em, screen, shift, scale) {
-  const order = els.map((el, i) => i).sort(() => Math.random() - 0.5);
+function race(els, rings, em, width, shift) {
   let at = FIRST;
-  return order.map((i, n) => {
-    if (n) at += between(45, 125);
-    const c = chips[i];
-    const a = ((c.a + between(-5, 5)) * Math.PI) / 180;
-    const [cos, sin] = [Math.cos(a), Math.sin(a)];
+  let lanes = [];
+  return shuffled(els.map((el, i) => i)).map((i, n) => {
+    if (n % LANES.length === 0) lanes = shuffled(LANES);
+    if (n) at += n % LANES.length ? between(14, 30) : between(55, 85);
     const half = els[i].offsetWidth / 2;
-    const [ex, ey] = [c.x * em, c.y * em];
-    // Walk back along the icon's own line until all of it is past the edge of the screen.
-    const clear = half * scale * 1.5;
-    const out = Math.min((screen.w / 2 + shift + clear - ex) / cos, sin ? (screen.h / 2 + clear - Math.sign(sin) * ey) / Math.abs(sin) : Infinity);
-    const spot = (d, k, turn) => `translate(${ex + cos * d}px,${ey + sin * d}px) rotate(${turn}deg) scale(${k})`;
-    const near = scale * 0.72;
-    const flight = between(560, at - 10);
+    const lane = lanes[n % LANES.length];
+    const y = (lane + between(-0.22, 0.22)) * em;
+    const edge = (lane > 1 ? 4.1 : 4.6) * em; // the logo's right-hand edge, which draws in towards the bottom
+    const out = width / 2 + shift + half * 1.5;
+    const flight = between(400, 500);
+    const turn = between(-70, 70);
     els[i].animate([
-      { opacity: 1, transform: spot(out, scale, c.r) },
-      { opacity: 1, transform: spot(half * near, near, 0) },
-    ], { duration: flight, delay: at - flight, easing: 'cubic-bezier(.4,.15,.8,.75)' });
+      { opacity: 1, transform: `translate(${out}px,${y}px) rotate(${turn}deg)` },
+      { opacity: 1, transform: `translate(${edge + half * 0.9}px,${y}px) rotate(0deg)` },
+    ], { duration: flight, delay: at - flight, easing: 'cubic-bezier(.35,.25,.8,.8)' });
     els[i].animate([
-      { opacity: 1, transform: spot(half * near, near, 0) },
-      { opacity: 0, transform: spot(0, 0, 0) },
+      { opacity: 1, transform: `translate(${edge + half * 0.9}px,${y}px) scale(1)` },
+      { opacity: 0, transform: `translate(${edge}px,${y}px) scale(0)` },
     ], { duration: MELT, delay: at, easing: 'cubic-bezier(.2,.6,.4,1)' });
     rings[i].animate([
-      { opacity: 0.7, transform: `translate(${ex}px,${ey}px) scale(.25)` },
-      { opacity: 0, transform: `translate(${ex}px,${ey}px) scale(1)` },
-    ], { duration: 520, delay: at, easing: 'cubic-bezier(.22,1,.36,1)' });
+      { opacity: 0.5, transform: `translate(${edge}px,${y}px) scale(.25)` },
+      { opacity: 0, transform: `translate(${edge}px,${y}px) scale(1)` },
+    ], { duration: 420, delay: at, easing: 'cubic-bezier(.22,1,.36,1)' });
     return at;
   });
 }
@@ -119,7 +111,7 @@ function shoves(strikes, x, length) {
       squeeze += Math.exp(-9 * s) * Math.sin(20 * s);
     });
     moves.push({ transform: `translateX(${(x * gone) / strikes.length}px)` });
-    squeezes.push({ transform: `scale(${1 - 0.06 * squeeze},${1 - 0.025 * squeeze})` });
+    squeezes.push({ transform: `scale(${1 - (0.6 * squeeze) / strikes.length},${1 - (0.25 * squeeze) / strikes.length})` });
   }
   moves.push({ transform: `translateX(${x}px)` });
   squeezes.push({ transform: 'scale(1)' });
@@ -177,10 +169,9 @@ export default function Opening({ phase, setPhase }) {
       Object.assign(word.current.style, { left: `${left + box.width + gap}px`, top: `${box.top + (box.height - word.current.offsetHeight) / 2}px` });
 
       next('hit');
-      const screen = { w: root.current.clientWidth, h: root.current.clientHeight };
       const strikes = race(
         [...mark.current.querySelectorAll('.o-chip')], [...mark.current.querySelectorAll('.o-ring')],
-        box.width / 10, screen, -x, screen.w > 700 ? 1.7 : 1.15,
+        box.width / 10, root.current.clientWidth, -x,
       );
       const last = strikes[strikes.length - 1];
       const { moves: steps, squeezes } = shoves(strikes, x, last + 900);
