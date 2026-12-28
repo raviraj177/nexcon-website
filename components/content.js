@@ -113,9 +113,6 @@ export const storyParts = [
   { title: 'Our Approach',
     text: 'We’re big on asking the right questions, looking beyond the obvious and getting the details right. No borrowed definitions of success, no unnecessary pressure. Just thoughtful guidance and a more considered approach to what comes next.' },
 ];
-// The story's closing paragraph, shown on its own: lead + rest read as one paragraph.
-export const storyClose = ['Explore. Experience. Empower.', 'At NexCon, we’re creating a future where the bridge between learning and life isn’t just crossed—it’s celebrated.'];
-
 export const team = [
   { name: 'Vedika Agarwal', role: 'CEO & Founder', tone: 'sand', photo: null,
     linkedin: 'https://www.linkedin.com/in/vedika-agarwal-6a03a726a/',
@@ -127,6 +124,28 @@ export const team = [
 
 // Rishab picked these four for the About us page (Dec 21 2026). 'Grow daily' was dropped.
 export const values = ['Clarity first', 'Purpose over prestige', 'Own your path', 'Respect every hour'];
+
+// The compass on About us. Wording is Rishab's (Dec 28 2026), minus the words he crossed out: do not reword.
+// `icon` names a drawing in Compass.jsx. The last part of the title is set in the orange italic.
+export const field = {
+  title: ['This is your field guide', 'to what’s', 'worth pursuing.'],
+  text: 'We teach you how to explore the landscape, gather real evidence, and build an application that actually reflects your direction.',
+  sides: [
+    { title: 'FIELD WORK & EXPLORATION', ways: [
+      { icon: 'book', title: 'Major & Career Scouting', text: 'Look past generic major names. Investigate how fields actually operate before you apply.' },
+      { icon: 'lens', title: 'Hypothesis Testing', text: 'Test drive subjects and projects early so you don’t commit to a path you hate.' },
+      { icon: 'notes', title: 'Collecting Evidence', text: 'Document what actually energizes you vs. what just looks good on paper.' },
+      { icon: 'route', title: 'Landscape Mapping', text: 'Understand university programs, hidden opportunities, and what schools actually look for.' },
+    ] },
+    { title: 'APPLICATION & STORY SYNTHESIS', ways: [
+      { icon: 'folder', title: 'Proof-of-Work', text: 'Develop genuine personal projects and case studies based on your real curiosity.' },
+      { icon: 'pencil', title: 'Personal Voice', text: 'Write essays that sound like you—grounded in real experiences, not admissions tropes.' },
+      { icon: 'fork', title: 'Strategic School Fit', text: 'Target universities and programs that actually match your strengths, not just rankings.' },
+      { icon: 'star', title: 'Conviction', text: 'Apply with true clarity and direction—showing colleges exactly who you are and why.' },
+    ] },
+  ],
+  result: ['The Result:', 'You don’t just build a profile. You find a direction worth pursuing.'],
+};
 
 // What NexCon has actually done, from the original site.
 export const work = [
