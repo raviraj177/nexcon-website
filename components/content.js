@@ -130,19 +130,16 @@ export const values = ['Clarity first', 'Purpose over prestige', 'Own your path'
 export const field = {
   title: ['This is your field guide', 'to what’s', 'worth pursuing.'],
   text: 'We teach you how to explore the landscape, gather real evidence, and build an application that actually reflects your direction.',
-  sides: [
-    { title: 'FIELD WORK & EXPLORATION', ways: [
-      { icon: 'book', title: 'Major & Career Scouting', text: 'Look past generic major names. Investigate how fields actually operate before you apply.' },
-      { icon: 'lens', title: 'Hypothesis Testing', text: 'Test drive subjects and projects early so you don’t commit to a path you hate.' },
-      { icon: 'notes', title: 'Collecting Evidence', text: 'Document what actually energizes you vs. what just looks good on paper.' },
-      { icon: 'route', title: 'Landscape Mapping', text: 'Understand university programs, hidden opportunities, and what schools actually look for.' },
-    ] },
-    { title: 'APPLICATION & STORY SYNTHESIS', ways: [
-      { icon: 'folder', title: 'Proof-of-Work', text: 'Develop genuine personal projects and case studies based on your real curiosity.' },
-      { icon: 'pencil', title: 'Personal Voice', text: 'Write essays that sound like you—grounded in real experiences, not admissions tropes.' },
-      { icon: 'fork', title: 'Strategic School Fit', text: 'Target universities and programs that actually match your strengths, not just rankings.' },
-      { icon: 'star', title: 'Conviction', text: 'Apply with true clarity and direction—showing colleges exactly who you are and why.' },
-    ] },
+  // Clockwise around the compass from the top, and the order they pop in.
+  points: [
+    { icon: 'book', title: 'Major & Career Scouting', text: 'Look past generic major names. Investigate how fields actually operate before you apply.' },
+    { icon: 'lens', title: 'Hypothesis Testing', text: 'Test drive subjects and projects early so you don’t commit to a path you hate.' },
+    { icon: 'notes', title: 'Collecting Evidence', text: 'Document what actually energizes you vs. what just looks good on paper.' },
+    { icon: 'route', title: 'Landscape Mapping', text: 'Understand university programs, hidden opportunities, and what schools actually look for.' },
+    { icon: 'folder', title: 'Proof-of-Work', text: 'Develop genuine personal projects and case studies based on your real curiosity.' },
+    { icon: 'pencil', title: 'Personal Voice', text: 'Write essays that sound like you—grounded in real experiences, not admissions tropes.' },
+    { icon: 'fork', title: 'Strategic School Fit', text: 'Target universities and programs that actually match your strengths, not just rankings.' },
+    { icon: 'star', title: 'Conviction', text: 'Apply with true clarity and direction—showing colleges exactly who you are and why.' },
   ],
   result: ['The Result:', 'You don’t just build a profile. You find a direction worth pursuing.'],
 };
