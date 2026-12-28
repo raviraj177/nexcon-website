@@ -956,116 +956,94 @@ figcaption span{display:block;color:var(--muted)}
 
 /* About us: the compass. Everything is laid out finished; the hidden starting states and the motion
    sit in the no-preference block, so reduced motion simply shows the finished picture. */
-.field{overflow-x:clip;--rule:#9a9fa9;--text-at:4s;--spin:cubic-bezier(.3,.3,.25,1)}
+.field{overflow-x:clip;--text-at:2.3s;--spin:cubic-bezier(.3,.3,.25,1)}
 .field-head{text-align:center;max-width:900px;margin:0 auto}
 .field-head h2{font-size:clamp(38px,4.6vw,68px);line-height:1.04}
 .field-head p{max-width:620px;margin:24px auto 0;color:var(--muted);font-size:clamp(16px,1.2vw,18px)}
-.field-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(500px,42%) minmax(0,1fr);align-items:stretch;margin-top:88px}
-.field-stage{grid-area:1/2;position:relative;aspect-ratio:474/376}
-.field-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.field-lines path{fill:none;stroke:var(--rule);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0}
-.field-lines circle{fill:var(--navy);transform-box:fill-box;transform-origin:center}
-.field-lines .open path{stroke:var(--orange);stroke-width:2}
-.field-lines .open circle{fill:var(--orange);r:5.5px}
-.compass{position:absolute;left:50%;top:46%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%)}
+/* --rx and --ry are the ring the points sit on, --size the compass, --icon a point's circle */
+.field-stage{--rx:246px;--ry:246px;--size:372px;--icon:66px;position:relative;height:720px;margin-top:40px}
+.compass{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%)}
 .cmp-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cmp-turn{position:absolute;inset:0}
 .cmp-shadow{position:absolute;inset:5% -1% -8%;border-radius:50%;background:radial-gradient(closest-side,rgba(14,26,48,.34) 78%,rgba(14,26,48,0))}
-.cmp-tag text{font:500 10.5px var(--sans);fill:var(--navy);letter-spacing:.01em}
-.cmp-tag text[font-weight]{font-weight:700}
-.cmp-tag rect{filter:drop-shadow(0 3px 4px rgba(14,26,48,.22))}
-.ways{position:relative}
-.ways.left{grid-area:1/1}.ways.right{grid-area:1/3}
-.ways h3{font:600 14px/1.3 var(--sans);letter-spacing:.02em;color:var(--navy)}
-.ways ol{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));height:100%}
-.way{position:relative;display:flex;align-items:center;gap:16px}
-.way:has(:focus-visible){outline:2px solid var(--orange);outline-offset:4px;border-radius:12px}
-.way-icon{flex:none;width:66px;height:66px;border-radius:50%;border:1.5px solid var(--navy);background:#fffdf9;box-shadow:0 6px 14px rgba(14,26,48,.12);display:grid;place-items:center}
-.way-icon svg{width:36px;height:36px;stroke:var(--navy);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;transition:stroke .3s,transform .5s var(--ease)}
-.way-icon .a{fill:#c9ccd2}.way-icon .s{fill:#e6e7ea}.way-icon .p{fill:#fffdf9}.way-icon .t{fill:var(--orange)}
-.way-icon .o{stroke:var(--orange);stroke-width:1.4}.way-icon .dash{stroke-dasharray:2.5 3}
-.way-icon .a,.way-icon .s,.way-icon .p{transition:fill .3s}
-.way.open .way-icon{background:var(--navy);box-shadow:0 0 0 5px rgba(217,122,60,.2),0 8px 18px rgba(14,26,48,.2)}
-.way.open .way-icon svg{stroke:var(--ivory);transform:scale(1.1)}
-.way.open .way-icon .a,.way.open .way-icon .t{fill:var(--orange)}
-.way.open .way-icon .s{fill:#eba673}.way.open .way-icon .p{fill:var(--navy)}
-.way.open .way-icon .o{stroke:#eba673}
-.way-text{flex:1}
-.way h4{font:600 18px/1.3 var(--sans);letter-spacing:-.01em}
-.way button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer;outline:0}
-.way button::after{content:"";position:absolute;inset:0}
-.way-no{color:var(--orange)}
-.way-more{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s,visibility 0s .5s}
-.way-more p{overflow:hidden;font-size:14px;text-wrap:pretty;line-height:1.45;color:var(--muted)}
-.way-more p::before{content:"";display:block;height:4px}
-.way.open .way-more{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
-.field-result{width:fit-content;max-width:100%;margin:36px auto 0;padding:14px 28px;border-radius:32px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 6px 18px rgba(14,26,48,.09);text-align:center}
-@media (min-width:1260px){
-  .field .wrap{max-width:1360px;padding-inline:clamp(20px,3vw,72px)}
-  .ways h3{position:absolute;bottom:calc(100% + 14px);white-space:nowrap}
-  .ways.left h3{right:82px}.ways.right h3{left:82px}
-  .ways.left .way{flex-direction:row-reverse;text-align:right}
+/* each point is held by the middle of its icon, with its text on the side away from the compass */
+.point{--px:calc(50% + var(--x)*var(--rx));--py:calc(50% + var(--y)*var(--ry));--half:calc(var(--icon)/2);position:absolute}
+.point.right{left:var(--px);top:var(--py);transform:translate(calc(-1*var(--half)),-50%)}
+.point.left{right:calc(100% - var(--px));top:var(--py);transform:translate(var(--half),-50%);text-align:right}
+.point.top{left:var(--px);bottom:calc(100% - var(--py));transform:translate(-50%,var(--half));text-align:center}
+.point.bottom{left:var(--px);top:var(--py);transform:translate(-50%,calc(-1*var(--half)));text-align:center}
+.point-in{position:relative;display:flex;align-items:center;gap:8px 16px}
+.point.left .point-in{flex-direction:row-reverse}
+.point.top .point-in{flex-direction:column-reverse}
+.point.bottom .point-in{flex-direction:column}
+.point:has(:focus-visible) .point-in{outline:2px solid var(--orange);outline-offset:6px;border-radius:12px}
+.point-icon{flex:none;width:var(--icon);height:var(--icon);border-radius:50%;border:1.5px solid var(--navy);background:#fffdf9;box-shadow:0 6px 14px rgba(14,26,48,.12);display:grid;place-items:center;transition:background .3s,box-shadow .3s}
+.point-icon svg{width:55%;height:55%;stroke:var(--navy);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;transition:stroke .3s,transform .5s var(--ease)}
+.point-icon .a{fill:#c9ccd2}.point-icon .s{fill:#e6e7ea}.point-icon .p{fill:#fffdf9}.point-icon .t{fill:var(--orange)}
+.point-icon .o{stroke:var(--orange);stroke-width:1.4}.point-icon .dash{stroke-dasharray:2.5 3}
+.point-icon .a,.point-icon .s,.point-icon .p{transition:fill .3s}
+.point.open .point-icon{background:var(--navy);box-shadow:0 0 0 5px rgba(217,122,60,.2),0 8px 18px rgba(14,26,48,.2)}
+.point.open .point-icon svg{stroke:var(--ivory);transform:scale(1.1)}
+.point.open .point-icon .a,.point.open .point-icon .t{fill:var(--orange)}
+.point.open .point-icon .s{fill:#eba673}.point.open .point-icon .p{fill:var(--navy)}
+.point.open .point-icon .o{stroke:#eba673}
+.point-text{width:clamp(210px,18vw,250px)}
+.point.top .point-text,.point.bottom .point-text{width:320px}
+.point h3{font:600 18px/1.3 var(--sans);letter-spacing:-.01em}
+.point button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer;outline:0}
+.point button::after{content:"";position:absolute;inset:0}
+.point-more{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .4s var(--ease),opacity .3s,visibility 0s .4s}
+.point-more p{overflow:hidden;font-size:14px;text-wrap:pretty;line-height:1.45;color:var(--muted)}
+.point-more p::before{content:"";display:block;height:4px}
+.point.open .point-more{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+.field-open{display:none}
+.field-result{width:fit-content;max-width:100%;margin:28px auto 0;padding:14px 28px;border-radius:32px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 6px 18px rgba(14,26,48,.09);text-align:center}
+/* smaller screens: every point has its title under its icon, and the open one is read below the ring.
+   The compass comes before the heading here, so nobody scrolls past an empty space waiting for it */
+@media (max-width:1099px){
+  .field .wrap{display:flex;flex-direction:column}
+  .field-stage,.field-open{order:-1}
+  .field-head{margin-top:44px}
+  .field-stage{--w:min(100vw - 2*var(--pad),640px);--rx:calc(var(--w)*.37);--ry:calc(var(--w)*.4);--size:calc(var(--w)*.48);--icon:60px;width:var(--w);height:calc(var(--w)*.8 + 130px);margin:0 auto}
+  .compass{top:calc(50% - 16px)}
+  .point.point{--py:calc(50% - 16px + var(--y)*var(--ry));left:var(--px);right:auto;top:var(--py);bottom:auto;transform:translate(-50%,calc(-1*var(--half)));text-align:center}
+  .point.point .point-in{flex-direction:column}
+  .point.point .point-text{width:calc(var(--w)*.26)}
+  .point h3{font-size:16px;line-height:1.2;text-wrap:balance}
+  .point.open h3{color:#b4571c}
+  .point-more{display:none}
+  .field-open{display:block;max-width:440px;min-height:4.8em;margin:12px auto 0;text-align:center;line-height:1.6;color:var(--muted)}
 }
-/* below this the compass goes first, then the heading, then the lists */
-@media (max-width:1259px){
-  .field .wrap,.field-map{display:flex;flex-direction:column}
-  .field-map{display:contents}
-  .field-stage{order:-1;width:min(100%,560px);margin:0 auto 40px}
-  .field-lines{display:none}
-  .compass{width:min(100%,460px);top:50%}
-  .field-stage{aspect-ratio:auto;height:min(100vw - 2*var(--pad),480px)}
-  .ways{margin-top:56px}
-  .ways ol{height:auto;grid-template-rows:none;gap:26px;margin-top:24px}
-  .ways .way{min-height:66px}
-  .way-more p{font-size:15px}
-  .way::after{content:"+";flex:none;font:400 26px/1 var(--sans);color:var(--orange);transition:rotate .4s var(--ease)}
-  .way.open::after{rotate:45deg}
-}
-@media (min-width:760px) and (max-width:1259px){
-  .ways ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+@media (max-width:599px){
+  .field-stage{--ry:calc(var(--w)*.62);--icon:50px;height:calc(var(--w)*1.24 + 100px)}
+  .point h3{font-size:12.5px}
+  .point-in{gap:6px}
 }
 @media (prefers-reduced-motion:no-preference){
   .cmp-layer{scale:0}
   .cmp-shadow{opacity:0}
-  .on .cmp-needle{animation:cmp-grow .6s .1s var(--ease) both,cmp-spin-needle 3.4s .1s var(--spin) both}
-  .on .cmp-hub{animation:cmp-grow 1.7s .8s var(--ease) both,cmp-spin-hub 2.9s .8s var(--spin) both}
-  .on .cmp-dial{animation:cmp-grow 2s 1.4s var(--ease) both,cmp-spin-dial 2.4s 1.4s var(--spin) both}
-  .on .cmp-bezel{animation:cmp-grow 2s 1.5s var(--ease) both,cmp-spin-bezel 2.3s 1.5s var(--spin) both}
-  .on .cmp-shadow{animation:cmp-fade .9s 3.2s both}
-  .cmp-book{transform-origin:15% 80%}.cmp-tag{transform-origin:80% 84%}
-  .on .cmp-book{animation:cmp-grow .6s 3.8s var(--ease) both}
-  .on .cmp-tag{animation:cmp-grow .6s 3.95s var(--ease) both}
+  .on .cmp-needle{animation:cmp-grow .4s var(--ease) both,cmp-spin-needle 2.2s var(--spin) both}
+  .on .cmp-hub{animation:cmp-grow 1.1s .35s var(--ease) both,cmp-spin-hub 1.85s .35s var(--spin) both}
+  .on .cmp-dial{animation:cmp-grow 1.3s .7s var(--ease) both,cmp-spin-dial 1.55s .7s var(--spin) both}
+  .on .cmp-bezel{animation:cmp-grow 1.3s .75s var(--ease) both,cmp-spin-bezel 1.5s .75s var(--spin) both}
+  .on .cmp-shadow{animation:cmp-fade .5s 1.8s both}
 
-  /* the words follow: a dot on the compass, a line out of it, the icon turning in, the text uncovered away from it */
-  .field-head .mask>span{transform:translateY(112%);transition:transform 1.1s var(--ease)}
-  .field-head p,.ways h3,.field-result{opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .field-head p,.field-result{transform:translateY(18px)}
-  .on .field-head .mask>span{transform:none;transition-delay:var(--text-at)}
-  .on .field-head .mask+.mask>span{transition-delay:calc(var(--text-at) + .12s)}
-  .on .field-head p,.on .ways h3,.on .field-result{opacity:1;transform:none;transition-delay:calc(var(--text-at) + .3s)}
-  .on .field-result{transition-delay:calc(var(--text-at) + 1.7s)}
-  .field-lines path{stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-in-out,stroke .3s}
-  .field-lines circle{scale:0;transition:scale .35s var(--ease),fill .3s,r .3s}
-  .on .field-lines g{--d:calc(var(--text-at) + .2s + var(--i)*.22s)}
-  .on .field-lines path{stroke-dashoffset:0;transition-delay:calc(var(--d) + .1s),0s}
-  .on .field-lines circle{scale:1;transition-delay:var(--d),0s,0s}
-  .way{--d:0s}
-  .way-icon{scale:0;rotate:-160deg;transition:scale .7s var(--ease),rotate .9s var(--ease),background .3s,box-shadow .3s}
-  .right .way-icon{rotate:160deg}
-  .way::after{opacity:0;transition:opacity .5s .3s,rotate .4s var(--ease)}
-  .way.in::after{opacity:1}
-  .way-text{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-14px);transition:clip-path .9s var(--ease),opacity .5s,transform .9s var(--ease)}
+  /* the moment the compass stops: the points pop in one after another while the words rise */
+  .point-in{opacity:0}
+  .on .point-in{animation:point-pop .42s calc(var(--text-at) + var(--i)*.09s) var(--ease) both}
+  .field-head .mask>span{transform:translateY(112%);transition:transform .7s var(--text-at) var(--ease)}
+  .field-head p,.field-result{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s var(--ease)}
+  .on .field-head .mask>span{transform:none}
+  .on .field-head p{opacity:1;transform:none;transition-delay:calc(var(--text-at) + .15s)}
+  .on .field-result{opacity:1;transform:none;transition-delay:calc(var(--text-at) + .85s)}
+  .field-open{opacity:0}
+  .on .field-open{animation:cmp-fade .4s both}
+  .on:not(.settled) .field-open{animation-delay:calc(var(--text-at) + .7s)}
 }
-@media (prefers-reduced-motion:no-preference) and (min-width:1260px){
-  .left .way-text{clip-path:inset(0 0 0 100%);transform:translateX(14px)}
-  .on .way{--d:calc(var(--text-at) + .65s + var(--i)*.22s)}
-  .on .way .way-icon{scale:1;rotate:0deg;transition-delay:var(--d),var(--d),0s,0s}
-  .on .way .way-text{clip-path:inset(0);opacity:1;transform:none;transition-delay:calc(var(--d) + .15s)}
-}
-@media (prefers-reduced-motion:no-preference) and (max-width:1259px){
-  .ways h3,.field-result{transition-delay:0s!important}
-  .way.in .way-icon{scale:1;rotate:0deg}
-  .way.in .way-text{clip-path:inset(0);opacity:1;transform:none;transition-delay:.15s}
+@keyframes point-pop{
+  from{opacity:0;transform:translate(calc(var(--fx)*240px),calc(var(--fy)*240px)) scale(.2)}
+  65%{opacity:1;transform:scale(1.08)}
+  to{opacity:1;transform:none}
 }
 @keyframes cmp-grow{from{scale:0}to{scale:1}}
 @keyframes cmp-fade{from{opacity:0}to{opacity:1}}

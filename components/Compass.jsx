@@ -4,11 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { field } from './content';
 import { useCalm } from './motion';
 
-// The compass section on About us. The navigation triangle pops in, the inner circle and then the
-// bigger outer circle grow out of the centre spinning opposite ways, and once they have settled the
-// lines, icons and words come out from the compass. All timing is in globals.css under .field, which
-// also holds the finished picture for reduced motion. From then on the triangle turns to the mouse (or
-// to a tap, or the point reached by keyboard), and each numbered point opens as you reach it.
+// The compass section on About us. The navigation triangle appears first, the inner circle and then the
+// bigger outer circle grow out of the centre spinning opposite ways, and once they settle the eight
+// points pop in around the compass, in order, each from a random direction. All timing is in globals.css
+// under .field, which also holds the finished picture for reduced motion. From then on the triangle turns
+// to the mouse (or to a tap, or the point reached by keyboard), and each point opens as you reach it.
 
 const turns = (n) => Array.from({ length: n }, (_, i) => (i * 360) / n);
 
@@ -84,23 +84,6 @@ function CompassArt({ angle, onReady }) {
           </g>
         </Layer>
       </motion.div>
-      <Layer name="cmp-book">
-        <g transform="translate(-124 107) rotate(-18)" stroke="#0e1a30" strokeWidth="1.6" strokeLinejoin="round">
-          <rect x="-28" y="-36" width="62" height="76" rx="5" fill="#d97a3c" />
-          <rect x="-20" y="-36" width="51" height="72" rx="3" fill="#e6dfd2" />
-          <path d="M-20-36H24a4 4 0 0 1 4 4V16L12 33H-20Z" fill="#fffdf9" />
-          <path d="M28 16L12 33q2-10 0-15q8 2 16-2Z" fill="#eccfb8" />
-          <path d="M-12-22H18M-12-14H18M-12-6H18M-12 2H18M-12 10H4" stroke="#b3b6bd" strokeWidth="1.2" />
-        </g>
-      </Layer>
-      <Layer name="cmp-tag">
-        <g transform="translate(106 121) rotate(8)">
-          <rect x="-50" y="-17" width="102" height="38" rx="4" fill="#fffdf9" stroke="#cfccc6" />
-          <text x="-42" y="-1" fontWeight="700">FIELD LOG:</text>
-          <text x="-42" y="13">UNI ADMISSIONS</text>
-          <path d="M27 2V-18a5 5 0 0 1 10 0V-1a3.4 3.4 0 0 1-6.8 0V-14" fill="none" stroke="#d97a3c" strokeWidth="1.7" strokeLinecap="round" transform="rotate(12 32 -10)" />
-        </g>
-      </Layer>
     </div>
   );
 }
@@ -116,30 +99,40 @@ const icons = {
   star: <><path className="l" d="M24 2v44M2 24h44" /><circle className="a" cx="24" cy="24" r="18.5" /><circle className="p" cx="24" cy="24" r="14.5" /><path className="a" d="M24 11l2 6.7 6-1.9-1.9 6L37 24l-6.9 2.2 1.9 6-6-1.9L24 37l-2-6.7-6 1.9 1.9-6L11 24l6.9-2.2-1.9-6 6 1.9z" /><circle className="p" cx="24" cy="24" r="2.5" /></>,
 };
 
-// Lines from the compass out to each icon, drawn on the same grid as the four rows beside it.
-const lines = [
-  [73, 81, 25, 47, 0], [52, 148, 27, 141, 0], [56, 223, 28, 235, 0], [66, 295, 27, 329, 0],
-  [401, 81, 449, 47, 474], [422, 148, 447, 141, 474], [418, 223, 446, 235, 474], [408, 295, 447, 329, 474],
-];
+// The eight directions in a new order each visit, nudged so they never look measured.
+function randomWays() {
+  const list = turns(8);
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list.map((deg) => ((deg + Math.random() * 30 - 15) * Math.PI) / 180);
+}
 
-function Way({ way, n, row, open, onOpen, onClose, onFocus }) {
+// Where each point sits, clockwise from the top: --x and --y run from -1 to 1 across the ring.
+const spots = turns(8).map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  const x = +Math.sin(a).toFixed(3);
+  return { x, y: +(-Math.cos(a)).toFixed(3), side: x > 0.1 ? 'right' : x < -0.1 ? 'left' : deg ? 'bottom' : 'top' };
+});
+
+function Point({ point, i, from, open, onOpen, onFocus }) {
   const ref = useRef(null);
-  const seen = useInView(ref, { once: true, amount: 0.4 }); // phones only: each one waits until you reach it
-  const id = `way-${n}`;
+  const { x, y, side } = spots[i];
   return (
-    <li ref={ref} className={`way${seen ? ' in' : ''}${open ? ' open' : ''}`} style={{ '--i': row }}
-      onPointerEnter={(e) => e.pointerType === 'mouse' && onOpen()}>
-      <span className="way-icon" aria-hidden="true"><svg viewBox="0 0 48 48">{icons[way.icon]}</svg></span>
-      <div className="way-text">
-        <h4>
-          {/* a mouse has already opened it by hovering, so only taps and keys can close it again */}
-          <button type="button" aria-expanded={open} aria-controls={id}
-            onFocus={(e) => e.target.matches(':focus-visible') && onFocus(ref.current.firstChild)}
-            onClick={(e) => (open && e.nativeEvent.pointerType !== 'mouse' ? onClose() : onOpen())}>
-            <span className="way-no">{String(n).padStart(2, '0')} /</span> {way.title}
-          </button>
-        </h4>
-        <div className="way-more" id={id}><p>{way.text}</p></div>
+    <li ref={ref} className={`point ${side}${open ? ' open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && onOpen()}
+      style={{ '--i': i, '--x': x, '--y': y, '--fx': Math.cos(from).toFixed(3), '--fy': Math.sin(from).toFixed(3) }}>
+      <div className="point-in">
+        <span className="point-icon" aria-hidden="true"><svg viewBox="0 0 48 48">{icons[point.icon]}</svg></span>
+        <div className="point-text">
+          <h3>
+            <button type="button" aria-expanded={open} onClick={onOpen}
+              onFocus={(e) => e.target.matches(':focus-visible') && onFocus(ref.current.querySelector('.point-icon'))}>
+              {point.title}
+            </button>
+          </h3>
+          <div className="point-more"><p>{point.text}</p></div>
+        </div>
       </div>
     </li>
   );
@@ -158,6 +151,8 @@ export default function Compass() {
   const calm = useCalm();
   const [settled, setSettled] = useState(false);
   const [open, setOpen] = useState(0);
+  const [from, setFrom] = useState(() => turns(8).map(() => 0));
+  useEffect(() => setFrom(randomWays()), []);
   const angle = useSpring(0, { stiffness: 170, damping: 30 }); // damped enough to never swing past
   const ready = settled || calm;
 
@@ -188,7 +183,7 @@ export default function Compass() {
   const follow = (e) => pointAt([e.clientX, e.clientY]);
 
   return (
-    <section ref={section} className={`pad flush field${seen ? ' on' : ''}`} onPointerMove={follow} onPointerDown={follow}>
+    <section ref={section} className={`pad flush field${seen ? ' on' : ''}${ready ? ' settled' : ''}`} onPointerMove={follow} onPointerDown={follow}>
       <div className="wrap">
         <div className="field-head">
           <h2>
@@ -197,33 +192,17 @@ export default function Compass() {
           </h2>
           <p>{field.text}</p>
         </div>
-        <div className="field-map">
-          <div ref={stage} className="field-stage">
-            <svg className="field-lines" viewBox="0 0 474 376" aria-hidden="true">
-              {lines.map(([x, y, bx, by, ex], i) => (
-                <g key={i} className={open === i ? 'open' : undefined} style={{ '--i': i % 4 }}>
-                  <path pathLength="1" d={`M${x} ${y}L${bx} ${by}H${ex}`} />
-                  <circle cx={x} cy={y} r="3.6" />
-                </g>
-              ))}
-            </svg>
-            <CompassArt angle={angle} onReady={() => setSettled(true)} />
-          </div>
-          {field.sides.map((side, s) => (
-            <div key={side.title} className={`ways${s ? ' right' : ' left'}`}>
-              <h3>{side.title}</h3>
-              <ol start={s * 4 + 1}>
-                {side.ways.map((way, i) => {
-                  const at = s * 4 + i;
-                  return (
-                    <Way key={way.title} way={way} n={at + 1} row={i} open={open === at}
-                      onOpen={() => setOpen(at)} onClose={() => setOpen(null)} onFocus={(el) => pointAt(middle(el))} />
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
+        <div ref={stage} className="field-stage">
+          <CompassArt angle={angle} onReady={() => setSettled(true)} />
+          <ol>
+            {field.points.map((point, i) => (
+              <Point key={point.title} point={point} i={i} from={from[i]} open={open === i}
+                onOpen={() => setOpen(i)} onFocus={(el) => pointAt(middle(el))} />
+            ))}
+          </ol>
         </div>
+        {/* small screens have no room beside the points, so the open one is read here */}
+        <p key={open} className="field-open" aria-live="polite">{field.points[open].text}</p>
         <p className="field-result"><b>{field.result[0]}</b> {field.result[1]}</p>
       </div>
     </section>
