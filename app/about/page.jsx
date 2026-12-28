@@ -1,5 +1,6 @@
 import { Cta, PageHero } from '../../components/Blocks';
-import { story, storyClose, team, values } from '../../components/content';
+import Compass from '../../components/Compass';
+import { story, team, values } from '../../components/content';
 import { Lines, Picture, Reveal, Words } from '../../components/motion';
 import { photo } from '../../components/photos';
 import ValueIcon from '../../components/ValueIcon';
@@ -52,12 +53,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="story-close center">
-        <div className="wrap">
-          <Lines lines={storyClose[0].split(' ').map((w, i, a) => (i === a.length - 1 ? <em key={w}>{w}</em> : w))} />
-          <Reveal as="p" delay={0.3} className="note-big">{storyClose[1]}</Reveal>
-        </div>
-      </section>
+      <Compass />
 
       <Person m={founder} file="founder" />
 
