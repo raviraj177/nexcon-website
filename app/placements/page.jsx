@@ -14,8 +14,7 @@ const initials = (name) => name.split(' ').map((w) => w[0]).join('');
 export default function Placements() {
   return (
     <>
-      <PageHero label="Placements" lines={[<>Where our students <em>got in.</em></>]}
-        lede="NexCon scholars, and the universities that accepted them." />
+      <PageHero label="Placements" lines={[<>Where our students <em>got in.</em></>]} />
       <section className="placements">
         <div className="wrap">
           {placements.map((s) => (
