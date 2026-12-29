@@ -324,7 +324,7 @@ export function makeLaptop() {
   const { c, x, t } = canvasTexture(1160, 740);
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(2.86, 1.8),
-    new THREE.MeshBasicMaterial({ map: t, color: '#e3e6ec', toneMapped: false }),
+    new THREE.MeshBasicMaterial({ map: t, color: '#aeb2bb', toneMapped: false }),
   );
   screen.position.set(0, 1.03, 0.021);
   // the glass over the screen: clear from the front, a mirror at a slant (fresnel), and never quite clean

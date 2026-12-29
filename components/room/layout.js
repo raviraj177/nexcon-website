@@ -58,3 +58,5 @@ export function plateCamera(kind) {
     campus: { rect: [tx - 0.088 * k, ty - 0.05 * k, tx + 0.088 * k, ty + 0.106 * k], depth },
   };
 }
+// the part of each room picture that the curtains' picture covers
+export const CLOTH = { wide: [0.7168, 0.4161, 0.9561, 0.9273], tall: [0.6971, 0.4968, 0.8391, 0.7722] };
