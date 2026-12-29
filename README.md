@@ -13,6 +13,8 @@ Wording is in `components/content.js`.
 pre-rendered pictures in `public/images/room/`; only what moves is drawn live. The pictures only fit the camera and
 positions in `components/room/layout.js`, so changing those means rendering the pictures again.
 The universities are listed in `components/room/campuses.js`, the books in `components/room/books.js`.
+The curtains are a moving cloth (`cloth.js`) carrying their own picture. `FLICK` in `room.js` times the lamp flicker; keep it to three
+flashes a second or fewer, for visitors with photosensitivity.
 
 ## Before launch
 - Replace photo placeholders (`Picture` accepts `src` and `alt`) and the text logo.

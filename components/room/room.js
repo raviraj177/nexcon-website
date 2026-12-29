@@ -6,15 +6,53 @@ import { clamp, ease, easeIO, makeEssay, makeLaptop, makeHat } from './things.js
 import { makeHologram, CAMPUSES } from './campuses.js';
 import { makeBooks, BOOKS } from './books.js';
 import { MAT_TOP, PLACE, STAND_TOP, CAMPUS_SCALE, plateCamera } from './layout.js';
-import { makePlate, makeCampusPicture, makeSign, loadPicture, contact, roomLight } from './plate.js';
+import {
+  makePlate,
+  makeCampusPicture,
+  makeSign,
+  loadPicture,
+  contact,
+  roomLight,
+  decode,
+  hush,
+  tail,
+} from './plate.js';
+import { makeCloth } from './cloth.js';
 
 const FILES = '/images/room/';
+const LAMP = 0.7; // how strong the desk lamp is
+// the lamp while the hologram takes its power: seconds, brightness. Off and on three times, never faster than that
+const FLICK = [
+  [0, 1],
+  [0.05, 0.012],
+  [0.27, 0.02],
+  [0.29, 0.95],
+  [0.42, 0.7],
+  [0.45, 0.01],
+  [0.72, 0.02],
+  [0.74, 1.05],
+  [0.86, 0.8],
+  [0.89, 0.02],
+  [1.12, 0.04],
+  [1.15, 0.88],
+  [1.5, 1],
+];
+const flicker = (t) => {
+  const i = Math.max(
+      1,
+      FLICK.findIndex(([at]) => at >= t),
+    ),
+    [t0, a] = FLICK[i - 1],
+    [t1, b] = FLICK[i];
+  return a + (b - a) * clamp((t - t0) / (t1 - t0));
+};
 const tallFor = (host) => host.clientWidth < host.clientHeight && host.clientWidth <= 900;
 
 /** Fetches the first pictures ahead of time, so the room is there the moment the logo opening ends. */
 export function preload(host) {
   const kind = tallFor(host) ? 'tall' : 'wide';
-  for (const f of [`${kind}-lamp`, `${kind}-rest`, `${kind}-0`, 'logo-0', 'env']) new Image().src = `${FILES}${f}.webp`;
+  for (const f of [`${kind}-lamp`, `${kind}-rest`, `${kind}-cloth`, `${kind}-0`, 'logo-0', 'env'])
+    new Image().src = `${FILES}${f}.webp`;
 }
 
 const V = (...a) => new THREE.Vector3(...a);
@@ -35,7 +73,7 @@ export async function mountRoom(
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#0a1426');
+  scene.background = new THREE.Color('#04080f');
   const camera = new THREE.PerspectiveCamera(27, 1, 6, 80),
     views = { wide: plateCamera('wide'), tall: plateCamera('tall') };
 
@@ -54,7 +92,11 @@ export async function mountRoom(
     };
   const picture = (k, i) => get(`${FILES}${k}-${i}.webp`),
     logo = (i) => get(`${FILES}logo-${i}.webp`, false),
-    room = (k) => Promise.all([get(`${FILES}${k}-lamp.webp`), get(`${FILES}${k}-rest.webp`)]);
+    room = (k) =>
+      Promise.all([
+        ...['lamp', 'rest'].map((f) => get(`${FILES}${k}-${f}.webp`)),
+        get(`${FILES}${k}-cloth.webp`).catch(() => null),
+      ]);
 
   // the lamp, for the things that move and the shadows they cast; everything still already holds its light
   const spot = new THREE.SpotLight('#ffd29a', 0, 26, 1.16, 0.25, 2);
@@ -71,7 +113,7 @@ export async function mountRoom(
   holoLight.position.set(PLACE.campus[0], 1.8, PLACE.campus[1] + 0.8);
   scene.add(holoLight);
 
-  const [first, firstLogo, [lampPic, restPic], env, stack] = await Promise.all([
+  const [first, firstLogo, [lampPic, restPic, clothPic], env, stack] = await Promise.all([
     picture(kind, 0),
     logo(0).catch(() => null),
     room(kind),
@@ -85,7 +127,8 @@ export async function mountRoom(
     M = model.uniforms,
     sign = makeSign(),
     L = sign.uniforms;
-  scene.add(plate.mesh, model.mesh, sign.mesh);
+  const cloth = makeCloth(P, { decode, hush, tail, calm });
+  scene.add(plate.mesh, cloth.mesh, model.mesh, sign.mesh);
   const essay = makeEssay(),
     laptop = makeLaptop(),
     hat = makeHat(),
@@ -275,11 +318,12 @@ export async function mountRoom(
     }
   }
   const power = () => {
-    P.lampK.value = lampK;
+    P.lampK.value = lampK * LAMP;
+    M.lampK.value = L.lampK.value = lampK;
     P.blueK.value = blue;
-    spot.intensity = 190 * lampK;
-    scene.environmentIntensity = 1.1 + 0.9 * lampK;
-    holoLight.intensity = 34 * blue;
+    spot.intensity = 190 * LAMP * lampK;
+    scene.environmentIntensity = 0.5 + 1.5 * lampK;
+    holoLight.intensity = 9 * blue;
     holo.group.visible = U.power.value > 0.01;
     under.position.x = hat.group.position.x;
     under.position.z = hat.group.position.z;
@@ -448,8 +492,9 @@ export async function mountRoom(
     );
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   }
-  const use = (a, b, pic) => {
+  const use = (a, b, folds, pic) => {
     plate.view(views[kind], a, b);
+    cloth.view(kind, folds);
     model.view(views[kind]);
     M.map.value = pic;
     dirty = true;
@@ -465,11 +510,11 @@ export async function mountRoom(
     if (t !== tall) {
       const k = t ? 'tall' : 'wide';
       Promise.all([room(k), picture(k, holo.index)])
-        .then(([[a, b], pic]) => {
+        .then(([[a, b, folds], pic]) => {
           if (isTall() !== t) return;
           tall = t;
           kind = k;
-          use(a, b, pic);
+          use(a, b, folds, pic);
           sign.set(L.map.value, tall ? 1.35 : 1);
           wake(true);
         })
@@ -664,13 +709,32 @@ export async function mountRoom(
         });
         return;
       }
+      // busy until the lamp is steady and the new campus stands
+      let left = 2;
+      const calmAgain = () => {
+        if (--left) return;
+        busy = false;
+        wake(true);
+      };
+      tween(
+        'flick',
+        FLICK.at(-1)[0],
+        (p) => {
+          lampK = flicker(p * FLICK.at(-1)[0]);
+        },
+        {
+          done() {
+            lampK = 1;
+            calmAgain();
+          },
+        },
+      );
       tween(
         'out',
         0.2,
         (p) => {
           M.tear.value = L.tear.value = L.blue.value = p;
           M.light.value = 1 - p * 0.4;
-          lampK = 1 - 0.72 * p;
           blue = p;
           U.power.value = p;
           U.glitch.value = 1;
@@ -696,7 +760,6 @@ export async function mountRoom(
                   L.tear.value = 0.7 * (1 - p);
                 }
                 U.glitch.value = 0.8 * (1 - p);
-                lampK = p < 0.3 ? 0.28 + p : p < 0.6 ? 0.58 - (p - 0.3) : 0.28;
               },
               {
                 done() {
@@ -715,18 +778,12 @@ export async function mountRoom(
                         L.blue.value = 1 - easeIO(p);
                         U.power.value = 1 - e;
                         blue = 1 - e;
-                        lampK =
-                          0.28 +
-                          0.72 *
-                            (p < 0.25 ? p * 3 : p < 0.4 ? 0.75 - (p - 0.25) * 2.4 : 0.39 + ((p - 0.4) / 0.6) * 0.61);
                       },
                       {
                         done() {
-                          lampK = 1;
                           blue = U.power.value = L.blue.value = L.tear.value = 0;
                           M.show.value = L.show.value = 1;
-                          busy = false;
-                          wake(true);
+                          calmAgain();
                         },
                       },
                     );
@@ -829,7 +886,7 @@ export async function mountRoom(
   on(document, 'visibilitychange', () => wake());
 
   /* the opening: lamp, laptop, pen, campus, then the words */
-  use(lampPic, restPic, first);
+  use(lampPic, restPic, clothPic, first);
   place(0, first, firstLogo);
   essay.write(settled ? 1 : 0);
   essay.hold(0);

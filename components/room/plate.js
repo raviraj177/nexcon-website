@@ -3,8 +3,11 @@
 // and moving things can cast real shadows into it.
 import * as THREE from 'three';
 import { WALL, DESK, PLACE, STAND_TOP } from './layout.js';
-const decode = 'vec3 dec(vec3 c){ return c * c * c * 5.; }';
-const tail =
+export const decode = 'vec3 dec(vec3 c){ return c * c * c * 5.; }';
+// the wall goes quiet behind the headline, the way a room does away from the lamp
+export const hush =
+  'float quiet(){ vec2 at = gl_FragCoord.xy / words.zw; return words.y > .5 ? max(smoothstep(.57, .72, at.y) * .45, smoothstep(.36, .24, at.y) * .8) : smoothstep(.52, .33, at.x) * .4; }';
+export const tail =
   '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255. * 1.6;\n';
 
 export async function loadPicture(url, linear = true) {
@@ -93,7 +96,7 @@ export function makePlate(spot) {
     fragmentShader: `
     precision highp sampler2DShadow;
     varying vec3 vW; uniform sampler2D lampMap, restMap; uniform sampler2DShadow shadowMap; uniform mat4 shadowMat; uniform vec3 eye, right, up, ahead, lampAt; uniform vec4 rect; uniform float lampK, blueK, screenK, dim, time, hasShadow; uniform vec4 words;
-    ${decode}
+    ${decode} ${hush}
     float shade(vec3 w){
       vec3 toLamp = lampAt - w; vec4 s = shadowMat * vec4(w + normalize(toLamp) * .05, 1.); if (s.w <= 0.) return 1.; s.xyz /= s.w;
       if (s.x < .01 || s.x > .99 || s.y < .01 || s.y > .99 || s.z > 1.) return 1.;
@@ -105,11 +108,9 @@ export function makePlate(spot) {
       vec3 lamp = dec(texture2D(lampMap, uv).rgb), rest = dec(texture2D(restMap, uv).rgb);
       vec3 body = (lamp + rest) / (dot(lamp + rest, vec3(.33)) + .06);
       vec3 col = lamp * lampK * (hasShadow > .5 ? shade(vW) : 1.) + rest;
-      vec3 q = vW - vec3(${PLACE.campus[0].toFixed(2)}, 1., ${PLACE.campus[1].toFixed(2)}); col += body * vec3(.10, .34, 1.15) * blueK * .55 / (1. + dot(q, q) * .22);
-      q = vW - vec3(.95, .7, .7); col += body * vec3(.62, .72, .9) * screenK * .09 / (1. + dot(q, q) * .9);
-      // the wall goes quiet behind the headline, the way a room does away from the lamp
-      vec2 at = gl_FragCoord.xy / words.zw; float hush = words.y > .5 ? max(smoothstep(.57, .72, at.y) * .7, smoothstep(.36, .24, at.y) * .86) : smoothstep(.52, .33, at.x) * .68;
-      col *= 1. - hush * words.x;
+      vec3 q = vW - vec3(${PLACE.campus[0].toFixed(2)}, 1., ${PLACE.campus[1].toFixed(2)}); col += body * vec3(.10, .34, 1.15) * blueK * .16 / (1. + dot(q, q) * .22);
+      q = vW - vec3(.95, .7, .7); col += body * vec3(.62, .72, .9) * screenK * .035 / (1. + dot(q, q) * 1.3);
+      col *= 1. - quiet() * words.x;
       gl_FragColor = vec4(col * (1. - dim * .6), 1.); ${tail}
     }`,
   });
@@ -138,6 +139,7 @@ export function makeCampusPicture() {
     show: { value: 0 },
     tear: { value: 0 },
     light: { value: 1 },
+    lampK: { value: 1 },
     time: { value: 0 },
     dim: { value: 0 },
   };
@@ -151,10 +153,10 @@ export function makeCampusPicture() {
     vertexShader:
       'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `
-    varying vec2 vUv; uniform sampler2D map; uniform float show, tear, light, time, dim; ${decode}
+    varying vec2 vUv; uniform sampler2D map; uniform float show, tear, light, lampK, time, dim; ${decode}
     void main(){ vec2 uv = vUv; float band = floor(uv.y * 46. + time * 30.); uv.x += (fract(sin(band * 91.7) * 4375.5) - .5) * tear * .16;
       vec4 c = texture2D(map, clamp(uv, .002, .998)); float line = show * 1.15 - vUv.y, a = c.a * smoothstep(0., .06, line);
-      vec3 col = dec(c.rgb) * light + vec3(.1, .45, 1.5) * smoothstep(.12, .0, line) * step(show, .995) * 1.5; col = mix(col, vec3(.04, .22, .9) * (dot(col, vec3(.5)) + .15), tear);
+      vec3 col = dec(c.rgb) * light * (.1 + .9 * lampK) + vec3(.1, .45, 1.5) * smoothstep(.12, .0, line) * step(show, .995) * 1.5; col = mix(col, vec3(.04, .22, .9) * (dot(col, vec3(.5)) + .15), tear);
       gl_FragColor = vec4(col * (1. - dim * .6), 1.); ${tail} gl_FragColor.a = 1.; gl_FragColor *= a * (1. - tear * .45); }`,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
@@ -188,6 +190,7 @@ export function makeSign() {
     show: { value: 0 },
     blue: { value: 0 },
     tear: { value: 0 },
+    lampK: { value: 1 },
     time: { value: 0 },
     dim: { value: 0 },
   };
@@ -203,13 +206,13 @@ export function makeSign() {
       vertexShader:
         'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: `
-    varying vec2 vUv; uniform sampler2D map; uniform vec2 size; uniform float show, blue, tear, time, dim;
+    varying vec2 vUv; uniform sampler2D map; uniform vec2 size; uniform float show, blue, tear, lampK, time, dim;
     void main(){ vec2 full = size + .24, p = (vUv - .5) * full; float band = floor(p.y * 26. + time * 28.); p.x += (fract(sin(band * 91.7) * 4375.5) - .5) * tear * .3;
       vec2 q = abs(p) - size * .5 + .055; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .055, aa = fwidth(d) + .0005, card = 1. - smoothstep(-aa, aa, d);
       vec3 ink = texture2D(map, clamp(p / size + .5, .002, .998)).rgb; float lum = smoothstep(.06, .5, distance(ink, texture2D(map, vec2(.012)).rgb)), scan = .82 + .18 * sin(p.y * 190. - time * 7.);
-      vec3 holo = mix(vec3(.02, .13, .42), vec3(.62, .92, 1.), lum) * scan, col = mix(ink * .95, holo, blue);
+      vec3 holo = mix(vec3(.02, .13, .42), vec3(.62, .92, 1.), lum) * scan, col = mix(ink * (.2 + .5 * lampK), holo, blue);
       float rim = smoothstep(.02, .0, abs(d + .008)), glow = exp(-max(d, 0.) * 26.) * (1. - card); col = mix(col, mix(vec3(.83, .73, .55), vec3(.6, .92, 1.), blue), rim * .75);
-      float sweep = smoothstep(0., .08, show * 1.1 - vUv.y), a = card * mix(1., .72, blue) * sweep; gl_FragColor = vec4(col * a + mix(vec3(.5, .38, .22) * .28, vec3(.12, .45, 1.) * .8, blue) * glow * sweep, a) * (1. - dim * .6); }`,
+      float sweep = smoothstep(0., .08, show * 1.1 - vUv.y), a = card * mix(1., .72, blue) * sweep; gl_FragColor = vec4(col * a + mix(vec3(.5, .38, .22) * .1, vec3(.12, .45, 1.) * .4, blue) * glow * sweep, a) * (1. - dim * .6); }`,
     }),
   );
   mesh.renderOrder = 3;
