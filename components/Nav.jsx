@@ -29,8 +29,8 @@ export default function Nav() {
   useEffect(() => setOpen(false), [path]);
   useEffect(() => { if (path !== '/') skipOpening(); }, [path]);
   const close = () => setOpen(false);
-  // Service pages open on a dark photo hero, so the bar starts light there.
-  const over = /\/services\/[^/]+\/$/.test(path);
+  // The home page and the service pages open on a dark picture, so the bar starts light there.
+  const over = path === '/' || /\/services\/[^/]+\/$/.test(path);
   const here = (h) => (h === '/' ? path === '/' : path.startsWith(h));
 
   return (
